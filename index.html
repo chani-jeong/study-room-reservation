@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>인문대학 2호관 스터디룸 예약</title>
+<meta name="description" content="전북대학교 인문대학 2호관 스터디실 시간제 예약 사이트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 청연 브랜드 팔레트: #446A65 #467978 #395753 #468A8F #508C8B #F4F3EF */
+:root{
+  --jade:#446A65; --teal:#467978; --deep:#395753; --tteal:#468A8F; --glass:#508C8B; --milk:#F4F3EF;
+  --bg:#ffffff; --bg-2:#f7f8f8; --card:#ffffff; --fill:#f1f3f3; --fill-2:#e7ebea;
+  --t1:#191f28; --t2:#4e5968; --t3:#8b95a1; --line:#eceeef;
+  --primary:#446A65; --primary-hover:#395753; --primary-soft:#e7efee; --on-primary:#ffffff;
+  --mine:#468A8F; --danger:#e5484d;
+  --hero-1:#f4f3ef; --hero-2:#e4eceb;
+  --shadow:0 2px 8px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121615; --bg-2:#161b1a; --card:#1d2322; --fill:#252c2b; --fill-2:#2f3735;
+    --t1:#f1f3f2; --t2:#b0bab8; --t3:#7d8987; --line:#2a3130;
+    --primary:#5a9a98; --primary-hover:#6fb0ae; --primary-soft:#22302f; --on-primary:#0e1413;
+    --mine:#7fc0c3; --hero-1:#121615; --hero-2:#1b2826;
+    --shadow:0 2px 8px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121615; --bg-2:#161b1a; --card:#1d2322; --fill:#252c2b; --fill-2:#2f3735;
+  --t1:#f1f3f2; --t2:#b0bab8; --t3:#7d8987; --line:#2a3130;
+  --primary:#5a9a98; --primary-hover:#6fb0ae; --primary-soft:#22302f; --on-primary:#0e1413;
+  --mine:#7fc0c3; --hero-1:#121615; --hero-2:#1b2826;
+  --shadow:0 2px 8px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;letter-spacing:-1px;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+small,.sm{letter-spacing:-.5px}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{width:min(1080px,100%);margin:0 auto}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;transition:background .25s,box-shadow .25s}
+.topbar.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.who{display:flex;align-items:center;gap:6px;font-size:14px}
+.who-name{color:var(--t2);margin-right:4px;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn{border:0;background:transparent;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--t2);text-decoration:none;white-space:nowrap}
+.tbtn:hover{background:var(--fill)}
+.tbtn.pri{background:var(--primary);color:var(--on-primary)}
+.tbtn.pri:hover{background:var(--primary-hover)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;
+  background:radial-gradient(60% 60% at 78% 45%,var(--hero-2) 0%,transparent 70%),linear-gradient(180deg,var(--hero-1),var(--bg))}
+.hero-inner{width:min(1080px,100%);margin:0 auto;padding-top:110px;padding-bottom:90px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+.eyebrow{display:inline-block;font-size:15px;font-weight:600;color:var(--primary);background:var(--primary-soft);padding:6px 12px;border-radius:8px}
+.hero h1{font-weight:800;font-size:clamp(34px,5.2vw,60px);line-height:1.25;margin:18px 0 18px}
+.hero p.lead{font-size:clamp(16px,1.5vw,18px);color:var(--t2);max-width:30em;margin:0 0 32px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:14px;padding:15px 24px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:var(--primary);color:var(--on-primary)}
+.btn-pri:hover{background:var(--primary-hover)}
+.btn-pri:disabled{background:var(--fill-2);color:var(--t3);cursor:not-allowed}
+.btn-sec{background:var(--primary-soft);color:var(--primary)}
+.btn-sec:hover{background:color-mix(in srgb,var(--primary-soft) 70%,var(--primary) 12%)}
+.btn-ghost{background:var(--fill);color:var(--t2);padding:9px 14px;font-size:14px;border-radius:10px}
+.stats{display:flex;gap:0;margin-top:44px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.stats div{padding:16px 24px;font-size:14px;color:var(--t3);letter-spacing:-.5px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:20px;font-weight:700;color:var(--t1);letter-spacing:-1px;white-space:nowrap}
+
+/* 3D scene */
+.stage{position:relative;width:min(540px,100%);justify-self:center}
+.stage img{display:block;width:100%;height:auto;animation:float 8s ease-in-out infinite}
+.obj{position:absolute}
+.float{animation:float 8s ease-in-out infinite}
+.f2{animation-delay:-2.5s;animation-duration:10s}
+.f3{animation-delay:-5s;animation-duration:12s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero,:root:not([data-theme="light"]) .topbar:not(.solid){--t1:#191f28;--t2:#4e5968;--t3:#8b95a1;--card:#ffffff;--line:#eceeef;--primary:#446A65;--primary-hover:#395753;--primary-soft:#e7efee;--on-primary:#fff;--hero-1:#f4f3ef;--hero-2:#e4eceb;--bg:#ffffff;--fill:#f1f3f3;--shadow:0 2px 8px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.06)}}
+:root[data-theme="dark"] .hero,:root[data-theme="dark"] .topbar:not(.solid){--t1:#191f28;--t2:#4e5968;--t3:#8b95a1;--card:#ffffff;--line:#eceeef;--primary:#446A65;--primary-hover:#395753;--primary-soft:#e7efee;--on-primary:#fff;--hero-1:#f4f3ef;--hero-2:#e4eceb;--bg:#ffffff;--fill:#f1f3f3;--shadow:0 2px 8px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.06)}
+.hero{color:var(--t1)}
+.topbar{color:var(--t1)}
+/* ---------- sections ---------- */
+.section{padding-block:72px 24px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin:0;line-height:1.3}
+.sec-head p{margin:6px 0 0;color:var(--t2);font-size:15px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--t3);flex-wrap:wrap;letter-spacing:-.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%}
+
+.month-label{grid-column:1/-1;font-size:17px;font-weight:700;color:var(--t1);margin:22px 0 2px}
+.dow{padding-bottom:2px}
+.month-label:first-child{margin-top:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{position:relative;text-align:left;border:0;background:var(--card);border-radius:18px;padding:14px 14px 12px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .15s,outline-color .15s;outline:2px solid transparent;outline-offset:-2px}
+.day.in{opacity:1;transform:none}
+.day:hover:not(:disabled){outline-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.day:disabled{cursor:not-allowed;background:var(--bg-2);box-shadow:none}
+.day:disabled .d-num{color:var(--t3)}
+.day.active{outline-color:var(--primary)}
+.d-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--t3);font-weight:500;letter-spacing:-.5px}
+.d-top.sun{color:#d4574e}.d-top.sat{color:var(--tteal)}
+.today-badge{font-size:11px;font-weight:700;background:var(--primary);color:var(--on-primary);padding:1px 7px;border-radius:6px}
+.d-num{font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 10px}
+.d-bar{height:4px;border-radius:999px;background:var(--fill);overflow:hidden}
+.d-bar i{display:block;height:100%;background:var(--primary);border-radius:inherit}
+.d-meta{font-size:12px;color:var(--t3);margin-top:7px;letter-spacing:-.5px;white-space:nowrap}
+.d-meta b{color:var(--t1);font-weight:600}
+.d-mine{color:var(--mine)!important;font-weight:700}
+.dow-row{display:contents}
+.dow{font-size:13px;color:var(--t3);text-align:center;font-weight:500;letter-spacing:-.5px}
+.pad{visibility:hidden}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(560px,100%);max-height:88svh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;
+  transform:translate(-50%,105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:8px 24px calc(0px + env(safe-area-inset-bottom,0px))}
+.sheet.open{transform:translate(-50%,0)}
+@media (min-width:760px){.sheet{bottom:50%;border-radius:24px;transform:translate(-50%,calc(50% + 30px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}.sheet.open{transform:translate(-50%,50%);opacity:1;pointer-events:auto}}
+.grab{width:36px;height:4px;border-radius:999px;background:var(--fill-2);margin:4px auto 14px}
+@media (min-width:760px){.grab{display:none}.sheet{padding-top:24px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.sheet-head h3{font-size:22px;font-weight:700;margin:0;line-height:1.35}
+.sheet-head p{margin:2px 0 0;font-size:14px;color:var(--t3);letter-spacing:-.5px}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;flex:none;color:var(--t2)}
+.tabs{display:flex;gap:4px;margin:18px 0 0;padding:4px;background:var(--fill);border-radius:12px;overflow-x:auto}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--t3);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.slot-group{font-size:14px;font-weight:600;color:var(--t2);margin:20px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{border:0;background:var(--fill);border-radius:12px;padding:12px 6px;text-align:center;font-size:16px;font-weight:600;transition:background .12s,color .12s}
+.slot small{display:block;font-size:12px;font-weight:500;color:var(--t3);margin-top:1px}
+.slot:hover:not(:disabled){background:var(--fill-2)}
+.slot.sel{background:var(--primary);color:var(--on-primary)}
+.slot.sel small{color:inherit;opacity:.85}
+.slot:disabled{background:transparent;color:var(--t3);box-shadow:inset 0 0 0 1px var(--line);cursor:not-allowed}
+.slot:disabled span{text-decoration:line-through}
+.slot.mine,.slot.mine:disabled{background:var(--primary-soft);color:var(--primary);box-shadow:none}
+.slot.mine small{color:var(--primary)}
+.slot.mine span{text-decoration:none}
+.sheet-foot{position:sticky;bottom:0;margin:22px -24px 0;padding:14px 24px calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sum{font-size:13px;color:var(--t3);letter-spacing:-.5px}
+.sum b{display:block;color:var(--t1);font-size:16px;font-weight:700;letter-spacing:-1px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;z-index:51;left:50%;top:50%;width:min(420px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--card);border-radius:24px;padding:28px 24px 24px;
+  transform:translate(-50%,-47%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.scrim.top{z-index:50}
+.modal h3{font-size:22px;font-weight:700;margin:0 0 4px}
+.modal .sub{color:var(--t2);font-size:15px;margin:0 0 20px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px;letter-spacing:-.5px}
+.field input,.field select{width:100%;border:0;background:var(--fill);border-radius:12px;padding:14px;font-size:16px;outline:none;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238b95a1' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field input:focus,.field select:focus{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.privacy-box{background:var(--bg-2);border-radius:12px;padding:14px;font-size:13px;color:var(--t2);max-height:150px;overflow:auto;margin:4px 0 12px;line-height:1.7;letter-spacing:-.5px}
+.privacy-box strong{color:var(--t1)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:16px;letter-spacing:-.5px}
+.check input{width:20px;height:20px;accent-color:var(--primary);margin-top:1px;flex:none}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin:-4px 0 10px;letter-spacing:-.5px}
+.w100{width:100%}
+.switch{text-align:center;font-size:14px;color:var(--t3);margin-top:16px;letter-spacing:-.5px}
+.switch button{border:0;background:none;color:var(--t2);font-weight:600;padding:2px 4px}
+
+/* ---------- my bookings ---------- */
+.mine-list{display:grid;gap:8px}
+.mine-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.mine-item b{font-weight:600}
+.mine-item small{display:block;color:var(--t3);font-size:13px}
+.empty{color:var(--t3);font-size:15px;padding:28px;background:var(--bg-2);border-radius:16px;text-align:center}
+
+/* ---------- guide ---------- */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.info{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.info .ic{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:grid;place-items:center;margin-bottom:14px}
+.info .ic svg{width:22px;height:22px}
+.info h4{margin:0 0 8px;font-size:17px;font-weight:700}
+.info p,.info li{color:var(--t2);font-size:15px;margin:0}
+.info ul{margin:0;padding-left:18px}
+.info li+li{margin-top:4px}
+.privacy-panel{margin-top:12px;background:var(--primary-soft);border-radius:20px;padding:26px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.privacy-panel .shield{width:48px;height:48px;border-radius:14px;background:var(--primary);display:grid;place-items:center}
+.privacy-panel h4{font-size:18px;font-weight:700;margin:2px 0 10px;color:var(--t1)}
+.privacy-panel dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:15px}
+.privacy-panel dt{font-weight:600;color:var(--t1)}
+.privacy-panel dd{margin:0;color:var(--t2)}
+footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;letter-spacing:-.5px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,16px);opacity:0;background:#2b3331;color:#fff;padding:13px 20px;border-radius:14px;font-size:15px;font-weight:500;transition:all .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.demo-flag{margin:14px 0 0;font-size:13px;color:var(--t3);letter-spacing:-.5px}
+
+
+/* ---------- file input ---------- */
+.field em{font-style:normal;color:var(--primary);font-weight:600;margin-left:4px}
+.file{display:flex;align-items:center;gap:12px;background:var(--fill);border-radius:12px;padding:10px;cursor:pointer;box-shadow:inset 0 0 0 1.5px transparent}
+.file:focus-within{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file .fb{flex:none;background:var(--card);color:var(--t1);font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.file .fn{font-size:14px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.5px}
+.file.has .fn{color:var(--t1)}
+.hint{font-size:12.5px;color:var(--t3);margin:6px 2px 0;letter-spacing:-.5px}
+
+/* ---------- status banner ---------- */
+.banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--primary-soft);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.banner.warn{background:color-mix(in srgb,#e5484d 10%,var(--card))}
+.banner b{display:block;font-size:16px}
+.banner p{margin:2px 0 0;font-size:14px;color:var(--t2);letter-spacing:-.5px}
+.banner .btn{padding:10px 16px;font-size:14px;border-radius:10px}
+
+/* ---------- admin ---------- */
+.admin-tabs{display:flex;gap:4px;padding:4px;background:var(--fill);border-radius:12px;width:fit-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.admin-tabs button{border:0;background:transparent;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--t3);white-space:nowrap}
+.admin-tabs button[aria-selected="true"]{background:var(--card);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.admin-tabs .cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:11px;line-height:18px;text-align:center}
+.alist{display:grid;gap:8px}
+.arow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.arow b{font-weight:700}
+.arow .m{font-size:13px;color:var(--t3);letter-spacing:-.5px}
+.arow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.arow .btn{padding:9px 14px;font-size:14px;border-radius:10px}
+.pill-s{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--fill);color:var(--t2);letter-spacing:-.5px}
+.pill-s.ok{background:var(--primary-soft);color:var(--primary)}
+.pill-s.no{background:color-mix(in srgb,#e5484d 12%,var(--card));color:var(--danger)}
+.roster-day{font-size:15px;font-weight:700;margin:14px 0 6px}
+.roster-day:first-child{margin-top:0}
+.admin-note{font-size:13px;color:var(--t3);margin:12px 2px 0;letter-spacing:-.5px}
+
+/* ---------- certificate viewer ---------- */
+.viewer{width:min(880px,calc(100% - 32px));padding:24px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.vdoc{background:var(--fill);border-radius:14px;min-height:420px;display:grid;place-items:center;overflow:hidden}
+.vdoc img{max-width:100%;max-height:70svh;display:block}
+.vdoc iframe{width:100%;height:70svh;border:0;background:#fff}
+.vdoc .ph{color:var(--t3);font-size:14px;padding:24px;text-align:center}
+.vinfo dl{margin:0 0 16px;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:15px}
+.vinfo dt{color:var(--t3)}
+.vinfo dd{margin:0;font-weight:600}
+.vchk{background:var(--bg-2);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.vchk .check{margin:6px 0}
+.vchk h5{margin:0 0 4px;font-size:14px}
+.vact{display:grid;gap:8px}
+.vrej{display:grid;gap:8px;margin-top:4px}
+.vrej select,.vrej input{width:100%;border:0;background:var(--fill);border-radius:10px;padding:11px 12px;font-size:15px;appearance:none}
+.btn-danger{background:color-mix(in srgb,#e5484d 12%,var(--card));color:var(--danger)}
+.demo-try{border:0;background:none;color:var(--primary);font-weight:600;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr}.vdoc{min-height:260px}.arow{grid-template-columns:1fr}.arow .acts{justify-content:flex-start}}
+
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding-top:84px;gap:4px}
+  .stage{width:min(320px,86%);order:-1;margin:0 auto 12px}
+  .stats{width:100%}
+  .stats div{flex:1;padding:14px 12px}
+  .stats b{font-size:18px}
+  .info-grid{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .dow,.pad{display:none}
+  .who-name{display:none}
+}
+@media (max-width:480px){
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .day{padding:12px 11px 10px;border-radius:16px}
+  .d-num{font-size:22px;margin-bottom:8px}
+  .brand{font-size:15px}
+  .brand svg{width:26px;height:26px}
+  .privacy-panel{grid-template-columns:1fr}
+  .privacy-panel dl{grid-template-columns:1fr;gap:2px}
+  .privacy-panel dd{margin-bottom:8px}
+  .sheet{padding-left:20px;padding-right:20px}
+  .sheet-foot{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .day{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar gut" id="topbar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#508C8B"/><stop offset="1" stop-color="#395753"/></linearGradient></defs>
+      <rect x="3" y="5" width="26" height="24" rx="7" fill="url(#lg)"/>
+      <path d="M3 12h26v-0a7 7 0 0 0-7-7H10a7 7 0 0 0-7 7z" fill="#F4F3EF" fill-opacity=".28"/>
+      <rect x="9" y="2.5" width="3" height="6" rx="1.5" fill="#F4F3EF"/><rect x="20" y="2.5" width="3" height="6" rx="1.5" fill="#F4F3EF"/>
+      <rect x="8" y="16" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/><rect x="14" y="16" width="4" height="4" rx="1.2" fill="#F4F3EF"/><rect x="20" y="16" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/>
+      <rect x="8" y="22" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/><rect x="14" y="22" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/>
+    </svg>
+    <span>인문대학 2호관 스터디룸 예약</span>
+  </a>
+  <div class="who" id="who"></div>
+</header>
+
+<section class="hero gut" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">제59대 청연 인문대학 학생회</span>
+      <h1>인문대학 스터디룸<br>시간제 예약 신청</h1>
+      <p class="lead">인문대학 2호관 스터디실 예약 사이트입니다. 1회 최대 3시간까지 예약 가능하며, 초과 이용이 필요할 경우 추가 예약이 가능합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-pri" href="#book">예약하기</a>
+        <button class="btn btn-sec" id="heroAuth" type="button">로그인 · 회원가입</button>
+      </div>
+      <div class="stats">
+        <div><b id="metaDays">30일</b>예약 가능 기간</div>
+        <div><b id="metaHours">09-18시</b>운영 시간</div>
+        <div><b id="metaLimit">3시간</b>1회 최대</div>
+      </div>
+    </div>
+
+    <div class="stage"><img src="hero.webp" alt="스터디실 예약을 상징하는 청록색 유리 캘린더, 체크 표시, 책, 연필 아이콘" width="1090" height="888" fetchpriority="high"></div>
+  </div>
+</section>
+
+<main>
+  <section class="section gut" id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>스터디실 예약 현황</h2><p>날짜를 선택하면 예약 가능한 시간을 확인할 수 있습니다.</p></div>
+        <div class="legend"><span><i style="background:var(--primary)"></i>예약률</span><span><i style="background:var(--mine)"></i>내 예약</span></div>
+      </div>
+      <div class="banner" id="statusBanner" hidden></div>
+      <div class="days" id="days"></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="mine" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>내 예약</h2><p>이용하지 않는 예약은 미리 취소해 주시기 바랍니다.</p></div></div>
+      <div class="mine-list" id="mineList"></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="admin" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>운영자 관리</h2><p>재학증명서와 가입 정보를 대조하여 승인합니다. 증명서 파일은 승인 또는 반려 즉시 삭제됩니다.</p></div><button class="btn btn-ghost" id="adminRefresh">새로고침</button></div>
+      <div class="admin-tabs" id="adminTabs" role="tablist">
+        <button role="tab" data-atab="pending" aria-selected="true">승인 대기<span class="cnt" id="cntPending">0</span></button>
+        <button role="tab" data-atab="rejected" aria-selected="false">반려</button>
+        <button role="tab" data-atab="approved" aria-selected="false">승인 완료</button>
+        <button role="tab" data-atab="roster" aria-selected="false">예약 명단</button>
+      </div>
+      <div class="alist" id="adminList"></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="info">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>이용 안내</h2></div></div>
+      <div class="info-grid">
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+          <h4>예약 방법</h4>
+          <ul><li>사이트 회원가입 시 최근 3개월 이내 발급된 재학증명서를 첨부합니다.</li><li>운영자가 증명서와 가입 정보를 대조하여 승인한 뒤 예약할 수 있습니다.</li><li>날짜를 선택한 뒤 원하는 시간을 고릅니다.</li><li>연속된 시간을 최대 3시간까지 한 번에 선택할 수 있습니다.</li></ul>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h4>이용 규칙</h4>
+          <ul><li id="ruleLimit">1회 최대 3시간까지 예약할 수 있으며, 초과 이용이 필요할 경우 추가 예약이 가능합니다.</li><li>이용하지 않을 경우 반드시 미리 취소해 주시기 바랍니다.</li><li>사용 후 정리정돈을 부탁드립니다.</li></ul>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h4>문의</h4>
+          <p>제59대 청연 인문대학 학생회 인스타그램(<a href="https://www.instagram.com/jbnu_humanities/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">@jbnu_humanities</a>) DM으로 문의해 주시기 바랍니다.</p>
+        </div>
+      </div>
+      <div class="privacy-panel" id="privacy">
+        <div class="shield"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div>
+          <h4>개인정보는 예약 목적으로만 이용하며, 절대 재사용하지 않습니다</h4>
+          <dl>
+            <dt>수집 항목</dt><dd>이메일, 학번, 이름, 학과, 재학증명서(최근 3개월 이내 발급)</dd>
+            <dt>이용 목적</dt><dd>재학생 본인 확인, 예약 관리, 노쇼·분쟁 발생 시 연락. 이 외의 목적(홍보, 마케팅, 다른 행사 명단 등)으로 재사용하지 않으며 제3자에게 제공하지 않습니다.</dd>
+            <dt>보관 기간</dt><dd>재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제합니다. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기합니다. 탈퇴를 요청하시면 즉시 삭제합니다.</dd>
+            <dt>공개 범위</dt><dd>다른 이용자에게는 예약 여부만 표시되며 이름과 학번은 공개되지 않습니다.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gut">© 제59대 전북대학교 청연 인문대학 학생회 · 인문대학 2호관 스터디실 예약</footer>
+</main>
+
+<!-- slot sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <div><h3 id="sheetTitle">날짜</h3><p id="sheetSub">시간을 선택해 주십시오</p></div>
+    <button class="x" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="tabs" id="roomTabs" role="tablist"></div>
+  <div id="slotArea"></div>
+  <div class="sheet-foot">
+    <div class="sum" id="sum"></div>
+    <button class="btn btn-pri" id="reserveBtn" disabled>예약하기</button>
+  </div>
+</div>
+
+<!-- auth modal -->
+<div class="scrim top" id="authScrim"></div>
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <form id="loginForm" autocomplete="on">
+    <h3 id="authTitle">로그인</h3>
+    <p class="sub">가입하신 이메일로 로그인해 주십시오.</p>
+    <label class="field"><span>이메일</span><input id="loginEmail" type="email" name="email" required autocomplete="email"></label>
+    <label class="field"><span>비밀번호</span><input id="loginPw" type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">로그인</button>
+    <div class="switch"><button type="button" data-go="signup">회원가입</button> · <button type="button" data-go="reset">비밀번호 찾기</button></div>
+  </form>
+
+  <form id="signupForm" hidden autocomplete="on">
+    <h3>회원가입</h3>
+    <p class="sub">최초 1회만 입력하시면 됩니다.</p>
+    <label class="field"><span>이메일</span><input id="suEmail" type="email" name="email" required autocomplete="email"></label>
+    <label class="field"><span>비밀번호 (6자 이상)</span><input id="suPw" type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+    <div class="row2">
+      <label class="field"><span>학번</span><input id="suId" name="studentId" required inputmode="numeric" pattern="\d{8,10}" placeholder="202612345" maxlength="10"></label>
+      <label class="field"><span>이름</span><input id="suName" name="name" required maxlength="20" autocomplete="name"></label>
+    </div>
+    <label class="field"><span>학과</span><select name="dept" required id="deptSelect"><option value="">학과를 선택해 주십시오</option></select></label>
+    <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
+      <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+      <p class="hint">인문대학 재학 증명을 위해 증명서의 이름·학번·학과와 발급일을 확인한 뒤 승인합니다. 승인까지 걸리는 시간은 1시간 내외이며, 승인 전에는 예약할 수 없습니다.</p>
+    </div>
+    <div class="privacy-box">
+      <strong>개인정보 수집·이용 동의</strong><br>
+      수집 항목: 이메일, 학번, 이름, 학과, 재학증명서<br>
+      이용 목적: 재학생 본인 확인, 스터디실 예약 관리, 노쇼·분쟁 발생 시 연락<br>
+      보관 기간: 재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기, 탈퇴 요청 시 즉시 삭제<br>
+      <strong>수집한 정보는 위 목적 외에는 절대 재사용하지 않으며, 홍보·마케팅·다른 행사 명단 등에 이용하거나 제3자에게 제공하지 않습니다.</strong><br>
+      동의를 거부하실 수 있으나, 이 경우 온라인 예약을 이용하실 수 없습니다.
+    </div>
+    <label class="check"><input id="suAgree" type="checkbox" name="agree" required><span>위 내용을 확인하였으며 개인정보 수집·이용에 동의합니다. (필수)</span></label>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">가입하기</button>
+    <div class="switch">이미 계정이 있으신가요? <button type="button" data-go="login">로그인</button></div>
+  </form>
+
+  <form id="certForm" hidden>
+    <h3>재학증명서 제출</h3>
+    <p class="sub">최근 3개월 이내 발급된 재학증명서를 첨부해 주십시오.</p>
+    <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
+      <label class="file" id="ceCertBox"><input id="ceCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+    </div>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">제출하기</button>
+  </form>
+
+  <form id="resetForm" hidden>
+    <h3>비밀번호 재설정</h3>
+    <p class="sub">가입하신 이메일로 재설정 링크를 보내드립니다.</p>
+    <label class="field"><span>이메일</span><input id="rsEmail" type="email" name="email" required autocomplete="email"></label>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">링크 보내기</button>
+    <div class="switch"><button type="button" data-go="login">로그인으로 돌아가기</button></div>
+  </form>
+</div>
+
+<div class="scrim top" id="viewScrim"></div>
+<div class="modal viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="sheet-head"><div><h3 id="vTitle">재학증명서 확인</h3><p id="vSub" class="sub" style="margin:0"></p></div><button class="x" id="vClose" aria-label="닫기">✕</button></div>
+  <div class="vgrid">
+    <div class="vdoc" id="vDoc"><div class="ph">불러오는 중…</div></div>
+    <div class="vinfo">
+      <dl id="vInfo"></dl>
+      <div class="vchk">
+        <h5>대조 항목</h5>
+        <label class="check"><input type="checkbox" class="vc"><span>증명서의 이름·학번이 가입 정보와 일치합니다.</span></label>
+        <label class="check"><input type="checkbox" class="vc"><span>소속 학과가 인문대학이며 가입 정보와 일치합니다.</span></label>
+        <label class="check"><input type="checkbox" class="vc"><span>발급일이 최근 3개월 이내이며 재학 상태입니다.</span></label>
+      </div>
+      <div class="vact">
+        <button class="btn btn-pri" id="vApprove" disabled>승인하기</button>
+        <div class="vrej">
+          <select id="vReason"><option value="">반려 사유 선택</option><option>발급일이 3개월을 초과했습니다.</option><option>증명서 정보가 가입 정보와 일치하지 않습니다.</option><option>파일을 식별할 수 없습니다.</option><option>인문대학 소속이 아닙니다.</option><option value="etc">기타 (직접 입력)</option></select>
+          <input id="vReasonEtc" placeholder="반려 사유를 입력해 주십시오" hidden maxlength="100">
+          <button class="btn btn-danger" id="vReject" disabled>반려하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* =========================================================
+   1) Firebase 설정 — Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)에서 복사해 붙여 넣으세요.
+      apiKey가 비어 있으면 '미리보기 모드'로 동작합니다(브라우저에만 저장, 실제 예약 아님).
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyBPC5j5LJ0EWZybVI1pJjNHbmMCJEfjFPs",
+  authDomain: "study-room-reservation-9e292.firebaseapp.com",
+  projectId: "study-room-reservation-9e292",
+  storageBucket: "study-room-reservation-9e292.firebasestorage.app",
+  messagingSenderId: "394752671524",
+  appId: "1:394752671524:web:cddaea8326599f49c4fdb1"
+};
+
+/* 2) 운영 설정 */
+const CONFIG = {
+  rooms: ["스터디실"],              // 방이 여러 개면 ["스터디실 A", "스터디실 B"]처럼 추가하면 탭이 생깁니다.
+  openHour: 9,                      // 첫 슬롯 시작 시각
+  closeHour: 18,                    // 마지막 슬롯 종료 시각
+  daysAhead: 30,                    // 오늘 포함 며칠까지 보여줄지 (최대 한 달)
+  maxHoursPerBooking: 3,            // 1회 최대 예약 시간 (연속 슬롯). 초과 시 추가 예약 가능
+  closedWeekdays: [],               // 휴무 요일 (0=일, 6=토). 예: [0, 6] 은 주말 휴무
+  allowedEmailDomain: "",           // 예: "jbnu.ac.kr" 로 두면 학교 메일만 가입 가능
+  maxCertMB: 5                      // 재학증명서 최대 용량
+};
+
+/* 3) 전북대학교 인문대학 학부 학과 12개 (human.jbnu.ac.kr 학과소개 기준, 2026) */
+const DEPARTMENTS = [
+  "국어국문학과","국제학부","영어영문학과","독일학과","프랑스·아프리카학과","스페인·중남미학과","일본학과",
+  "중어중문학과","사학과","철학과","고고문화인류학과","문헌정보학과"
+];
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const WK_KO = ["일","월","화","수","목","금","토"];
+const SLOTS = Array.from({length:CONFIG.closeHour-CONFIG.openHour},(_,i)=>CONFIG.openHour+i);
+const slotLabel = h => `${pad(h)}:00`;
+const slotKey = (date,room,h) => `${date}_${CONFIG.rooms.indexOf(room)}_${pad(h)}`;
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = ms => { if(!ms) return "-"; const d=new Date(ms); return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}` };
+const toMs = v => v?.toMillis ? v.toMillis() : (typeof v==="number" ? v : null);
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2800)}
+function safeLS(){try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);return localStorage}catch{const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}}
+const readDataURL = f => new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+
+const DATES = (()=>{const out=[];const t=new Date();t.setHours(0,0,0,0);for(let i=0;i<CONFIG.daysAhead;i++){const d=new Date(t);d.setDate(t.getDate()+i);out.push(d)}return out})();
+const START = ymd(DATES[0]), END = ymd(DATES[DATES.length-1]);
+const MAX = CONFIG.maxHoursPerBooking;
+
+const ERR_KO = {
+  "auth/invalid-email":"이메일 형식을 확인해 주십시오.",
+  "auth/email-already-in-use":"이미 가입된 이메일입니다. 로그인해 주십시오.",
+  "auth/weak-password":"비밀번호는 6자 이상이어야 합니다.",
+  "auth/invalid-credential":"이메일 또는 비밀번호가 일치하지 않습니다.",
+  "auth/wrong-password":"이메일 또는 비밀번호가 일치하지 않습니다.",
+  "auth/user-not-found":"가입되지 않은 이메일입니다.",
+  "auth/too-many-requests":"시도 횟수가 많습니다. 잠시 후 다시 시도해 주십시오.",
+  "slot-taken":"이미 예약된 시간입니다. 다른 시간을 선택해 주십시오.",
+  "limit":`1회 최대 ${MAX}시간까지 예약할 수 있습니다. 초과 이용이 필요할 경우 추가 예약이 가능합니다.`,
+  "not-approved":"운영자 승인 후 예약할 수 있습니다.",
+  "cert-type":"재학증명서는 PDF 또는 이미지 파일만 첨부할 수 있습니다.",
+  "cert-size":`재학증명서는 ${CONFIG.maxCertMB}MB 이하로 첨부해 주십시오.`,
+  "storage-full":"미리보기 모드의 저장 공간이 부족합니다. 더 작은 파일을 첨부해 주십시오.",
+  "permission-denied":"권한이 없습니다. 다시 로그인해 주십시오."
+};
+const errMsg = e => ERR_KO[e?.code] || ERR_KO[e?.message] || e?.message || "오류가 발생했습니다. 다시 시도해 주십시오.";
+function checkCert(file,maxMB=CONFIG.maxCertMB){
+  if(!file) throw {code:"cert-type"};
+  if(!(file.type.startsWith("image/")||file.type==="application/pdf")) throw {code:"cert-type"};
+  if(file.size>maxMB*1024*1024) throw {code:"cert-size", message:`재학증명서는 ${maxMB}MB 이하로 첨부해 주십시오.`};
+}
+
+/* ================= Firebase backend =================
+   users/{uid}            : studentId, name, dept, email, status(pending|approved|rejected), certUploaded, rejectReason …
+   certificates/{uid}     : name, type, size, chunks, uploadedAt   (파일 본문은 chunks/{i} 에 나눠 저장 → 무료 요금제로 동작)
+   reservations/{날짜_방_시각} : uid, date, room, hour
+   admins/{uid}           : 운영자 표시(콘솔에서 직접 추가)
+*/
+async function firebaseBackend(){
+  const V="10.12.2", base=`https://www.gstatic.com/firebasejs/${V}`;
+  const [{initializeApp},A,F] = await Promise.all([import(`${base}/firebase-app.js`),import(`${base}/firebase-auth.js`),import(`${base}/firebase-firestore.js`)]);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app), db = F.getFirestore(app);
+  const CHUNK = 700000;
+  let authCb = ()=>{};
+  async function loadMe(u){
+    const [snap, adm] = await Promise.all([F.getDoc(F.doc(db,"users",u.uid)), F.getDoc(F.doc(db,"admins",u.uid)).catch(()=>null)]);
+    return {uid:u.uid,email:u.email,...(snap.exists()?snap.data():{status:"pending",certUploaded:false,incomplete:true}),isAdmin:!!adm?.exists()};
+  }
+  async function deleteCert(uid){
+    const meta = await F.getDoc(F.doc(db,"certificates",uid));
+    const n = meta.exists() ? meta.data().chunks : 0;
+    for(let i=0;i<n;i++) await F.deleteDoc(F.doc(db,"certificates",uid,"chunks",String(i))).catch(()=>{});
+    await F.deleteDoc(F.doc(db,"certificates",uid)).catch(()=>{});
+  }
+  async function uploadCert(uid,file){
+    checkCert(file);
+    const b64 = (await readDataURL(file)).split(",")[1];
+    const parts = []; for(let i=0;i<b64.length;i+=CHUNK) parts.push(b64.slice(i,i+CHUNK));
+    await deleteCert(uid).catch(()=>{});
+    for(let i=0;i<parts.length;i++) await F.setDoc(F.doc(db,"certificates",uid,"chunks",String(i)),{data:parts[i]});
+    await F.setDoc(F.doc(db,"certificates",uid),{name:file.name.slice(0,120),type:file.type,size:file.size,chunks:parts.length,uploadedAt:F.serverTimestamp()});
+    await F.updateDoc(F.doc(db,"users",uid),{status:"pending",certUploaded:true,certUploadedAt:F.serverTimestamp()});
+  }
+  return {
+    mode:"firebase",
+    onAuth(cb){authCb=cb;A.onAuthStateChanged(auth,async u=>cb(u?await loadMe(u):null))},
+    async refreshMe(){ if(auth.currentUser) authCb(await loadMe(auth.currentUser)) },
+    async signUp({email,password,studentId,name,dept},file){
+      checkCert(file);
+      const cred = await A.createUserWithEmailAndPassword(auth,email,password);
+      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"pending",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
+      try{ await uploadCert(cred.user.uid,file) }catch(e){ console.error(e); toast("재학증명서 업로드에 실패했습니다. 다시 제출해 주십시오.") }
+      const me = await loadMe(cred.user); authCb(me); return me;
+    },
+    async resubmitCert(file){ await uploadCert(auth.currentUser.uid,file); await this.refreshMe() },
+    signIn:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
+    signOut:()=>A.signOut(auth),
+    resetPassword:e=>A.sendPasswordResetEmail(auth,e),
+    watchReservations(cb){
+      const q = F.query(F.collection(db,"reservations"),F.where("date",">=",START),F.where("date","<=",END));
+      return F.onSnapshot(q,s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);toast("예약 현황을 불러오지 못했습니다.")});
+    },
+    async reserve(date,room,hours){
+      const uid = auth.currentUser.uid;
+      await F.runTransaction(db,async tx=>{
+        const refs = hours.map(h=>F.doc(db,"reservations",slotKey(date,room,h)));
+        const snaps = await Promise.all(refs.map(r=>tx.get(r)));
+        if(snaps.some(s=>s.exists())) throw {code:"slot-taken"};
+        refs.forEach((r,i)=>tx.set(r,{uid,date,room,hour:hours[i],createdAt:F.serverTimestamp()}));
+      });
+    },
+    cancel:id=>F.deleteDoc(F.doc(db,"reservations",id)),
+    /* ----- 운영자 ----- */
+    async listUsers(status){
+      const s = await F.getDocs(F.query(F.collection(db,"users"),F.where("status","==",status)));
+      return s.docs.map(d=>({uid:d.id,...d.data()}));
+    },
+    async getCert(uid){
+      const meta = await F.getDoc(F.doc(db,"certificates",uid));
+      if(!meta.exists()) return null;
+      const m = meta.data(); let b64="";
+      for(let i=0;i<m.chunks;i++){ const c=await F.getDoc(F.doc(db,"certificates",uid,"chunks",String(i))); b64+=c.data().data; }
+      const bin = atob(b64), arr = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      return {name:m.name,type:m.type,url:URL.createObjectURL(new Blob([arr],{type:m.type}))};
+    },
+    async approve(uid){
+      await F.updateDoc(F.doc(db,"users",uid),{status:"approved",certUploaded:false,rejectReason:F.deleteField(),reviewedAt:F.serverTimestamp(),reviewedBy:auth.currentUser.uid});
+      await deleteCert(uid);
+    },
+    async reject(uid,reason){
+      await F.updateDoc(F.doc(db,"users",uid),{status:"rejected",certUploaded:false,rejectReason:reason,reviewedAt:F.serverTimestamp(),reviewedBy:auth.currentUser.uid});
+      await deleteCert(uid);
+    }
+  };
+}
+
+/* ================= 미리보기(데모) backend ================= */
+function sampleCert(name,sid,dept,issued){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842"><rect width="595" height="842" fill="#fff"/><rect x="24" y="24" width="547" height="794" fill="none" stroke="#d0d6d4" stroke-width="2" stroke-dasharray="8 6"/><text x="297" y="70" font-family="sans-serif" font-size="16" fill="#c0392b" text-anchor="middle">미리보기용 샘플 · 실제 증명서 아님</text><text x="297" y="150" font-family="sans-serif" font-size="34" font-weight="700" fill="#222" text-anchor="middle">재 학 증 명 서 (샘플)</text><g font-family="sans-serif" font-size="20" fill="#333"><text x="80" y="250">성명 : ${name}</text><text x="80" y="300">학번 : ${sid}</text><text x="80" y="350">소속 : 인문대학 ${dept}</text><text x="80" y="400">학적상태 : 재학</text><text x="80" y="450">발급일 : ${issued}</text></g><text x="297" y="640" font-family="sans-serif" font-size="18" fill="#666" text-anchor="middle">위 사람은 본교에 재학 중임을 증명합니다. (샘플)</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function demoBackend(){
+  const LS = safeLS(), K = "cy_studyroom_demo_v3";
+  let st; try{st=JSON.parse(LS.getItem(K))}catch{}
+  if(!st){
+    const now=Date.now(), day=86400000, iso=ms=>{const d=new Date(ms);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`};
+    st = {session:null, admins:["admin"], res:{}, certs:{}, users:{
+      admin:{email:"admin@demo.kr",pw:"admin123",studentId:"202011111",name:"홍보국장",dept:"사학과",status:"approved",createdAt:now-30*day},
+      s1:{email:"kim@demo.kr",pw:"x",studentId:"202412345",name:"김인문",dept:"국어국문학과",status:"approved",createdAt:now-9*day},
+      s2:{email:"lee@demo.kr",pw:"x",studentId:"202356789",name:"이청연",dept:"철학과",status:"approved",createdAt:now-8*day},
+      s3:{email:"park@demo.kr",pw:"x",studentId:"202522222",name:"박문헌",dept:"문헌정보학과",status:"pending",certUploaded:true,createdAt:now-2*day},
+      s4:{email:"choi@demo.kr",pw:"x",studentId:"202433333",name:"최사학",dept:"사학과",status:"pending",certUploaded:true,createdAt:now-day},
+      s5:{email:"jung@demo.kr",pw:"x",studentId:"202244444",name:"정고고",dept:"고고문화인류학과",status:"rejected",rejectReason:"발급일이 3개월을 초과했습니다.",createdAt:now-5*day}
+    }};
+    st.certs.s3={name:"재학증명서_박문헌.svg",type:"image/svg+xml",url:sampleCert("박문헌","202522222","문헌정보학과",iso(now-10*day))};
+    st.certs.s4={name:"재학증명서_최사학.svg",type:"image/svg+xml",url:sampleCert("최사학","202433333","사학과",iso(now-140*day))};
+    let seed = 7; const rnd=()=>((seed=(seed*9301+49297)%233280)/233280); const who=["s1","s2"];
+    DATES.slice(0,18).forEach(d=>{const date=ymd(d);SLOTS.forEach(h=>{CONFIG.rooms.forEach(room=>{if(rnd()<.28){const id=slotKey(date,room,h);st.res[id]={id,date,room,hour:h,uid:who[Math.floor(rnd()*2)]}}})})});
+  }
+  const save = () => { try{LS.setItem(K,JSON.stringify(st));return true}catch{return false} };
+  save();
+  let authCb=()=>{}, resCb=()=>{};
+  const me = () => st.session ? {uid:st.session,...st.users[st.session],isAdmin:st.admins.includes(st.session)} : null;
+  const emit = () => resCb(Object.values(st.res).filter(r=>r.date>=START&&r.date<=END));
+  const wait = ms => new Promise(r=>setTimeout(r,ms));
+  async function putCert(uid,file){
+    checkCert(file,2);
+    st.certs[uid]={name:file.name,type:file.type,url:await readDataURL(file)};
+    Object.assign(st.users[uid],{status:"pending",certUploaded:true,certUploadedAt:Date.now()});
+    if(!save()){ delete st.certs[uid]; st.users[uid].certUploaded=false; save(); throw {code:"storage-full"} }
+  }
+  return {
+    mode:"demo",
+    onAuth(cb){authCb=cb;cb(me())},
+    async refreshMe(){authCb(me())},
+    async signUp(f,file){await wait(300);
+      checkCert(file,2);
+      if(Object.values(st.users).some(u=>u.email===f.email)) throw {code:"auth/email-already-in-use"};
+      const uid="u"+Date.now(); st.users[uid]={email:f.email,pw:f.password,studentId:f.studentId,name:f.name,dept:f.dept,status:"pending",certUploaded:false,createdAt:Date.now()};
+      st.session=uid; save();
+      try{ await putCert(uid,file) }catch(e){ toast(errMsg(e)) }
+      authCb(me()); return me();},
+    async resubmitCert(file){await wait(300); await putCert(st.session,file); authCb(me())},
+    async signIn(e,p){await wait(300);
+      const hit = Object.entries(st.users).find(([,u])=>u.email===e&&u.pw===p);
+      if(!hit) throw {code:"auth/invalid-credential"}; st.session=hit[0]; save(); authCb(me());},
+    async signOut(){st.session=null;save();authCb(null)},
+    async resetPassword(){await wait(300)},
+    watchReservations(cb){resCb=cb;emit()},
+    async reserve(date,room,hours){await wait(300);
+      if(st.users[st.session]?.status!=="approved") throw {code:"not-approved"};
+      const ids=hours.map(h=>slotKey(date,room,h));
+      if(ids.some(id=>st.res[id])) throw {code:"slot-taken"};
+      ids.forEach((id,i)=>st.res[id]={id,date,room,hour:hours[i],uid:st.session}); save(); emit();},
+    async cancel(id){await wait(200);delete st.res[id];save();emit()},
+    async listUsers(status){await wait(150);return Object.entries(st.users).filter(([,u])=>u.status===status).map(([uid,u])=>({uid,...u,pw:undefined}))},
+    async getCert(uid){await wait(200);return st.certs[uid]||null},
+    async approve(uid){await wait(200);Object.assign(st.users[uid],{status:"approved",certUploaded:false,rejectReason:null,reviewedAt:Date.now()});delete st.certs[uid];save()},
+    async reject(uid,reason){await wait(200);Object.assign(st.users[uid],{status:"rejected",certUploaded:false,rejectReason:reason,reviewedAt:Date.now()});delete st.certs[uid];save()},
+    async demoAdmin(){st.session="admin";save();authCb(me())}
+  };
+}
+
+/* ================= state ================= */
+let backend, user=null, reservations=[], openDate=null, openRoom=CONFIG.rooms[0], sel=null;
+const approved = () => user?.status==="approved";
+const byKey = () => { const m=new Map(); reservations.forEach(r=>m.set(slotKey(r.date,r.room,r.hour),r)); return m };
+const isPast = (date,h) => { const now=new Date(); return date<ymd(now) || (date===ymd(now) && h<now.getHours()) };
+const selHours = () => sel ? Array.from({length:sel[1]-sel[0]+1},(_,i)=>sel[0]+i) : [];
+const freeSlot = (map,h) => !map.get(slotKey(openDate,openRoom,h)) && !isPast(openDate,h);
+
+/* ================= days ================= */
+let io; const seenDates = new Set();
+function renderDays(){
+  const box=$("#days"), map=byKey(), total=SLOTS.length*CONFIG.rooms.length;
+  let html="", lastMonth=-1; const dowRow=`<div class="dow-row">${["월","화","수","목","금","토","일"].map(w=>`<div class="dow">${w}</div>`).join("")}</div>`;
+  DATES.forEach((d,i)=>{
+    if(d.getMonth()!==lastMonth){
+      lastMonth=d.getMonth();
+      html+=`<div class="month-label">${d.getFullYear()}년 ${d.getMonth()+1}월</div>`+(i===0?dowRow:"");
+      const lead=(d.getDay()+6)%7; for(let k=0;k<lead;k++) html+=`<div class="pad"></div>`;
+    }
+    const date=ymd(d), closed=CONFIG.closedWeekdays.includes(d.getDay());
+    let booked=0, mine=0, pastN=0;
+    CONFIG.rooms.forEach(room=>SLOTS.forEach(h=>{const r=map.get(slotKey(date,room,h));if(r){booked++;if(user&&r.uid===user.uid)mine++}else if(isPast(date,h))pastN++}));
+    const left = closed?0:total-booked-pastN, pct=Math.round(booked/total*100);
+    const wk = d.getDay()===0?"sun":d.getDay()===6?"sat":"";
+    html+=`<button class="day${openDate===date?" active":""}" data-date="${date}" ${closed||(left<=0&&!mine)?"disabled":""} style="transition-delay:${(i%7)*50}ms">
+      <div class="d-top ${wk}"><span>${WK_KO[d.getDay()]}요일</span>${i===0?'<span class="today-badge">오늘</span>':""}</div>
+      <div class="d-num">${d.getDate()}</div>
+      <div class="d-bar"><i style="width:${closed?0:pct}%"></i></div>
+      <div class="d-meta">${closed?"휴무":mine?`<span class="d-mine">내 예약 ${mine}시간</span>`:left<=0?"예약 마감":`잔여 <b>${left}</b>시간`}</div>
+    </button>`;
+  });
+  box.innerHTML=html;
+  io?.disconnect();
+  io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seenDates.add(e.target.dataset.date);io.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+  box.querySelectorAll(".day").forEach(el=>{ if(seenDates.has(el.dataset.date)){el.style.transitionDelay="0ms";el.classList.add("in")} else io.observe(el) });
+}
+
+/* ================= status banner ================= */
+function renderBanner(){
+  const b=$("#statusBanner");
+  if(!user||approved()){b.hidden=true;return}
+  b.hidden=false; b.classList.toggle("warn",user.status==="rejected");
+  if(user.status==="rejected") b.innerHTML=`<div><b>가입 승인이 반려되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출해 주십시오.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
+  else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 운영자 확인 후 예약할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
+  else b.innerHTML=`<div><b>승인 대기 중입니다</b><p>운영자가 재학증명서와 가입 정보를 확인한 뒤 승인하면 예약할 수 있습니다. 승인까지 1시간 내외가 소요됩니다.</p></div>`;
+}
+
+/* ================= sheet ================= */
+function openSheet(date){
+  openDate=date; sel=null;
+  const d=new Date(date+"T00:00:00");
+  $("#sheetTitle").textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${WK_KO[d.getDay()]}요일`;
+  $("#sheetSub").textContent=`인문대학 2호관 · 연속 최대 ${MAX}시간 선택 가능`;
+  const tabs=$("#roomTabs");
+  tabs.hidden = CONFIG.rooms.length<2;
+  tabs.innerHTML = CONFIG.rooms.map(r=>`<button role="tab" aria-selected="${r===openRoom}" data-room="${esc(r)}">${esc(r)}</button>`).join("");
+  renderSlots();
+  $("#scrim").classList.add("open"); $("#sheet").classList.add("open");
+  document.querySelectorAll(".day").forEach(el=>el.classList.toggle("active",el.dataset.date===date));
+}
+function closeSheet(){openDate=null;sel=null;$("#scrim").classList.remove("open");$("#sheet").classList.remove("open");document.querySelectorAll(".day.active").forEach(el=>el.classList.remove("active"))}
+function renderSlots(){
+  if(!openDate) return;
+  const map=byKey(), hs=selHours();
+  const groups=[["오전",SLOTS.filter(h=>h<12)],["오후",SLOTS.filter(h=>h>=12&&h<18)],["저녁",SLOTS.filter(h=>h>=18)]].filter(g=>g[1].length);
+  $("#slotArea").innerHTML = groups.map(([label,list])=>`<div class="slot-group">${label}</div><div class="slots">${list.map(h=>{
+    const r=map.get(slotKey(openDate,openRoom,h)), mine=r&&user&&r.uid===user.uid, past=isPast(openDate,h), on=hs.includes(h);
+    const sub = mine?"내 예약":r?"예약 완료":past?"마감":on?"선택":"예약 가능";
+    return `<button class="slot${mine?" mine":""}${on?" sel":""}" data-h="${h}" ${r||past?"disabled":""}><span>${slotLabel(h)}</span><small>${sub}</small></button>`}).join("")}</div>`).join("");
+  const btn=$("#reserveBtn");
+  const hint = !user ? "예약하려면 로그인이 필요합니다" : !approved() ? "운영자 승인 후 예약할 수 있습니다" : `1회 최대 ${MAX}시간`;
+  $("#sum").innerHTML = hs.length
+    ? `<b>${slotLabel(hs[0])} – ${slotLabel(hs[hs.length-1]+1)}</b>${hs.length}시간 선택됨`
+    : `<b>시간을 선택해 주십시오</b>${hint}`;
+  btn.disabled=!hs.length || (user && !approved());
+  btn.textContent = !user ? "로그인 후 예약" : approved() ? "예약하기" : "승인 대기 중";
+}
+function pickSlot(h){
+  const map=byKey();
+  if(!sel){ sel=[h,h]; return }
+  const [a,b]=sel;
+  if(h>=a&&h<=b){ if(a===b) sel=null; else if(h===a) sel=[a+1,b]; else if(h===b) sel=[a,b-1]; else sel=[h,h]; return }
+  const na=Math.min(a,h), nb=Math.max(b,h);
+  for(let k=na;k<=nb;k++) if(!freeSlot(map,k)){ sel=[h,h]; return }
+  if(nb-na+1>MAX){ toast(errMsg({code:"limit"})); return }
+  sel=[na,nb];
+}
+
+/* ================= header + mine ================= */
+function renderWho(){
+  const w=$("#who");
+  if(user){ w.innerHTML=`<span class="who-name">${esc(user.name||"")}님</span>${user.isAdmin?`<a class="tbtn" href="#admin">관리자</a>`:""}<a class="tbtn" href="#mine">내 예약</a><button class="tbtn" id="logout">로그아웃</button>`; $("#heroAuth").textContent="내 예약 보기"; }
+  else { w.innerHTML=`<button class="tbtn pri" id="loginTop">로그인</button>`; $("#heroAuth").textContent="로그인 · 회원가입"; }
+  $("#mine").hidden=!user;
+  $("#admin").hidden=!user?.isAdmin;
+}
+function renderMine(){
+  if(!user) return;
+  const mine=reservations.filter(r=>r.uid===user.uid).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(b.hour)));
+  const box=$("#mineList");
+  if(!mine.length){box.innerHTML=`<div class="empty">${approved()?"예약 내역이 없습니다.":"승인이 완료되면 이곳에서 예약 내역을 확인할 수 있습니다."}</div>`;return}
+  box.innerHTML=mine.map(r=>{const d=new Date(r.date+"T00:00:00");const past=isPast(r.date,r.hour);
+    return `<div class="mine-item"><div><b>${d.getMonth()+1}월 ${d.getDate()}일 (${WK_KO[d.getDay()]}) ${slotLabel(r.hour)} – ${slotLabel(r.hour+1)}</b><small>인문대학 2호관 · ${esc(r.room)}</small></div>${past?`<small>이용 완료</small>`:`<button class="btn btn-ghost" data-cancel="${esc(r.id)}">취소</button>`}</div>`}).join("");
+}
+function renderAll(){renderWho();renderBanner();renderDays();renderSlots();renderMine();if(user?.isAdmin) loadAdmin()}
+
+/* ================= admin ================= */
+let atab="pending", adminCache={pending:[],rejected:[],approved:[]}, adminBusy=false;
+async function loadAdmin(){
+  if(adminBusy) return; adminBusy=true;
+  try{
+    const [p,r,a]=await Promise.all(["pending","rejected","approved"].map(s=>backend.listUsers(s)));
+    const byTime=(x,y)=>(toMs(y.certUploadedAt||y.createdAt)||0)-(toMs(x.certUploadedAt||x.createdAt)||0);
+    adminCache={pending:p.sort(byTime),rejected:r.sort(byTime),approved:a.sort((x,y)=>(x.name||"").localeCompare(y.name||"","ko"))};
+    $("#cntPending").textContent=adminCache.pending.length;
+    renderAdmin();
+  }catch(e){console.error(e);$("#adminList").innerHTML=`<div class="empty">회원 목록을 불러오지 못했습니다. 운영자 권한을 확인해 주십시오.</div>`}
+  finally{adminBusy=false}
+}
+function userLine(u){return `<div><b>${esc(u.name)}</b> <span class="m">${esc(u.studentId)} · ${esc(u.dept)}</span><div class="m">${esc(u.email)}</div></div>`}
+function renderAdmin(){
+  const box=$("#adminList");
+  if(atab==="roster") return renderRoster();
+  const list=adminCache[atab];
+  if(!list.length){box.innerHTML=`<div class="empty">${{pending:"승인 대기 중인 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
+  box.innerHTML=list.map(u=>{
+    if(atab==="pending") return `<div class="arow">${userLine(u)}<div class="m">${u.certUploaded?`<span class="pill-s">증명서 제출</span>`:`<span class="pill-s no">증명서 미제출</span>`}<br>가입 ${fmtDate(toMs(u.createdAt))}</div><div class="acts"><button class="btn btn-pri" data-review="${esc(u.uid)}" ${u.certUploaded?"":"disabled"}>확인 및 승인</button></div></div>`;
+    if(atab==="rejected") return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s no">반려</span><br>${esc(u.rejectReason||"")}</div><div class="acts"><span class="m">재제출 시 승인 대기로 이동</span></div></div>`;
+    return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s ok">승인</span><br>${u.reviewedAt?`승인 ${fmtDate(toMs(u.reviewedAt))}`:""}</div><div class="acts"></div></div>`;
+  }).join("");
+}
+function renderRoster(){
+  const box=$("#adminList"), people=Object.fromEntries(adminCache.approved.map(u=>[u.uid,u]));
+  const up=reservations.filter(r=>!isPast(r.date,r.hour)).sort((a,b)=>(a.date+pad(a.hour)).localeCompare(b.date+pad(b.hour)));
+  if(!up.length){box.innerHTML=`<div class="empty">예정된 예약이 없습니다.</div>`;return}
+  let html="", last="";
+  up.forEach(r=>{
+    if(r.date!==last){last=r.date;const d=new Date(r.date+"T00:00:00");html+=`<div class="roster-day">${d.getMonth()+1}월 ${d.getDate()}일 (${WK_KO[d.getDay()]})</div>`}
+    const u=people[r.uid];
+    html+=`<div class="arow"><div><b>${slotLabel(r.hour)} – ${slotLabel(r.hour+1)}</b> <span class="m">${esc(r.room)}</span></div><div>${u?`${esc(u.name)} <span class="m">${esc(u.studentId)} · ${esc(u.dept)}</span>`:`<span class="m">회원 정보 없음</span>`}</div><div class="acts"><button class="btn btn-ghost" data-cancel="${esc(r.id)}">예약 취소</button></div></div>`;
+  });
+  box.innerHTML=html+`<p class="admin-note">운영자는 모든 예약을 취소할 수 있습니다. 노쇼가 반복되는 경우 해당 회원에게 개별 연락해 주십시오.</p>`;
+}
+let reviewing=null, reviewUrl=null;
+async function openReview(uid){
+  const u=adminCache.pending.find(x=>x.uid===uid); if(!u) return;
+  reviewing=u;
+  $("#vSub").textContent=`제출 ${fmtDate(toMs(u.certUploadedAt||u.createdAt))}`;
+  $("#vInfo").innerHTML=`<dt>이름</dt><dd>${esc(u.name)}</dd><dt>학번</dt><dd>${esc(u.studentId)}</dd><dt>학과</dt><dd>${esc(u.dept)}</dd><dt>이메일</dt><dd style="font-weight:500">${esc(u.email)}</dd>`;
+  document.querySelectorAll(".vc").forEach(c=>c.checked=false);
+  $("#vReason").value=""; $("#vReasonEtc").hidden=true; $("#vReasonEtc").value="";
+  syncReview();
+  $("#vDoc").innerHTML=`<div class="ph">불러오는 중…</div>`;
+  $("#viewScrim").classList.add("open"); $("#viewer").classList.add("open");
+  try{
+    const c=await backend.getCert(uid);
+    if(!c){$("#vDoc").innerHTML=`<div class="ph">제출된 증명서가 없습니다.</div>`;return}
+    reviewUrl=c.url;
+    $("#vDoc").innerHTML = c.type==="application/pdf"
+      ? `<iframe title="재학증명서" src="${esc(c.url)}"></iframe>`
+      : `<img alt="재학증명서" src="${esc(c.url)}">`;
+    if(c.type==="application/pdf") $("#vDoc").insertAdjacentHTML("beforeend",`<a class="hint" href="${esc(c.url)}" target="_blank" rel="noopener">PDF가 보이지 않으면 새 창에서 열기</a>`);
+  }catch(e){console.error(e);$("#vDoc").innerHTML=`<div class="ph">증명서를 불러오지 못했습니다.</div>`}
+}
+function closeReview(){$("#viewScrim").classList.remove("open");$("#viewer").classList.remove("open");if(reviewUrl?.startsWith("blob:")) URL.revokeObjectURL(reviewUrl);reviewUrl=null;reviewing=null}
+function reasonText(){const v=$("#vReason").value;return v==="etc"?$("#vReasonEtc").value.trim():v}
+function syncReview(){
+  $("#vApprove").disabled=![...document.querySelectorAll(".vc")].every(c=>c.checked);
+  $("#vReject").disabled=!reasonText();
+}
+document.querySelectorAll(".vc").forEach(c=>c.addEventListener("change",syncReview));
+$("#vReason").addEventListener("change",()=>{$("#vReasonEtc").hidden=$("#vReason").value!=="etc";syncReview()});
+$("#vReasonEtc").addEventListener("input",syncReview);
+async function decide(ok){
+  if(!reviewing) return; const u=reviewing, btn=ok?$("#vApprove"):$("#vReject"); btn.disabled=true;
+  try{ ok ? await backend.approve(u.uid) : await backend.reject(u.uid,reasonText());
+    toast(ok?`${u.name}님의 가입을 승인했습니다.`:`${u.name}님의 가입을 반려했습니다.`); closeReview(); await loadAdmin(); }
+  catch(e){toast(errMsg(e)); btn.disabled=false}
+}
+
+/* ================= auth ================= */
+const VIEWS=["login","signup","reset","cert"];
+function openAuth(view="login"){showView(view);$("#authScrim").classList.add("open");$("#authModal").classList.add("open");setTimeout(()=>$(`#${view}Form input:not([type=file])`)?.focus(),250)}
+function closeAuth(){$("#authScrim").classList.remove("open");$("#authModal").classList.remove("open")}
+function showView(v){VIEWS.forEach(k=>$(`#${k}Form`).hidden=k!==v);document.querySelectorAll("[data-err]").forEach(e=>e.textContent="")}
+$("#deptSelect").insertAdjacentHTML("beforeend",DEPARTMENTS.map(d=>`<option>${d}</option>`).join(""));
+function busy(form,on,label){const b=form.querySelector("[type=submit]");b.disabled=on;if(label){b.dataset.l=b.dataset.l||b.textContent;b.textContent=on?label:b.dataset.l}}
+[["#suCert","#suCertBox"],["#ceCert","#ceCertBox"]].forEach(([i,bx])=>$(i).addEventListener("change",()=>{const f=$(i).files[0];$(bx).classList.toggle("has",!!f);$(bx).querySelector(".fn").textContent=f?`${f.name} (${(f.size/1048576).toFixed(1)}MB)`:"PDF 또는 이미지 (5MB 이하)"}));
+
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]");busy(f,true);
+  try{await backend.signIn(f.email.value.trim(),f.password.value);closeAuth();toast("로그인되었습니다.")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false)}});
+$("#signupForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]");
+  const data={email:f.email.value.trim(),password:f.password.value,studentId:f.studentId.value.trim(),name:f.name.value.trim(),dept:f.dept.value};
+  const file=$("#suCert").files[0];
+  if(CONFIG.allowedEmailDomain && !data.email.toLowerCase().endsWith("@"+CONFIG.allowedEmailDomain)){err.textContent=`@${CONFIG.allowedEmailDomain} 메일로만 가입할 수 있습니다.`;return}
+  if(!/^\d{8,10}$/.test(data.studentId)){err.textContent="학번은 숫자 8~10자리로 입력해 주십시오.";return}
+  if(!DEPARTMENTS.includes(data.dept)){err.textContent="학과를 선택해 주십시오.";return}
+  try{checkCert(file, backend.mode==="demo"?2:CONFIG.maxCertMB)}catch(x){err.textContent=file?errMsg(x):"재학증명서를 첨부해 주십시오.";return}
+  if(!f.agree.checked){err.textContent="개인정보 수집·이용에 동의하셔야 가입할 수 있습니다.";return}
+  busy(f,true,"제출 중…");
+  try{user=await backend.signUp(data,file);closeAuth();renderAll();toast("가입 신청이 완료되었습니다. 운영자 승인 후 예약할 수 있습니다.")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false,"제출 중…")}});
+$("#certForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]"),file=$("#ceCert").files[0];
+  try{checkCert(file, backend.mode==="demo"?2:CONFIG.maxCertMB)}catch(x){err.textContent=file?errMsg(x):"재학증명서를 첨부해 주십시오.";return}
+  busy(f,true,"제출 중…");
+  try{await backend.resubmitCert(file);closeAuth();toast("재학증명서를 제출했습니다. 운영자 승인을 기다려 주십시오.")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false,"제출 중…")}});
+$("#resetForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]");busy(f,true);
+  try{await backend.resetPassword(f.email.value.trim());toast("재설정 메일을 발송했습니다.");showView("login")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false)}});
+
+/* ================= events ================= */
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,a"); if(!t) return;
+  if(t.matches(".day")) return openSheet(t.dataset.date);
+  if(t.dataset.go) return showView(t.dataset.go);
+  if(t.hasAttribute("data-cert")) return openAuth("cert");
+  if(t.id==="loginTop") return openAuth("login");
+  if(t.id==="demoAdmin"){await backend.demoAdmin();toast("운영자 계정으로 로그인했습니다.");$("#admin").scrollIntoView({behavior:"smooth"});return}
+  if(t.id==="heroAuth"){ if(user) $("#mine").scrollIntoView({behavior:"smooth"}); else openAuth("login"); return }
+  if(t.id==="logout"){await backend.signOut();toast("로그아웃되었습니다.");return}
+  if(t.id==="sheetClose") return closeSheet();
+  if(t.id==="vClose") return closeReview();
+  if(t.id==="vApprove") return decide(true);
+  if(t.id==="vReject") return decide(false);
+  if(t.id==="adminRefresh") return loadAdmin();
+  if(t.dataset.atab){atab=t.dataset.atab;document.querySelectorAll("#adminTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderAdmin()}
+  if(t.dataset.review) return openReview(t.dataset.review);
+  if(t.dataset.room){openRoom=t.dataset.room;sel=null;document.querySelectorAll("#roomTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.room===openRoom));return renderSlots()}
+  if(t.matches(".slot")&&!t.disabled){pickSlot(+t.dataset.h);return renderSlots()}
+  if(t.id==="reserveBtn"){
+    if(!user) return openAuth("login");
+    if(!approved()){toast(errMsg({code:"not-approved"}));return}
+    const hs=selHours(); if(!hs.length) return;
+    if(hs.length>MAX){toast(errMsg({code:"limit"}));return}
+    t.disabled=true;t.textContent="예약 중…";
+    try{await backend.reserve(openDate,openRoom,hs);toast(`${slotLabel(hs[0])} – ${slotLabel(hs[hs.length-1]+1)} 예약이 완료되었습니다.`);sel=null;renderSlots()}
+    catch(x){toast(errMsg(x));sel=null;renderSlots()}
+    return}
+  if(t.dataset.cancel){t.disabled=true;try{await backend.cancel(t.dataset.cancel);toast("예약이 취소되었습니다.")}catch(x){toast(errMsg(x));t.disabled=false}}
+});
+$("#scrim").addEventListener("click",closeSheet);
+$("#authScrim").addEventListener("click",closeAuth);
+$("#viewScrim").addEventListener("click",closeReview);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeSheet();closeReview()}});
+const topbar=$("#topbar");
+const onScroll=()=>topbar.classList.toggle("solid",scrollY>40);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ================= boot ================= */
+$("#metaDays").textContent=`${CONFIG.daysAhead}일`;
+
+$("#metaHours").textContent=`${pad(CONFIG.openHour)}-${CONFIG.closeHour}시`;
+$("#metaLimit").textContent=`${MAX}시간`;
+(async()=>{
+  try{ backend = firebaseConfig.apiKey ? await firebaseBackend() : demoBackend(); }
+  catch(e){ console.error(e); backend = demoBackend(); toast("Firebase 연결에 실패하여 미리보기 모드로 실행합니다."); }
+  if(backend.mode==="demo") $(".stats").insertAdjacentHTML("afterend",`<p class="demo-flag">현재 미리보기 모드로, 실제 예약이 저장되지 않습니다.<button class="demo-try" id="demoAdmin" type="button">운영자 화면 체험하기</button></p>`);
+  backend.onAuth(u=>{user=u;renderAll()});
+  backend.watchReservations(list=>{reservations=list;renderDays();renderSlots();renderMine();if(user?.isAdmin&&atab==="roster")renderRoster()});
+  renderAll();
+  setInterval(()=>{renderDays();renderSlots()},60_000);
+})();
+</script>
+</body>
+</html>
