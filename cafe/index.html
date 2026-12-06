@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>인문대학 스터디카페 좌석 이용</title>
+<meta name="description" content="전북대학교 인문대학 스터디카페 좌석 이용 및 실시간 민원 접수 사이트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 청연 브랜드 팔레트: #446A65 #467978 #395753 #468A8F #508C8B #F4F3EF */
+:root{
+  --jade:#446A65; --teal:#467978; --deep:#395753; --tteal:#468A8F; --glass:#508C8B; --milk:#F4F3EF;
+  --bg:#ffffff; --bg-2:#f7f8f8; --card:#ffffff; --fill:#f1f3f3; --fill-2:#e7ebea;
+  --t1:#191f28; --t2:#4e5968; --t3:#8b95a1; --line:#eceeef;
+  --primary:#446A65; --primary-hover:#395753; --primary-soft:#e7efee; --on-primary:#ffffff;
+  --mine:#468A8F; --danger:#e5484d;
+  --hero-1:#f4f3ef; --hero-2:#e4eceb;
+  --shadow:0 2px 8px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121615; --bg-2:#161b1a; --card:#1d2322; --fill:#252c2b; --fill-2:#2f3735;
+    --t1:#f1f3f2; --t2:#b0bab8; --t3:#7d8987; --line:#2a3130;
+    --primary:#5a9a98; --primary-hover:#6fb0ae; --primary-soft:#22302f; --on-primary:#0e1413;
+    --mine:#7fc0c3; --hero-1:#121615; --hero-2:#1b2826;
+    --shadow:0 2px 8px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121615; --bg-2:#161b1a; --card:#1d2322; --fill:#252c2b; --fill-2:#2f3735;
+  --t1:#f1f3f2; --t2:#b0bab8; --t3:#7d8987; --line:#2a3130;
+  --primary:#5a9a98; --primary-hover:#6fb0ae; --primary-soft:#22302f; --on-primary:#0e1413;
+  --mine:#7fc0c3; --hero-1:#121615; --hero-2:#1b2826;
+  --shadow:0 2px 8px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;letter-spacing:-1px;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+small,.sm{letter-spacing:-.5px}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{width:min(1080px,100%);margin:0 auto}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;transition:background .25s,box-shadow .25s}
+.topbar.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.who{display:flex;align-items:center;gap:6px;font-size:14px}
+.who-name{color:var(--t2);margin-right:4px;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn{border:0;background:transparent;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--t2);text-decoration:none;white-space:nowrap}
+.tbtn:hover{background:var(--fill)}
+.tbtn.pri{background:var(--primary);color:var(--on-primary)}
+.tbtn.pri:hover{background:var(--primary-hover)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;
+  background:radial-gradient(60% 60% at 78% 45%,var(--hero-2) 0%,transparent 70%),linear-gradient(180deg,var(--hero-1),var(--bg))}
+.hero-inner{width:min(1080px,100%);margin:0 auto;padding-top:110px;padding-bottom:90px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+.eyebrow{display:inline-block;font-size:15px;font-weight:600;color:var(--primary);background:var(--primary-soft);padding:6px 12px;border-radius:8px}
+.hero h1{font-weight:800;font-size:clamp(34px,5.2vw,60px);line-height:1.25;margin:18px 0 18px}
+.hero p.lead{font-size:clamp(16px,1.5vw,18px);color:var(--t2);max-width:30em;margin:0 0 32px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:14px;padding:15px 24px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:var(--primary);color:var(--on-primary)}
+.btn-pri:hover{background:var(--primary-hover)}
+.btn-pri:disabled{background:var(--fill-2);color:var(--t3);cursor:not-allowed}
+.btn-sec{background:var(--primary-soft);color:var(--primary)}
+.btn-sec:hover{background:color-mix(in srgb,var(--primary-soft) 70%,var(--primary) 12%)}
+.btn-ghost{background:var(--fill);color:var(--t2);padding:9px 14px;font-size:14px;border-radius:10px}
+.stats{display:flex;gap:0;margin-top:44px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.stats div{padding:16px 24px;font-size:14px;color:var(--t3);letter-spacing:-.5px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:20px;font-weight:700;color:var(--t1);letter-spacing:-1px;white-space:nowrap}
+
+/* 3D scene */
+.stage{position:relative;width:min(540px,100%);justify-self:center}
+.stage img{display:block;width:100%;height:auto;animation:float 8s ease-in-out infinite}
+.obj{position:absolute}
+.float{animation:float 8s ease-in-out infinite}
+.f2{animation-delay:-2.5s;animation-duration:10s}
+.f3{animation-delay:-5s;animation-duration:12s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero,:root:not([data-theme="light"]) .topbar:not(.solid){--t1:#191f28;--t2:#4e5968;--t3:#8b95a1;--card:#ffffff;--line:#eceeef;--primary:#446A65;--primary-hover:#395753;--primary-soft:#e7efee;--on-primary:#fff;--hero-1:#f4f3ef;--hero-2:#e4eceb;--bg:#ffffff;--fill:#f1f3f3;--shadow:0 2px 8px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.06)}}
+:root[data-theme="dark"] .hero,:root[data-theme="dark"] .topbar:not(.solid){--t1:#191f28;--t2:#4e5968;--t3:#8b95a1;--card:#ffffff;--line:#eceeef;--primary:#446A65;--primary-hover:#395753;--primary-soft:#e7efee;--on-primary:#fff;--hero-1:#f4f3ef;--hero-2:#e4eceb;--bg:#ffffff;--fill:#f1f3f3;--shadow:0 2px 8px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.06)}
+.hero{color:var(--t1)}
+.topbar{color:var(--t1)}
+/* ---------- sections ---------- */
+.section{padding-block:72px 24px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin:0;line-height:1.3}
+.sec-head p{margin:6px 0 0;color:var(--t2);font-size:15px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--t3);flex-wrap:wrap;letter-spacing:-.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%}
+
+.month-label{grid-column:1/-1;font-size:17px;font-weight:700;color:var(--t1);margin:22px 0 2px}
+.dow{padding-bottom:2px}
+.month-label:first-child{margin-top:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{position:relative;text-align:left;border:0;background:var(--card);border-radius:18px;padding:14px 14px 12px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .15s,outline-color .15s;outline:2px solid transparent;outline-offset:-2px}
+.day.in{opacity:1;transform:none}
+.day:hover:not(:disabled){outline-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.day:disabled{cursor:not-allowed;background:var(--bg-2);box-shadow:none}
+.day:disabled .d-num{color:var(--t3)}
+.day.active{outline-color:var(--primary)}
+.d-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--t3);font-weight:500;letter-spacing:-.5px}
+.d-top.sun{color:#d4574e}.d-top.sat{color:var(--tteal)}
+.today-badge{font-size:11px;font-weight:700;background:var(--primary);color:var(--on-primary);padding:1px 7px;border-radius:6px}
+.d-num{font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 10px}
+.d-bar{height:4px;border-radius:999px;background:var(--fill);overflow:hidden}
+.d-bar i{display:block;height:100%;background:var(--primary);border-radius:inherit}
+.d-meta{font-size:12px;color:var(--t3);margin-top:7px;letter-spacing:-.5px;white-space:nowrap}
+.d-meta b{color:var(--t1);font-weight:600}
+.d-mine{color:var(--mine)!important;font-weight:700}
+.dow-row{display:contents}
+.dow{font-size:13px;color:var(--t3);text-align:center;font-weight:500;letter-spacing:-.5px}
+.pad{visibility:hidden}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(560px,100%);max-height:88svh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;
+  transform:translate(-50%,105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:8px 24px calc(0px + env(safe-area-inset-bottom,0px))}
+.sheet.open{transform:translate(-50%,0)}
+@media (min-width:760px){.sheet{bottom:50%;border-radius:24px;transform:translate(-50%,calc(50% + 30px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}.sheet.open{transform:translate(-50%,50%);opacity:1;pointer-events:auto}}
+.grab{width:36px;height:4px;border-radius:999px;background:var(--fill-2);margin:4px auto 14px}
+@media (min-width:760px){.grab{display:none}.sheet{padding-top:24px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.sheet-head h3{font-size:22px;font-weight:700;margin:0;line-height:1.35}
+.sheet-head p{margin:2px 0 0;font-size:14px;color:var(--t3);letter-spacing:-.5px}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;flex:none;color:var(--t2)}
+.tabs{display:flex;gap:4px;margin:18px 0 0;padding:4px;background:var(--fill);border-radius:12px;overflow-x:auto}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--t3);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.slot-group{font-size:14px;font-weight:600;color:var(--t2);margin:20px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{border:0;background:var(--fill);border-radius:12px;padding:12px 6px;text-align:center;font-size:16px;font-weight:600;transition:background .12s,color .12s}
+.slot small{display:block;font-size:12px;font-weight:500;color:var(--t3);margin-top:1px}
+.slot:hover:not(:disabled){background:var(--fill-2)}
+.slot.sel{background:var(--primary);color:var(--on-primary)}
+.slot.sel small{color:inherit;opacity:.85}
+.slot:disabled{background:transparent;color:var(--t3);box-shadow:inset 0 0 0 1px var(--line);cursor:not-allowed}
+.slot:disabled span{text-decoration:line-through}
+.slot.mine,.slot.mine:disabled{background:var(--primary-soft);color:var(--primary);box-shadow:none}
+.slot.mine small{color:var(--primary)}
+.slot.mine span{text-decoration:none}
+.sheet-foot{position:sticky;bottom:0;margin:22px -24px 0;padding:14px 24px calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sum{font-size:13px;color:var(--t3);letter-spacing:-.5px}
+.sum b{display:block;color:var(--t1);font-size:16px;font-weight:700;letter-spacing:-1px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;z-index:51;left:50%;top:50%;width:min(420px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--card);border-radius:24px;padding:28px 24px 24px;
+  transform:translate(-50%,-47%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.scrim.top{z-index:50}
+.modal h3{font-size:22px;font-weight:700;margin:0 0 4px}
+.modal .sub{color:var(--t2);font-size:15px;margin:0 0 20px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px;letter-spacing:-.5px}
+.field input,.field select{width:100%;border:0;background:var(--fill);border-radius:12px;padding:14px;font-size:16px;outline:none;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238b95a1' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field input:focus,.field select:focus{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.privacy-box{background:var(--bg-2);border-radius:12px;padding:14px;font-size:13px;color:var(--t2);max-height:150px;overflow:auto;margin:4px 0 12px;line-height:1.7;letter-spacing:-.5px}
+.privacy-box strong{color:var(--t1)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:16px;letter-spacing:-.5px}
+.check input{width:20px;height:20px;accent-color:var(--primary);margin-top:1px;flex:none}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin:-4px 0 10px;letter-spacing:-.5px}
+.w100{width:100%}
+.switch{text-align:center;font-size:14px;color:var(--t3);margin-top:16px;letter-spacing:-.5px}
+.switch button{border:0;background:none;color:var(--t2);font-weight:600;padding:2px 4px}
+
+/* ---------- my bookings ---------- */
+.mine-list{display:grid;gap:8px}
+.mine-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.mine-item b{font-weight:600}
+.mine-item small{display:block;color:var(--t3);font-size:13px}
+.empty{color:var(--t3);font-size:15px;padding:28px;background:var(--bg-2);border-radius:16px;text-align:center}
+
+/* ---------- guide ---------- */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.info{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.info .ic{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:grid;place-items:center;margin-bottom:14px}
+.info .ic svg{width:22px;height:22px}
+.info h4{margin:0 0 8px;font-size:17px;font-weight:700}
+.info p,.info li{color:var(--t2);font-size:15px;margin:0}
+.info ul{margin:0;padding-left:18px}
+.info li+li{margin-top:4px}
+.privacy-panel{margin-top:12px;background:var(--primary-soft);border-radius:20px;padding:26px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.privacy-panel .shield{width:48px;height:48px;border-radius:14px;background:var(--primary);display:grid;place-items:center}
+.privacy-panel h4{font-size:18px;font-weight:700;margin:2px 0 10px;color:var(--t1)}
+.privacy-panel dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:15px}
+.privacy-panel dt{font-weight:600;color:var(--t1)}
+.privacy-panel dd{margin:0;color:var(--t2)}
+footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;letter-spacing:-.5px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,16px);opacity:0;background:#2b3331;color:#fff;padding:13px 20px;border-radius:14px;font-size:15px;font-weight:500;transition:all .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.demo-flag{margin:14px 0 0;font-size:13px;color:var(--t3);letter-spacing:-.5px}
+
+
+/* ---------- file input ---------- */
+.field em{font-style:normal;color:var(--primary);font-weight:600;margin-left:4px}
+.file{display:flex;align-items:center;gap:12px;background:var(--fill);border-radius:12px;padding:10px;cursor:pointer;box-shadow:inset 0 0 0 1.5px transparent}
+.file:focus-within{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file .fb{flex:none;background:var(--card);color:var(--t1);font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.file .fn{font-size:14px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.5px}
+.file.has .fn{color:var(--t1)}
+.hint{font-size:12.5px;color:var(--t3);margin:6px 2px 0;letter-spacing:-.5px}
+
+/* ---------- status banner ---------- */
+.banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--primary-soft);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.banner.warn{background:color-mix(in srgb,#e5484d 10%,var(--card))}
+.banner b{display:block;font-size:16px}
+.banner p{margin:2px 0 0;font-size:14px;color:var(--t2);letter-spacing:-.5px}
+.banner .btn{padding:10px 16px;font-size:14px;border-radius:10px}
+
+/* ---------- admin ---------- */
+.admin-tabs{display:flex;gap:4px;padding:4px;background:var(--fill);border-radius:12px;width:fit-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.admin-tabs button{border:0;background:transparent;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--t3);white-space:nowrap}
+.admin-tabs button[aria-selected="true"]{background:var(--card);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.admin-tabs .cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:11px;line-height:18px;text-align:center}
+.alist{display:grid;gap:8px}
+.arow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.arow b{font-weight:700}
+.arow .m{font-size:13px;color:var(--t3);letter-spacing:-.5px}
+.arow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.arow .btn{padding:9px 14px;font-size:14px;border-radius:10px}
+.pill-s{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--fill);color:var(--t2);letter-spacing:-.5px}
+.pill-s.ok{background:var(--primary-soft);color:var(--primary)}
+.pill-s.no{background:color-mix(in srgb,#e5484d 12%,var(--card));color:var(--danger)}
+.roster-day{font-size:15px;font-weight:700;margin:14px 0 6px}
+.roster-day:first-child{margin-top:0}
+.admin-note{font-size:13px;color:var(--t3);margin:12px 2px 0;letter-spacing:-.5px}
+
+/* ---------- certificate viewer ---------- */
+.viewer{width:min(880px,calc(100% - 32px));padding:24px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.vdoc{background:var(--fill);border-radius:14px;min-height:420px;display:grid;place-items:center;overflow:hidden}
+.vdoc img{max-width:100%;max-height:70svh;display:block}
+.vdoc iframe{width:100%;height:70svh;border:0;background:#fff}
+.vdoc .ph{color:var(--t3);font-size:14px;padding:24px;text-align:center}
+.vinfo dl{margin:0 0 16px;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:15px}
+.vinfo dt{color:var(--t3)}
+.vinfo dd{margin:0;font-weight:600}
+.vchk{background:var(--bg-2);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.vchk .check{margin:6px 0}
+.vchk h5{margin:0 0 4px;font-size:14px}
+.vact{display:grid;gap:8px}
+.vrej{display:grid;gap:8px;margin-top:4px}
+.vrej select,.vrej input{width:100%;border:0;background:var(--fill);border-radius:10px;padding:11px 12px;font-size:15px;appearance:none}
+.btn-danger{background:color-mix(in srgb,#e5484d 12%,var(--card));color:var(--danger)}
+.demo-try{border:0;background:none;color:var(--primary);font-weight:600;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr}.vdoc{min-height:260px}.arow{grid-template-columns:1fr}.arow .acts{justify-content:flex-start}}
+
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding-top:84px;gap:4px}
+  .stage{width:min(320px,86%);order:-1;margin:0 auto 12px}
+  .stats{width:100%}
+  .stats div{flex:1;padding:14px 12px}
+  .stats b{font-size:18px}
+  .info-grid{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .dow,.pad{display:none}
+  .who-name{display:none}
+}
+@media (max-width:480px){
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .day{padding:12px 11px 10px;border-radius:16px}
+  .d-num{font-size:22px;margin-bottom:8px}
+  .brand{font-size:15px}
+  .brand svg{width:26px;height:26px}
+  .privacy-panel{grid-template-columns:1fr}
+  .privacy-panel dl{grid-template-columns:1fr;gap:2px}
+  .privacy-panel dd{margin-bottom:8px}
+  .sheet{padding-left:20px;padding-right:20px}
+  .sheet-foot{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .day{opacity:1;transform:none}
+}
+
+/* =================== 스터디카페 전용 =================== */
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--t2);letter-spacing:-.5px}
+.live i{width:8px;height:8px;border-radius:50%;background:#2fb67c;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,182,124,.45)}70%{box-shadow:0 0 0 8px rgba(47,182,124,0)}100%{box-shadow:0 0 0 0 rgba(47,182,124,0)}}
+.legend i.sq{border-radius:3px;width:10px;height:10px}
+
+/* ---------- seat map ---------- */
+.room{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:22px 22px 18px;overflow-x:auto}
+.wall{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--t3);letter-spacing:-.5px;max-width:860px;margin:0 auto}
+.wall::before,.wall::after{content:"";flex:1;height:1px;background:var(--line)}
+.wall.top{margin-bottom:14px}.wall.bottom{margin-top:14px}
+.map{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:6px;min-width:calc(var(--cols) * 34px);max-width:860px;margin:0 auto}
+.aisle{grid-column:1/-1;height:18px}
+.desk{height:10px;margin:2px -3px;background:var(--fill-2);border-radius:2px}
+.seat{position:relative;border:0;height:60px;margin:3px 0;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 4px;line-height:1.15;transition:background .12s,transform .1s,box-shadow .12s;outline:2px solid transparent;outline-offset:1px}
+.seat b{font-size:16px;font-weight:700}
+.seat small{display:block;font-size:10.5px;font-weight:600;letter-spacing:-.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.seat:hover:not(:disabled){background:color-mix(in srgb,var(--primary-soft) 70%,var(--primary) 18%)}
+.seat:active:not(:disabled){transform:scale(.96)}
+.seat.busy{background:var(--fill);color:var(--t3);background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--fill-2) 80%,transparent) 6px 8px)}
+.seat.busy:disabled{cursor:not-allowed}
+.seat.adm{background:color-mix(in srgb,var(--primary) 16%,var(--card));background-image:none;color:var(--t1)}
+.seat.adm:hover{background:color-mix(in srgb,var(--primary) 26%,var(--card))}
+.seat.adm.soon{box-shadow:inset 0 -3px 0 #f5a524}
+.seat.mine{background:var(--mine);color:#fff}
+.seat.mine:hover:not(:disabled){background:var(--mine);filter:brightness(1.05)}
+.seat.active{outline-color:var(--primary)}
+.room-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--t3);letter-spacing:-.5px}
+
+/* ---------- seat sheet ---------- */
+.sinfo{margin:18px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;font-size:15px;background:var(--bg-2);border-radius:14px;padding:16px 18px}
+.sinfo dt{color:var(--t3)}
+.sinfo dd{margin:0;font-weight:600}
+.snote{margin:12px 2px 0;font-size:13.5px;color:var(--t2);letter-spacing:-.5px}
+.snote.warn{color:#b7791f}
+.foot-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- my seat ---------- */
+.now-card{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+.now-num{width:72px;height:72px;border-radius:18px;background:var(--mine);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;line-height:1}
+.now-num small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:2px;letter-spacing:-.5px}
+.now-card h4{margin:0;font-size:18px;font-weight:700}
+.now-card p{margin:2px 0 10px;color:var(--t2);font-size:14px;letter-spacing:-.5px}
+.now-bar{height:6px;border-radius:999px;background:var(--fill);overflow:hidden;max-width:420px}
+.now-bar i{display:block;height:100%;background:var(--mine);border-radius:inherit;transition:width .4s}
+.now-acts{display:flex;gap:8px;flex-wrap:wrap}
+.now-acts .btn{padding:11px 16px;font-size:15px;border-radius:12px}
+.sub-h{font-size:17px;font-weight:700;margin:26px 0 10px}
+
+/* ---------- report ---------- */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cat{border:0;text-align:left;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s,background .15s}
+.cat .ci{grid-row:span 2;width:44px;height:44px;border-radius:13px;background:var(--primary-soft);display:grid;place-items:center}
+.cat .ci svg{width:22px;height:22px}
+.cat b{font-size:16px;font-weight:700}
+.cat span{font-size:13px;color:var(--t3);letter-spacing:-.5px;line-height:1.4}
+.cat:hover{outline-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.cat[aria-pressed="true"]{outline-color:var(--primary);background:color-mix(in srgb,var(--primary-soft) 55%,var(--card))}
+.report-form{margin-top:12px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px 24px}
+.report-form .row2{grid-template-columns:minmax(0,200px) 1fr;align-items:start}
+.field textarea{width:100%;border:0;background:var(--fill);border-radius:12px;padding:14px;font:inherit;font-size:16px;letter-spacing:inherit;color:inherit;outline:none;resize:vertical;min-height:52px;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s}
+.field textarea:focus{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.report-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.report-foot .hint{margin:0}
+.my-c{display:grid;gap:8px}
+
+/* ---------- complaint desk ---------- */
+.desk-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.desk-bar .admin-tabs{margin-bottom:0}
+.clist{display:grid;gap:8px}
+.citem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.citem.new{box-shadow:inset 4px 0 0 var(--danger),var(--shadow)}
+.citem.fresh{animation:fresh 1.2s ease 2}
+@keyframes fresh{50%{background:color-mix(in srgb,#e5484d 9%,var(--card))}}
+.citem .ci{width:42px;height:42px;border-radius:12px;background:var(--primary-soft);display:grid;place-items:center}
+.citem .ci svg{width:21px;height:21px}
+.ctop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctop b{font-size:16px}
+.cmsg{margin:6px 0 0;font-size:15px;color:var(--t1)}
+.creply{margin:6px 0 0;font-size:14px;color:var(--primary);background:var(--primary-soft);border-radius:10px;padding:8px 12px;letter-spacing:-.5px}
+.citem .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;width:300px;max-width:100%}
+.citem .acts .btn{padding:9px 14px;font-size:14px;border-radius:10px}
+.citem .acts input{width:100%;border:0;background:var(--fill);border-radius:10px;padding:9px 12px;font-size:14px;outline:none}
+.citem .acts input:focus{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.pill-s.wait{background:color-mix(in srgb,#f5a524 16%,var(--card));color:#b7791f}
+.pill-s.alert{background:color-mix(in srgb,#e5484d 12%,var(--card));color:var(--danger)}
+.notify-on{color:var(--primary)!important;background:var(--primary-soft)!important}
+.staff-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.staff-add select{flex:1;min-width:200px;border:0;background:var(--fill);border-radius:10px;padding:11px 12px;font-size:15px;appearance:none}
+
+@media (max-width:860px){
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .now-card{grid-template-columns:auto 1fr}
+  .now-acts{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .room{padding:16px 12px 14px;border-radius:20px}
+  .seat{height:48px;border-radius:10px}
+  .seat b{font-size:14px}
+  .seat small{display:none}
+  .citem{grid-template-columns:auto minmax(0,1fr)}
+  .citem .acts{grid-column:1/-1;width:auto;justify-content:stretch}
+  .citem .acts .btn{flex:1}
+  .report-form .row2{grid-template-columns:1fr}
+  .report-form{padding:18px}
+}
+@media (max-width:480px){
+  .cat{padding:14px;gap:2px 10px}
+  .cat .ci{width:38px;height:38px}
+  .cat span{display:none}
+  .cat .ci{grid-row:auto}
+  .sinfo{grid-template-columns:1fr;gap:2px}
+  .sinfo dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar gut" id="topbar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#508C8B"/><stop offset="1" stop-color="#395753"/></linearGradient></defs>
+      <rect x="3" y="5" width="26" height="24" rx="7" fill="url(#lg)"/>
+      <path d="M3 12h26v-0a7 7 0 0 0-7-7H10a7 7 0 0 0-7 7z" fill="#F4F3EF" fill-opacity=".28"/>
+      <rect x="9" y="2.5" width="3" height="6" rx="1.5" fill="#F4F3EF"/><rect x="20" y="2.5" width="3" height="6" rx="1.5" fill="#F4F3EF"/>
+      <rect x="8" y="16" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/><rect x="14" y="16" width="4" height="4" rx="1.2" fill="#F4F3EF"/><rect x="20" y="16" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/>
+      <rect x="8" y="22" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/><rect x="14" y="22" width="4" height="4" rx="1.2" fill="#F4F3EF" fill-opacity=".55"/>
+    </svg>
+    <span>인문대학 스터디카페 좌석 이용</span>
+  </a>
+  <div class="who" id="who"></div>
+</header>
+
+<section class="hero gut" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">제59대 청연 인문대학 학생회</span>
+      <h1>인문대학 스터디카페<br>좌석 이용 신청</h1>
+      <p class="lead">원하는 좌석을 선택하면 바로 이용할 수 있습니다. 1회 최대 4시간 이용 가능하며, 종료 30분 전부터 연장할 수 있습니다. 불편한 점은 바로 옆 학생회실에 실시간으로 알려 주시기 바랍니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-pri" href="#seats">좌석 선택하기</a>
+        <button class="btn btn-sec" id="heroAuth" type="button">로그인 · 회원가입</button>
+      </div>
+      <div class="stats">
+        <div><b id="metaLeft">-석</b>지금 잔여 좌석</div>
+        <div><b id="metaTotal">48석</b>전체 좌석</div>
+        <div><b id="metaHours">09-18시</b>운영 시간</div>
+      </div>
+    </div>
+
+    <div class="stage"><img src="hero.webp" alt="스터디카페 좌석 이용을 상징하는 청록색 유리 좌석 배치판, 무드등, 펼친 책, 연필 아이콘" width="1090" height="888" fetchpriority="high"></div>
+  </div>
+</section>
+
+<main>
+  <section class="section gut" id="seats">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>스터디카페 좌석 현황</h2><p>빈 좌석을 선택하면 바로 이용을 시작할 수 있습니다.</p></div>
+        <div class="legend"><span><i class="sq" style="background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)"></i>이용 가능</span><span><i class="sq" style="background:var(--fill-2)"></i>사용 중</span><span><i class="sq" style="background:var(--mine)"></i>내 자리</span></div>
+      </div>
+      <div class="banner" id="statusBanner" hidden></div>
+      <div class="room">
+        <div class="wall top" id="wallTop">창가</div>
+        <div class="map" id="map"></div>
+        <div class="wall bottom" id="wallBottom">출입문 · 학생회실 방향</div>
+      </div>
+      <div class="room-foot"><span class="live"><i></i><span id="liveText">실시간 반영 중</span></span><span id="mapNote">배치도는 임시안이며, 실제 배치에 맞춰 변경될 예정입니다.</span></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="mine" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>내 이용 현황</h2><p>자리를 비울 때는 반드시 퇴실 처리해 주시기 바랍니다.</p></div></div>
+      <div id="mineBox"></div>
+      <h3 class="sub-h">내가 보낸 민원</h3>
+      <div class="my-c" id="myComplaints"></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="report">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>불편 사항 신고</h2><p>바로 옆 학생회실의 민원 담당자에게 실시간으로 전달됩니다.</p></div></div>
+      <div class="cats" id="cats"></div>
+      <form class="report-form" id="reportForm">
+        <div class="row2">
+          <label class="field"><span>좌석 번호</span><select id="rpSeat" name="seat"></select></label>
+          <label class="field"><span>내용 <em id="rpCatName">유형을 먼저 선택해 주십시오</em></span><textarea id="rpMsg" name="message" maxlength="200" rows="2" placeholder="자세한 상황을 적어 주시면 더 빠르게 처리할 수 있습니다. (선택)"></textarea></label>
+        </div>
+        <div class="err" data-err></div>
+        <div class="report-foot">
+          <p class="hint">민원 담당자에게는 좌석 번호와 내용만 표시되며, 이름과 학번은 공개되지 않습니다.</p>
+          <button class="btn btn-pri" type="submit" id="rpSend" disabled>민원 보내기</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section gut" id="desk" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>민원 데스크</h2><p>새 민원이 들어오면 알림음과 함께 맨 위에 표시됩니다. 확인 후 상태를 바꿔 주십시오.</p></div><button class="btn btn-ghost" id="notifyBtn" type="button">알림 켜기</button></div>
+      <div class="desk-bar">
+        <div class="admin-tabs" id="deskTabs" role="tablist">
+          <button role="tab" data-dtab="new" aria-selected="true">새 민원<span class="cnt" id="cntNew">0</span></button>
+          <button role="tab" data-dtab="checking" aria-selected="false">확인 중<span class="cnt" id="cntChecking">0</span></button>
+          <button role="tab" data-dtab="done" aria-selected="false">처리 완료</button>
+        </div>
+        <span class="live"><i></i>오늘 접수된 민원</span>
+      </div>
+      <div class="clist" id="deskList"></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="admin" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>운영자 관리</h2><p>재학증명서와 가입 정보를 대조하여 승인합니다. 증명서 파일은 승인 또는 반려 즉시 삭제됩니다.</p></div><button class="btn btn-ghost" id="adminRefresh">새로고침</button></div>
+      <div class="admin-tabs" id="adminTabs" role="tablist">
+        <button role="tab" data-atab="seats" aria-selected="true">좌석 이용 현황<span class="cnt" id="cntSeats">0</span></button>
+        <button role="tab" data-atab="pending" aria-selected="false">승인 대기<span class="cnt" id="cntPending">0</span></button>
+        <button role="tab" data-atab="rejected" aria-selected="false">반려</button>
+        <button role="tab" data-atab="approved" aria-selected="false">승인 완료</button>
+        <button role="tab" data-atab="staff" aria-selected="false">민원 담당자</button>
+      </div>
+      <div class="alist" id="adminList"></div>
+    </div>
+  </section>
+
+  <section class="section gut" id="info">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>이용 안내</h2></div></div>
+      <div class="info-grid">
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="15" width="7" height="6" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg></div>
+          <h4>이용 방법</h4>
+          <ul><li>사이트 회원가입 시 최근 3개월 이내 발급된 재학증명서를 첨부합니다.</li><li>운영자 승인 후 빈 좌석을 선택하면 바로 이용이 시작됩니다.</li><li>스터디룸 예약 사이트와 같은 계정으로 이용할 수 있습니다.</li></ul>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h4>이용 규칙</h4>
+          <ul><li id="ruleLimit">1회 최대 4시간 이용할 수 있으며, 종료 30분 전부터 연장할 수 있습니다.</li><li>1인 1좌석만 이용할 수 있습니다. 자리를 옮기면 이전 좌석은 자동으로 반납됩니다.</li><li>자리를 비울 때는 반드시 퇴실 처리해 주시기 바랍니다.</li></ul>
+        </div>
+        <div class="info">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h4>문의</h4>
+          <p>현장 불편 사항은 위의 '불편 사항 신고'를 이용해 주십시오. 그 밖의 문의는 제59대 청연 인문대학 학생회 인스타그램(<a href="https://www.instagram.com/jbnu_humanities/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">@jbnu_humanities</a>) DM으로 부탁드립니다.</p>
+        </div>
+      </div>
+      <div class="privacy-panel" id="privacy">
+        <div class="shield"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div>
+          <h4>개인정보는 좌석 이용 관리 목적으로만 이용하며, 절대 재사용하지 않습니다</h4>
+          <dl>
+            <dt>수집 항목</dt><dd>이메일, 학번, 이름, 학과, 재학증명서(최근 3개월 이내 발급), 좌석 이용 시각, 접수한 민원 내용</dd>
+            <dt>이용 목적</dt><dd>재학생 본인 확인, 좌석 이용 관리, 민원 처리, 분쟁 발생 시 연락. 이 외의 목적(홍보, 마케팅, 다른 행사 명단 등)으로 재사용하지 않으며 제3자에게 제공하지 않습니다.</dd>
+            <dt>보관 기간</dt><dd>재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제합니다. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기합니다. 탈퇴를 요청하시면 즉시 삭제합니다.</dd>
+            <dt>공개 범위</dt><dd>다른 이용자에게는 좌석의 사용 여부만 표시됩니다. 이용자의 이름·학과·이용 시각은 운영자만 볼 수 있으며, 민원 담당자에게도 신고자 정보는 공개되지 않습니다.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gut">© 제59대 전북대학교 청연 인문대학 학생회 · 인문대학 스터디카페 좌석 이용</footer>
+</main>
+
+<!-- seat sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <div><h3 id="sheetTitle">좌석</h3><p id="sheetSub"></p></div>
+    <button class="x" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div id="seatArea"></div>
+  <div class="sheet-foot">
+    <div class="sum" id="sum"></div>
+    <div class="foot-btns" id="footBtns"></div>
+  </div>
+</div>
+
+<!-- auth modal -->
+<div class="scrim top" id="authScrim"></div>
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <form id="loginForm" autocomplete="on">
+    <h3 id="authTitle">로그인</h3>
+    <p class="sub">가입하신 이메일로 로그인해 주십시오.</p>
+    <label class="field"><span>이메일</span><input id="loginEmail" type="email" name="email" required autocomplete="email"></label>
+    <label class="field"><span>비밀번호</span><input id="loginPw" type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">로그인</button>
+    <div class="switch"><button type="button" data-go="signup">회원가입</button> · <button type="button" data-go="reset">비밀번호 찾기</button></div>
+  </form>
+
+  <form id="signupForm" hidden autocomplete="on">
+    <h3>회원가입</h3>
+    <p class="sub">최초 1회만 입력하시면 됩니다.</p>
+    <label class="field"><span>이메일</span><input id="suEmail" type="email" name="email" required autocomplete="email"></label>
+    <label class="field"><span>비밀번호 (6자 이상)</span><input id="suPw" type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+    <div class="row2">
+      <label class="field"><span>학번</span><input id="suId" name="studentId" required inputmode="numeric" pattern="\d{8,10}" placeholder="202612345" maxlength="10"></label>
+      <label class="field"><span>이름</span><input id="suName" name="name" required maxlength="20" autocomplete="name"></label>
+    </div>
+    <label class="field"><span>학과</span><select name="dept" required id="deptSelect"><option value="">학과를 선택해 주십시오</option></select></label>
+    <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
+      <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+      <p class="hint">인문대학 재학 증명을 위해 증명서의 이름·학번·학과와 발급일을 확인한 뒤 승인합니다. 승인까지 걸리는 시간은 1시간 내외이며, 승인 전에는 좌석을 이용할 수 없습니다.</p>
+    </div>
+    <div class="privacy-box">
+      <strong>개인정보 수집·이용 동의</strong><br>
+      수집 항목: 이메일, 학번, 이름, 학과, 재학증명서<br>
+      이용 목적: 재학생 본인 확인, 스터디카페 좌석 이용 관리, 노쇼·분쟁 발생 시 연락<br>
+      보관 기간: 재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기, 탈퇴 요청 시 즉시 삭제<br>
+      <strong>수집한 정보는 위 목적 외에는 절대 재사용하지 않으며, 홍보·마케팅·다른 행사 명단 등에 이용하거나 제3자에게 제공하지 않습니다.</strong><br>
+      동의를 거부하실 수 있으나, 이 경우 온라인 좌석 이용을 하실 수 없습니다.
+    </div>
+    <label class="check"><input id="suAgree" type="checkbox" name="agree" required><span>위 내용을 확인하였으며 개인정보 수집·이용에 동의합니다. (필수)</span></label>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">가입하기</button>
+    <div class="switch">이미 계정이 있으신가요? <button type="button" data-go="login">로그인</button></div>
+  </form>
+
+  <form id="certForm" hidden>
+    <h3>재학증명서 제출</h3>
+    <p class="sub">최근 3개월 이내 발급된 재학증명서를 첨부해 주십시오.</p>
+    <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
+      <label class="file" id="ceCertBox"><input id="ceCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+    </div>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">제출하기</button>
+  </form>
+
+  <form id="resetForm" hidden>
+    <h3>비밀번호 재설정</h3>
+    <p class="sub">가입하신 이메일로 재설정 링크를 보내드립니다.</p>
+    <label class="field"><span>이메일</span><input id="rsEmail" type="email" name="email" required autocomplete="email"></label>
+    <div class="err" data-err></div>
+    <button class="btn btn-pri w100" type="submit">링크 보내기</button>
+    <div class="switch"><button type="button" data-go="login">로그인으로 돌아가기</button></div>
+  </form>
+</div>
+
+<div class="scrim top" id="viewScrim"></div>
+<div class="modal viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="sheet-head"><div><h3 id="vTitle">재학증명서 확인</h3><p id="vSub" class="sub" style="margin:0"></p></div><button class="x" id="vClose" aria-label="닫기">✕</button></div>
+  <div class="vgrid">
+    <div class="vdoc" id="vDoc"><div class="ph">불러오는 중…</div></div>
+    <div class="vinfo">
+      <dl id="vInfo"></dl>
+      <div class="vchk">
+        <h5>대조 항목</h5>
+        <label class="check"><input type="checkbox" class="vc"><span>증명서의 이름·학번이 가입 정보와 일치합니다.</span></label>
+        <label class="check"><input type="checkbox" class="vc"><span>소속 학과가 인문대학이며 가입 정보와 일치합니다.</span></label>
+        <label class="check"><input type="checkbox" class="vc"><span>발급일이 최근 3개월 이내이며 재학 상태입니다.</span></label>
+      </div>
+      <div class="vact">
+        <button class="btn btn-pri" id="vApprove" disabled>승인하기</button>
+        <div class="vrej">
+          <select id="vReason"><option value="">반려 사유 선택</option><option>발급일이 3개월을 초과했습니다.</option><option>증명서 정보가 가입 정보와 일치하지 않습니다.</option><option>파일을 식별할 수 없습니다.</option><option>인문대학 소속이 아닙니다.</option><option value="etc">기타 (직접 입력)</option></select>
+          <input id="vReasonEtc" placeholder="반려 사유를 입력해 주십시오" hidden maxlength="100">
+          <button class="btn btn-danger" id="vReject" disabled>반려하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* =========================================================
+   1) Firebase 설정 — 스터디룸 사이트와 같은 값을 넣으면 같은 계정·승인 정보를 함께 씁니다.
+      apiKey가 비어 있으면 '미리보기 모드'로 동작합니다(브라우저에만 저장, 실제 이용 아님).
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyBPC5j5LJ0EWZybVI1pJjNHbmMCJEfjFPs",
+  authDomain: "study-room-reservation-9e292.firebaseapp.com",
+  projectId: "study-room-reservation-9e292",
+  storageBucket: "study-room-reservation-9e292.firebasestorage.app",
+  messagingSenderId: "394752671524",
+  appId: "1:394752671524:web:cddaea8326599f49c4fdb1"
+};
+
+/* 2) 운영 설정 */
+const CONFIG = {
+  openHour: 9,                      // 운영 시작 시각
+  closeHour: 18,                    // 운영 종료 시각 (이 시각에 모든 이용이 자동 종료)
+  sessionHours: 4,                  // 1회 이용 시간. firestore.rules의 hold()와 같이 바꿔 주세요.
+  extendWindowMin: 30,              // 종료 몇 분 전부터 연장할 수 있는지
+  closedWeekdays: [],               // 휴무 요일 (0=일, 6=토). 예: [0, 6]
+  allowedEmailDomain: "",           // 예: "jbnu.ac.kr" 로 두면 학교 메일만 가입 가능
+  maxCertMB: 5,                     // 재학증명서 최대 용량
+  complaintCooldownSec: 60,         // 민원 연속 접수 간격(초). firestore.rules와 같은 값
+
+  /* 좌석 배치(임시: 도서관 독서실형 48석)
+     숫자 = 좌석 번호, # = 책상(칸막이), . = 통로. 한 줄이 모두 . 이면 가로 통로입니다.
+     실제 배치도가 정해지면 이 부분만 바꾸면 됩니다. (좌석 번호는 1~200) */
+  layout: [
+    "1  2  3  4  .  25 26 27 28",
+    "#  #  #  #  .  #  #  #  # ",
+    "5  6  7  8  .  29 30 31 32",
+    ".  .  .  .  .  .  .  .  . ",
+    "9  10 11 12 .  33 34 35 36",
+    "#  #  #  #  .  #  #  #  # ",
+    "13 14 15 16 .  37 38 39 40",
+    ".  .  .  .  .  .  .  .  . ",
+    "17 18 19 20 .  41 42 43 44",
+    "#  #  #  #  .  #  #  #  # ",
+    "21 22 23 24 .  45 46 47 48"
+  ],
+  wallTop: "창가",
+  wallBottom: "출입문 · 학생회실 방향"
+};
+
+/* 3) 전북대학교 인문대학 학부 학과 12개 (human.jbnu.ac.kr 학과소개 기준, 2026) */
+const DEPARTMENTS = [
+  "국어국문학과","영어영문학과","독일학과","프랑스·아프리카학과","스페인·중남미학과","일본학과",
+  "중어중문학과","사학과","철학과","고고문화인류학과","문헌정보학과","국제학부"
+];
+
+/* 4) 민원 유형 (key는 firestore.rules의 목록과 같아야 합니다) */
+const ICON = {
+  cold:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  hot:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 10v6"/>',
+  noise:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  outsider:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 8l5 5M22 8l-5 5"/>',
+  facility:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
+  etc:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>'
+};
+const CATS = [
+  {key:"cold",     label:"추워요",           desc:"난방·창문·냉방 과다",       ph:"예) 창가 쪽 좌석이 많이 춥습니다."},
+  {key:"hot",      label:"더워요",           desc:"난방 과다·환기 필요",       ph:"예) 실내가 너무 덥고 답답합니다."},
+  {key:"noise",    label:"소란·소음",         desc:"대화·통화·소음",           ph:"예) 30번 근처에서 계속 통화 소리가 납니다."},
+  {key:"outsider", label:"타 단대·외부인 출입", desc:"인문대 외 이용자 출입",     ph:"예) 인문대 학생이 아닌 분들이 좌석을 사용하고 있습니다."},
+  {key:"facility", label:"시설 고장",         desc:"조명·콘센트·와이파이 등",   ph:"예) 12번 좌석 콘센트가 작동하지 않습니다."},
+  {key:"etc",      label:"기타",             desc:"그 밖의 불편 사항",         ph:"불편 사항을 적어 주십시오."}
+];
+const CAT = Object.fromEntries(CATS.map(c=>[c.key,c]));
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||ICON.etc}</svg>`;
+const C_STATUS = {new:["새 민원","alert"],checking:["확인 중","wait"],done:["처리 완료","ok"]};
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toMs = v => v?.toMillis ? v.toMillis() : (typeof v==="number" ? v : null);
+const hm = ms => { if(!ms) return "-"; const d=new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}` };
+const fmtDate = ms => { if(!ms) return "-"; const d=new Date(ms); return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}` };
+const dur = ms => { const m=Math.max(0,Math.round(ms/60000)); return m>=60?`${Math.floor(m/60)}시간 ${m%60?m%60+"분":""}`.trim():`${m}분` };
+const ago = ms => { const m=Math.floor((Date.now()-ms)/60000); return m<1?"방금":m<60?`${m}분 전`:`${Math.floor(m/60)}시간 전` };
+const deptShort = d => String(d||"").replace(/(학과|학부)$/,"");
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2800)}
+function safeStore(kind){try{const s=window[kind];const k="__t";s.setItem(k,"1");s.removeItem(k);return s}catch{const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}}
+const readDataURL = f => new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+
+/* 좌석 배치 해석 */
+const GRID = CONFIG.layout.map(r=>r.trim().split(/\s+/));
+const COLS = Math.max(...GRID.map(r=>r.length));
+const SEAT_NUMS = GRID.flat().filter(t=>/^\d+$/.test(t)).map(Number).sort((a,b)=>a-b);
+const HOUR = 3600000;
+const closeMsToday = () => { const d=new Date(); d.setHours(CONFIG.closeHour,0,0,0); return d.getTime() };
+const inHours = () => { if(backend?.mode==="demo") return true; const d=new Date(); return !CONFIG.closedWeekdays.includes(d.getDay()) && d.getHours()>=CONFIG.openHour && d.getTime()<closeMsToday() };
+const calcUntil = () => backend?.mode==="demo" ? Date.now()+CONFIG.sessionHours*HOUR : Math.min(Date.now()+CONFIG.sessionHours*HOUR, closeMsToday());
+const startOfToday = () => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime() };
+
+const ERR_KO = {
+  "auth/invalid-email":"이메일 형식을 확인해 주십시오.",
+  "auth/email-already-in-use":"이미 가입된 이메일입니다. 로그인해 주십시오.",
+  "auth/weak-password":"비밀번호는 6자 이상이어야 합니다.",
+  "auth/invalid-credential":"이메일 또는 비밀번호가 일치하지 않습니다.",
+  "auth/wrong-password":"이메일 또는 비밀번호가 일치하지 않습니다.",
+  "auth/user-not-found":"가입되지 않은 이메일입니다.",
+  "auth/too-many-requests":"시도 횟수가 많습니다. 잠시 후 다시 시도해 주십시오.",
+  "seat-taken":"방금 다른 분이 이용을 시작한 좌석입니다. 다른 좌석을 선택해 주십시오.",
+  "closed":`운영 시간(${pad(CONFIG.openHour)}:00–${pad(CONFIG.closeHour)}:00)에만 이용할 수 있습니다.`,
+  "not-approved":"운영자 승인 후 이용할 수 있습니다.",
+  "too-early":`종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`,
+  "cooldown":`민원은 ${CONFIG.complaintCooldownSec}초에 한 번 보낼 수 있습니다. 잠시 후 다시 시도해 주십시오.`,
+  "cert-type":"재학증명서는 PDF 또는 이미지 파일만 첨부할 수 있습니다.",
+  "cert-size":`재학증명서는 ${CONFIG.maxCertMB}MB 이하로 첨부해 주십시오.`,
+  "storage-full":"미리보기 모드의 저장 공간이 부족합니다. 더 작은 파일을 첨부해 주십시오.",
+  "permission-denied":"권한이 없습니다. 다시 로그인해 주십시오."
+};
+const errMsg = e => ERR_KO[e?.code] || ERR_KO[e?.message] || e?.message || "오류가 발생했습니다. 다시 시도해 주십시오.";
+function checkCert(file,maxMB=CONFIG.maxCertMB){
+  if(!file) throw {code:"cert-type"};
+  if(!(file.type.startsWith("image/")||file.type==="application/pdf")) throw {code:"cert-type"};
+  if(file.size>maxMB*1024*1024) throw {code:"cert-size", message:`재학증명서는 ${maxMB}MB 이하로 첨부해 주십시오.`};
+}
+
+/* ================= Firebase backend =================
+   users/{uid}         : studentId, name, dept, email, status(pending|approved|rejected) …  (스터디룸과 공용)
+   certificates/{uid}  : 재학증명서(승인·반려 시 삭제)                                      (스터디룸과 공용)
+   admins/{uid}        : 운영자 표시(콘솔에서 직접 추가)                                      (스터디룸과 공용)
+   seats/{좌석번호}      : uid, seat, since, until   → 누구나 '사용 중' 여부만 볼 수 있음(이름 없음)
+   seatHolders/{uid}   : seat, until               → 1인 1좌석을 서버 규칙으로 보장
+   complaints/{자동ID}  : uid, category, seat, message, status(new|checking|done), reply, createdAt …
+   complaintGate/{uid} : last                      → 민원 연속 접수 제한
+   staff/{uid}         : name, addedAt             → 민원 담당자(운영자가 사이트에서 지정)
+*/
+async function firebaseBackend(){
+  const V="10.12.2", base=`https://www.gstatic.com/firebasejs/${V}`;
+  const [{initializeApp},A,F] = await Promise.all([import(`${base}/firebase-app.js`),import(`${base}/firebase-auth.js`),import(`${base}/firebase-firestore.js`)]);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app), db = F.getFirestore(app);
+  const CHUNK = 700000;
+  const TS = ms => F.Timestamp.fromMillis(ms);
+  const data = d => ({id:d.id,...d.data({serverTimestamps:"estimate"})});
+  let authCb = ()=>{};
+  async function loadMe(u){
+    const [snap, adm, stf] = await Promise.all([
+      F.getDoc(F.doc(db,"users",u.uid)),
+      F.getDoc(F.doc(db,"admins",u.uid)).catch(()=>null),
+      F.getDoc(F.doc(db,"staff",u.uid)).catch(()=>null)
+    ]);
+    return {uid:u.uid,email:u.email,...(snap.exists()?snap.data():{status:"pending",certUploaded:false,incomplete:true}),isAdmin:!!adm?.exists(),isStaff:!!stf?.exists()};
+  }
+  async function deleteCert(uid){
+    const meta = await F.getDoc(F.doc(db,"certificates",uid));
+    const n = meta.exists() ? meta.data().chunks : 0;
+    for(let i=0;i<n;i++) await F.deleteDoc(F.doc(db,"certificates",uid,"chunks",String(i))).catch(()=>{});
+    await F.deleteDoc(F.doc(db,"certificates",uid)).catch(()=>{});
+  }
+  async function uploadCert(uid,file){
+    checkCert(file);
+    const b64 = (await readDataURL(file)).split(",")[1];
+    const parts = []; for(let i=0;i<b64.length;i+=CHUNK) parts.push(b64.slice(i,i+CHUNK));
+    await deleteCert(uid).catch(()=>{});
+    for(let i=0;i<parts.length;i++) await F.setDoc(F.doc(db,"certificates",uid,"chunks",String(i)),{data:parts[i]});
+    await F.setDoc(F.doc(db,"certificates",uid),{name:file.name.slice(0,120),type:file.type,size:file.size,chunks:parts.length,uploadedAt:F.serverTimestamp()});
+    await F.updateDoc(F.doc(db,"users",uid),{status:"pending",certUploaded:true,certUploadedAt:F.serverTimestamp()});
+  }
+  const seatRef = n => F.doc(db,"seats",String(n));
+  const holderRef = uid => F.doc(db,"seatHolders",uid);
+  return {
+    mode:"firebase",
+    onAuth(cb){authCb=cb;A.onAuthStateChanged(auth,async u=>cb(u?await loadMe(u):null))},
+    async refreshMe(){ if(auth.currentUser) authCb(await loadMe(auth.currentUser)) },
+    async signUp({email,password,studentId,name,dept},file){
+      checkCert(file);
+      const cred = await A.createUserWithEmailAndPassword(auth,email,password);
+      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"pending",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
+      try{ await uploadCert(cred.user.uid,file) }catch(e){ console.error(e); toast("재학증명서 업로드에 실패했습니다. 다시 제출해 주십시오.") }
+      const me = await loadMe(cred.user); authCb(me); return me;
+    },
+    async resubmitCert(file){ await uploadCert(auth.currentUser.uid,file); await this.refreshMe() },
+    signIn:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
+    signOut:()=>A.signOut(auth),
+    resetPassword:e=>A.sendPasswordResetEmail(auth,e),
+
+    /* ----- 좌석 ----- */
+    watchSeats(cb){
+      return F.onSnapshot(F.collection(db,"seats"),s=>cb(s.docs.map(data)),e=>{console.error(e);toast("좌석 현황을 불러오지 못했습니다.")});
+    },
+    async takeSeat(n){
+      const uid = auth.currentUser.uid, until = TS(calcUntil());
+      await F.runTransaction(db,async tx=>{
+        const hs = await tx.get(holderRef(uid));
+        const ss = await tx.get(seatRef(n));
+        if(ss.exists()){ const s=ss.data(); if(s.uid!==uid && toMs(s.until)>Date.now()) throw {code:"seat-taken"} }
+        const old = hs.exists() ? hs.data().seat : null;
+        let oldSnap = null;
+        if(old!=null && old!==n) oldSnap = await tx.get(seatRef(old));
+        if(oldSnap?.exists() && oldSnap.data().uid===uid) tx.delete(seatRef(old));
+        tx.set(seatRef(n),{uid,seat:n,since:F.serverTimestamp(),until});
+        tx.set(holderRef(uid),{seat:n,until});
+      });
+    },
+    async extend(n){
+      const uid = auth.currentUser.uid, until = TS(calcUntil());
+      const b = F.writeBatch(db);
+      b.update(seatRef(n),{until}); b.update(holderRef(uid),{until});
+      await b.commit();
+    },
+    async leave(n){
+      const b = F.writeBatch(db);
+      b.delete(seatRef(n)); b.delete(holderRef(auth.currentUser.uid));
+      await b.commit();
+    },
+    async forceLeave(n,uid){
+      const b = F.writeBatch(db);
+      b.delete(seatRef(n)); if(uid) b.delete(holderRef(uid));
+      await b.commit();
+    },
+
+    /* ----- 민원 ----- */
+    async submitComplaint({category,seat,message}){
+      const uid = auth.currentUser.uid;
+      const b = F.writeBatch(db);
+      b.set(F.doc(db,"complaintGate",uid),{last:F.serverTimestamp()});
+      b.set(F.doc(F.collection(db,"complaints")),{uid,category,seat,message,status:"new",createdAt:F.serverTimestamp()});
+      try{ await b.commit() }catch(e){ if(e.code==="permission-denied") throw {code:"cooldown"}; throw e }
+    },
+    watchMyComplaints(cb){
+      const q = F.query(F.collection(db,"complaints"),F.where("uid","==",auth.currentUser.uid));
+      return F.onSnapshot(q,s=>cb(s.docs.map(data)),e=>console.error(e));
+    },
+    watchDesk(cb){
+      const q = F.query(F.collection(db,"complaints"),F.where("createdAt",">=",TS(startOfToday())));
+      return F.onSnapshot(q,s=>cb(s.docs.map(data)),e=>{console.error(e);toast("민원 목록을 불러오지 못했습니다. 담당자 권한을 확인해 주십시오.")});
+    },
+    async updateComplaint(id,{status,reply}){
+      const patch = {status,handledAt:F.serverTimestamp(),handledBy:auth.currentUser.uid};
+      if(reply) patch.reply = reply;
+      await F.updateDoc(F.doc(db,"complaints",id),patch);
+    },
+
+    /* ----- 운영자 ----- */
+    async listUsers(status){
+      const s = await F.getDocs(F.query(F.collection(db,"users"),F.where("status","==",status)));
+      return s.docs.map(d=>({uid:d.id,...d.data()}));
+    },
+    async getCert(uid){
+      const meta = await F.getDoc(F.doc(db,"certificates",uid));
+      if(!meta.exists()) return null;
+      const m = meta.data(); let b64="";
+      for(let i=0;i<m.chunks;i++){ const c=await F.getDoc(F.doc(db,"certificates",uid,"chunks",String(i))); b64+=c.data().data; }
+      const bin = atob(b64), arr = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      return {name:m.name,type:m.type,url:URL.createObjectURL(new Blob([arr],{type:m.type}))};
+    },
+    async approve(uid){
+      await F.updateDoc(F.doc(db,"users",uid),{status:"approved",certUploaded:false,rejectReason:F.deleteField(),reviewedAt:F.serverTimestamp(),reviewedBy:auth.currentUser.uid});
+      await deleteCert(uid);
+    },
+    async reject(uid,reason){
+      await F.updateDoc(F.doc(db,"users",uid),{status:"rejected",certUploaded:false,rejectReason:reason,reviewedAt:F.serverTimestamp(),reviewedBy:auth.currentUser.uid});
+      await deleteCert(uid);
+    },
+    async listStaff(){ const s=await F.getDocs(F.collection(db,"staff")); return s.docs.map(d=>({uid:d.id,...d.data()})) },
+    addStaff:(uid,name)=>F.setDoc(F.doc(db,"staff",uid),{name,addedAt:F.serverTimestamp()}),
+    removeStaff:uid=>F.deleteDoc(F.doc(db,"staff",uid))
+  };
+}
+
+/* ================= 미리보기(데모) backend =================
+   같은 브라우저의 다른 탭과 실시간으로 동기화됩니다.
+   (탭 하나는 학생, 다른 탭은 민원 데스크로 열어 실시간 접수를 체험할 수 있습니다.) */
+function sampleCert(name,sid,dept,issued){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842"><rect width="595" height="842" fill="#fff"/><rect x="24" y="24" width="547" height="794" fill="none" stroke="#d0d6d4" stroke-width="2" stroke-dasharray="8 6"/><text x="297" y="70" font-family="sans-serif" font-size="16" fill="#c0392b" text-anchor="middle">미리보기용 샘플 · 실제 증명서 아님</text><text x="297" y="150" font-family="sans-serif" font-size="34" font-weight="700" fill="#222" text-anchor="middle">재 학 증 명 서 (샘플)</text><g font-family="sans-serif" font-size="20" fill="#333"><text x="80" y="250">성명 : ${name}</text><text x="80" y="300">학번 : ${sid}</text><text x="80" y="350">소속 : 인문대학 ${dept}</text><text x="80" y="400">학적상태 : 재학</text><text x="80" y="450">발급일 : ${issued}</text></g><text x="297" y="640" font-family="sans-serif" font-size="18" fill="#666" text-anchor="middle">위 사람은 본교에 재학 중임을 증명합니다. (샘플)</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function demoBackend(){
+  const LS = safeStore("localStorage"), SS = safeStore("sessionStorage"), K = "cy_studycafe_demo_v1", KS = "cy_studycafe_session";
+  let st; try{st=JSON.parse(LS.getItem(K))}catch{}
+  if(!st){
+    const now=Date.now(), day=86400000, min=60000, iso=ms=>{const d=new Date(ms);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`};
+    st = {admins:["admin"], staff:["desk"], seats:{}, holders:{}, complaints:{}, gate:{}, certs:{}, users:{
+      admin:{email:"admin@demo.kr",pw:"admin123",studentId:"202011111",name:"홍보국장",dept:"사학과",status:"approved",createdAt:now-30*day},
+      desk:{email:"desk@demo.kr",pw:"desk123",studentId:"202000000",name:"학생회실 민원 데스크",dept:"국어국문학과",status:"approved",createdAt:now-30*day},
+      s1:{email:"kim@demo.kr",pw:"kim123",studentId:"202412345",name:"김인문",dept:"국어국문학과",status:"approved",createdAt:now-9*day},
+      p1:{email:"park@demo.kr",pw:"x",studentId:"202522222",name:"박문헌",dept:"문헌정보학과",status:"pending",certUploaded:true,createdAt:now-2*day},
+      p2:{email:"choi@demo.kr",pw:"x",studentId:"202433333",name:"최사학",dept:"사학과",status:"pending",certUploaded:true,createdAt:now-day},
+      r1:{email:"jung@demo.kr",pw:"x",studentId:"202244444",name:"정고고",dept:"고고문화인류학과",status:"rejected",rejectReason:"발급일이 3개월을 초과했습니다.",createdAt:now-5*day}
+    }};
+    st.certs.p1={name:"재학증명서_박문헌.svg",type:"image/svg+xml",url:sampleCert("박문헌","202522222","문헌정보학과",iso(now-10*day))};
+    st.certs.p2={name:"재학증명서_최사학.svg",type:"image/svg+xml",url:sampleCert("최사학","202433333","사학과",iso(now-140*day))};
+    const names=["이청연","한영문","오독일","서불문","윤서어","장일문","임중문","강사학","조철학","신고고","배문정","노국제","문국문","황영문","송사학","유철학","홍일문","전중문"];
+    let seed=11; const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+    const taken = new Set(); while(taken.size<names.length){ taken.add(SEAT_NUMS[Math.floor(rnd()*SEAT_NUMS.length)]) }
+    [...taken].forEach((n,i)=>{
+      const uid="d"+i, since=now-Math.floor(10+rnd()*200)*min, until=Math.max(since+CONFIG.sessionHours*HOUR, now+Math.floor(5+rnd()*60)*min);
+      st.users[uid]={email:`d${i}@demo.kr`,pw:"x",studentId:String(202100000+Math.floor(rnd()*499999)),name:names[i],dept:DEPARTMENTS[i%DEPARTMENTS.length],status:"approved",createdAt:now-20*day};
+      st.seats[n]={uid,seat:n,since,until}; st.holders[uid]={seat:n,until};
+    });
+    const c=(id,uid,category,seat,message,status,ago,reply)=>st.complaints[id]={id,uid,category,seat,message,status,createdAt:now-ago*min,...(reply?{reply,handledAt:now-(ago-5)*min}:{})};
+    c("c1","d2","noise",30,"30번 근처에서 계속 통화 소리가 납니다.","new",3);
+    c("c2","d5","cold",3,"창가 쪽 좌석이 많이 춥습니다. 난방 확인 부탁드립니다.","checking",14);
+    c("c3","d7","hot",0,"","done",52,"히터 온도를 2도 낮췄습니다.");
+  }
+  const save = () => { try{LS.setItem(K,JSON.stringify(st));return true}catch{return false} };
+  save();
+  let authCb=()=>{}; const subs={seats:new Set(),mine:new Set(),desk:new Set()};
+  const sess = () => { const s=SS.getItem(KS); return s&&st.users[s]?s:null };
+  const me = () => { const s=sess(); return s ? {uid:s,...st.users[s],pw:undefined,isAdmin:st.admins.includes(s),isStaff:st.staff.includes(s)} : null };
+  const emit = () => {
+    const seats=Object.values(st.seats), cs=Object.values(st.complaints), s=sess();
+    subs.seats.forEach(cb=>cb(seats));
+    subs.mine.forEach(cb=>cb(cs.filter(c=>c.uid===s)));
+    subs.desk.forEach(cb=>cb(cs.filter(c=>c.createdAt>=startOfToday())));
+  };
+  const commit = () => { save(); emit() };
+  addEventListener("storage",e=>{ if(e.key===K&&e.newValue){ try{st=JSON.parse(e.newValue);emit()}catch{} } });
+  const wait = ms => new Promise(r=>setTimeout(r,ms));
+  const watch = (kind,cb) => { subs[kind].add(cb); emit(); return ()=>subs[kind].delete(cb) };
+  async function putCert(uid,file){
+    checkCert(file,2);
+    st.certs[uid]={name:file.name,type:file.type,url:await readDataURL(file)};
+    Object.assign(st.users[uid],{status:"pending",certUploaded:true,certUploadedAt:Date.now()});
+    if(!save()){ delete st.certs[uid]; st.users[uid].certUploaded=false; save(); throw {code:"storage-full"} }
+  }
+  const login = uid => { SS.setItem(KS,uid); authCb(me()); emit() };
+  return {
+    mode:"demo",
+    onAuth(cb){authCb=cb;cb(me())},
+    async refreshMe(){authCb(me())},
+    async signUp(f,file){await wait(300);
+      checkCert(file,2);
+      if(Object.values(st.users).some(u=>u.email===f.email)) throw {code:"auth/email-already-in-use"};
+      const uid="u"+Date.now(); st.users[uid]={email:f.email,pw:f.password,studentId:f.studentId,name:f.name,dept:f.dept,status:"pending",certUploaded:false,createdAt:Date.now()};
+      save(); SS.setItem(KS,uid);
+      try{ await putCert(uid,file) }catch(e){ toast(errMsg(e)) }
+      authCb(me()); return me();},
+    async resubmitCert(file){await wait(300); await putCert(sess(),file); authCb(me())},
+    async signIn(e,p){await wait(300);
+      const hit = Object.entries(st.users).find(([,u])=>u.email===e&&u.pw===p);
+      if(!hit) throw {code:"auth/invalid-credential"}; login(hit[0]);},
+    async signOut(){SS.removeItem(KS);authCb(null);emit()},
+    async resetPassword(){await wait(300)},
+    watchSeats:cb=>watch("seats",cb),
+    async takeSeat(n){await wait(250);
+      const uid=sess(); if(st.users[uid]?.status!=="approved") throw {code:"not-approved"};
+      const s=st.seats[n]; if(s&&s.uid!==uid&&s.until>Date.now()) throw {code:"seat-taken"};
+      const old=st.holders[uid]; if(old&&old.seat!==n&&st.seats[old.seat]?.uid===uid) delete st.seats[old.seat];
+      const until=calcUntil(); st.seats[n]={uid,seat:n,since:Date.now(),until}; st.holders[uid]={seat:n,until}; commit();},
+    async extend(n){await wait(200); const uid=sess(), until=calcUntil(); if(st.seats[n]?.uid!==uid) throw {code:"permission-denied"}; st.seats[n].until=until; st.holders[uid]={seat:n,until}; commit()},
+    async leave(n){await wait(200); const uid=sess(); if(st.seats[n]?.uid===uid) delete st.seats[n]; delete st.holders[uid]; commit()},
+    async forceLeave(n,uid){await wait(200); delete st.seats[n]; if(uid) delete st.holders[uid]; commit()},
+    async submitComplaint({category,seat,message}){await wait(250);
+      const uid=sess(); if(st.users[uid]?.status!=="approved") throw {code:"not-approved"};
+      if(st.gate[uid] && Date.now()-st.gate[uid] < CONFIG.complaintCooldownSec*1000) throw {code:"cooldown"};
+      st.gate[uid]=Date.now(); const id="c"+Date.now();
+      st.complaints[id]={id,uid,category,seat,message,status:"new",createdAt:Date.now()}; commit();},
+    watchMyComplaints:cb=>watch("mine",cb),
+    watchDesk:cb=>watch("desk",cb),
+    async updateComplaint(id,{status,reply}){await wait(150); Object.assign(st.complaints[id],{status,handledAt:Date.now(),handledBy:sess()},reply?{reply}:{}); commit()},
+    async listUsers(status){await wait(120);return Object.entries(st.users).filter(([,u])=>u.status===status).map(([uid,u])=>({uid,...u,pw:undefined}))},
+    async getCert(uid){await wait(200);return st.certs[uid]||null},
+    async approve(uid){await wait(200);Object.assign(st.users[uid],{status:"approved",certUploaded:false,rejectReason:null,reviewedAt:Date.now()});delete st.certs[uid];save()},
+    async reject(uid,reason){await wait(200);Object.assign(st.users[uid],{status:"rejected",certUploaded:false,rejectReason:reason,reviewedAt:Date.now()});delete st.certs[uid];save()},
+    async listStaff(){await wait(100);return st.staff.map(uid=>({uid,name:st.users[uid]?.name||"-"}))},
+    async addStaff(uid){if(!st.staff.includes(uid)) st.staff.push(uid); save()},
+    async removeStaff(uid){st.staff=st.staff.filter(x=>x!==uid); save()},
+    demoLogin:role=>login(role)
+  };
+}
+
+/* ================= state ================= */
+let backend, user=null, seats={}, openSeat=null, myComplaints=[], deskItems=[], catSel=null;
+let unsubMine=null, unsubDesk=null, deskSeen=null;
+const approved = () => user?.status==="approved";
+const isStaff = () => !!(user && (user.isAdmin || user.isStaff));
+const live = s => s && toMs(s.until) > Date.now();
+const seatOf = n => live(seats[n]) ? seats[n] : null;
+const mySeat = () => user ? Object.values(seats).find(s=>live(s)&&s.uid===user.uid)||null : null;
+const people = () => Object.fromEntries([...adminCache.approved, ...(user?[user]:[])].map(u=>[u.uid,u]));
+
+/* ================= seat map ================= */
+function renderMap(){
+  const box=$("#map"), mine=mySeat(), P=user?.isAdmin?people():{};
+  box.style.setProperty("--cols",COLS);
+  let html="";
+  GRID.forEach(row=>{
+    if(row.every(t=>t===".")){ html+=`<div class="aisle"></div>`; return }
+    for(let i=0;i<COLS;i++){
+      const t=row[i]??".";
+      if(t==="#"){ html+=`<div class="desk"></div>`; continue }
+      if(!/^\d+$/.test(t)){ html+=`<div></div>`; continue }
+      const n=+t, s=seatOf(n), isMine=mine&&mine.seat===n, act=openSeat===n?" active":"";
+      if(isMine) html+=`<button class="seat mine${act}" data-seat="${n}" aria-label="${n}번 좌석, 내 자리"><b>${n}</b><small>내 자리</small></button>`;
+      else if(s && user?.isAdmin){
+        const u=P[s.uid], soon=toMs(s.until)-Date.now()<CONFIG.extendWindowMin*60000;
+        html+=`<button class="seat busy adm${soon?" soon":""}${act}" data-seat="${n}" aria-label="${n}번 좌석, ${esc(u?.name||"이용자")} 사용 중"><b>${n}</b><small>${u?esc(deptShort(u.dept)+" "+u.name):"정보 없음"}</small><small>${hm(toMs(s.since))}~</small></button>`;
+      }
+      else if(s) html+=`<button class="seat busy" data-seat="${n}" disabled aria-label="${n}번 좌석, 사용 중"><b>${n}</b><small>사용 중</small></button>`;
+      else html+=`<button class="seat${act}" data-seat="${n}" aria-label="${n}번 좌석, 이용 가능"><b>${n}</b><small>이용 가능</small></button>`;
+    }
+  });
+  box.innerHTML=html;
+  const used=SEAT_NUMS.filter(n=>seatOf(n)).length, left=SEAT_NUMS.length-used;
+  $("#metaLeft").textContent=`${left}석`;
+  $("#liveText").textContent=`실시간 · 잔여 ${left}석 / 전체 ${SEAT_NUMS.length}석`;
+  $("#cntSeats").textContent=used;
+}
+
+/* ================= status banner ================= */
+function renderBanner(){
+  const b=$("#statusBanner");
+  if(!user||approved()){b.hidden=true;return}
+  b.hidden=false; b.classList.toggle("warn",user.status==="rejected");
+  if(user.status==="rejected") b.innerHTML=`<div><b>가입 승인이 반려되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출해 주십시오.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
+  else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 운영자 확인 후 이용할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
+  else b.innerHTML=`<div><b>승인 대기 중입니다</b><p>운영자가 재학증명서와 가입 정보를 확인한 뒤 승인하면 이용할 수 있습니다. 승인까지 1시간 내외가 소요됩니다.</p></div>`;
+}
+
+/* ================= seat sheet ================= */
+function openSheet(n){
+  openSeat=n; renderSheet();
+  $("#scrim").classList.add("open"); $("#sheet").classList.add("open");
+  document.querySelectorAll(".seat").forEach(el=>el.classList.toggle("active",+el.dataset.seat===n));
+}
+function closeSheet(){openSeat=null;$("#scrim").classList.remove("open");$("#sheet").classList.remove("open");document.querySelectorAll(".seat.active").forEach(el=>el.classList.remove("active"))}
+function renderSheet(){
+  if(openSeat==null) return;
+  const n=openSeat, s=seatOf(n), mine=mySeat(), isMine=mine&&mine.seat===n, area=$("#seatArea"), foot=$("#footBtns");
+  $("#sheetTitle").textContent=`${n}번 좌석`;
+  if(s && !isMine && user?.isAdmin){
+    const u=people()[s.uid], left=toMs(s.until)-Date.now();
+    $("#sheetSub").textContent="사용 중 · 운영자에게만 표시됩니다";
+    area.innerHTML=`<dl class="sinfo"><dt>이름</dt><dd>${esc(u?.name||"정보 없음")}</dd><dt>학과</dt><dd>${esc(u?.dept||"-")}</dd><dt>학번</dt><dd>${esc(u?.studentId||"-")}</dd><dt>이용 시작</dt><dd>${hm(toMs(s.since))}</dd><dt>종료 예정</dt><dd>${hm(toMs(s.until))} (${dur(left)} 남음)</dd></dl><p class="snote">장시간 자리를 비우거나 규칙을 위반한 경우 강제 퇴실할 수 있습니다.</p>`;
+    $("#sum").innerHTML=`<b>사용 중</b>${hm(toMs(s.since))}부터 이용`;
+    foot.innerHTML=`<button class="btn btn-danger" data-force="${n}" data-uid="${esc(s.uid)}">강제 퇴실</button>`;
+    return;
+  }
+  if(s && !isMine){ $("#sheetSub").textContent="사용 중인 좌석입니다"; area.innerHTML=`<p class="snote">다른 좌석을 선택해 주십시오.</p>`; $("#sum").innerHTML=`<b>사용 중</b>`; foot.innerHTML=""; return }
+  if(isMine){
+    const left=toMs(s.until)-Date.now(), canExt=left<=CONFIG.extendWindowMin*60000;
+    $("#sheetSub").textContent="현재 이용 중인 내 자리입니다";
+    area.innerHTML=`<dl class="sinfo"><dt>이용 시작</dt><dd>${hm(toMs(s.since))}</dd><dt>종료 예정</dt><dd>${hm(toMs(s.until))}</dd><dt>남은 시간</dt><dd>${dur(left)}</dd></dl><p class="snote">${canExt?"지금 연장하면 연장 시점부터 다시 최대 "+CONFIG.sessionHours+"시간 이용할 수 있습니다.":`종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`}</p>`;
+    $("#sum").innerHTML=`<b>${hm(toMs(s.until))} 종료 예정</b>${dur(left)} 남음`;
+    foot.innerHTML=`<button class="btn btn-ghost" data-leave="${n}" style="padding:15px 20px;font-size:16px;border-radius:14px">퇴실하기</button><button class="btn btn-pri" data-extend="${n}" ${canExt?"":"disabled"}>연장하기</button>`;
+    return;
+  }
+  const until=calcUntil(), open=inHours();
+  $("#sheetSub").textContent=`이용 가능 · 1회 최대 ${CONFIG.sessionHours}시간`;
+  area.innerHTML=`<dl class="sinfo"><dt>이용 시간</dt><dd>지금 – ${hm(until)}</dd><dt>위치</dt><dd>${seatPos(n)}</dd></dl>`
+    + (mine?`<p class="snote warn">현재 ${mine.seat}번 좌석을 이용 중입니다. 이 좌석으로 옮기면 ${mine.seat}번 좌석은 자동으로 반납됩니다.</p>`:"")
+    + (!open?`<p class="snote warn">${ERR_KO.closed}</p>`:`<p class="snote">${backend.mode==="demo"?"":`운영 종료(${pad(CONFIG.closeHour)}:00) 시 모든 이용이 자동 종료됩니다. `}자리를 비울 때는 퇴실 처리해 주십시오.</p>`);
+  const label = !user ? "로그인 후 이용" : !approved() ? "승인 대기 중" : !open ? "운영 시간이 아닙니다" : mine ? "이 좌석으로 옮기기" : "이용 시작";
+  $("#sum").innerHTML=`<b>${n}번 좌석</b>${!user?"이용하려면 로그인이 필요합니다":!approved()?"운영자 승인 후 이용할 수 있습니다":`${hm(until)}까지 이용`}`;
+  foot.innerHTML=`<button class="btn btn-pri" id="takeBtn" ${user&&(!approved()||!open)?"disabled":""}>${label}</button>`;
+}
+function seatPos(n){
+  for(let r=0;r<GRID.length;r++){ const c=GRID[r].indexOf(String(n)); if(c>=0){ const mid=Math.floor(COLS/2); return `${c<mid?"왼쪽":c>mid?"오른쪽":"가운데"} 구역 · ${r<GRID.length/3?CONFIG.wallTop+" 쪽":r>GRID.length*2/3?"출입문 쪽":"중앙"}` } }
+  return "-";
+}
+
+/* ================= header + mine ================= */
+function renderWho(){
+  const w=$("#who");
+  if(user){ w.innerHTML=`<span class="who-name">${esc(user.name||"")}님</span>${user.isAdmin?`<a class="tbtn" href="#admin">관리자</a>`:""}${isStaff()?`<a class="tbtn" href="#desk">민원 데스크</a>`:""}<a class="tbtn" href="#mine">내 이용</a><button class="tbtn" id="logout">로그아웃</button>`; $("#heroAuth").textContent="내 이용 현황 보기"; }
+  else { w.innerHTML=`<button class="tbtn pri" id="loginTop">로그인</button>`; $("#heroAuth").textContent="로그인 · 회원가입"; }
+  $("#mine").hidden=!user;
+  $("#admin").hidden=!user?.isAdmin;
+  $("#desk").hidden=!isStaff();
+}
+function renderMine(){
+  if(!user) return;
+  const s=mySeat(), box=$("#mineBox");
+  if(!s){ box.innerHTML=`<div class="empty">${approved()?"이용 중인 좌석이 없습니다. 좌석 현황에서 빈 좌석을 선택해 주십시오.":"승인이 완료되면 좌석을 이용할 수 있습니다."}</div>`; }
+  else{
+    const since=toMs(s.since), until=toMs(s.until), left=until-Date.now(), pct=Math.max(0,Math.min(100,Math.round(left/(until-since)*100))), canExt=left<=CONFIG.extendWindowMin*60000;
+    box.innerHTML=`<div class="now-card"><div class="now-num">${s.seat}<small>번 좌석</small></div><div><h4>이용 중입니다</h4><p>${hm(since)}부터 이용 · ${hm(until)} 종료 예정 · ${dur(left)} 남음</p><div class="now-bar"><i style="width:${pct}%"></i></div></div><div class="now-acts"><button class="btn btn-sec" data-extend="${s.seat}" ${canExt?"":"disabled"} title="${canExt?"":ERR_KO["too-early"]}">연장하기</button><button class="btn btn-ghost" data-leave="${s.seat}">퇴실하기</button></div></div>`;
+  }
+  const cs=[...myComplaints].sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt)).slice(0,5);
+  $("#myComplaints").innerHTML = cs.length ? cs.map(c=>{const [lb,cl]=C_STATUS[c.status]||C_STATUS.new; const k=CAT[c.category]||CAT.etc;
+    return `<div class="mine-item"><div><b>${esc(k.label)}</b> <span class="pill-s ${cl==="alert"?"":cl}">${c.status==="new"?"접수됨":lb}</span><small>${c.seat?`${c.seat}번 좌석 · `:""}${fmtDate(toMs(c.createdAt))}${c.message?` · ${esc(c.message)}`:""}</small>${c.reply?`<p class="creply">학생회 답변: ${esc(c.reply)}</p>`:""}</div></div>`}).join("")
+    : `<div class="empty">보낸 민원이 없습니다.</div>`;
+}
+function renderAll(){renderWho();renderBanner();renderMap();renderSheet();renderMine();renderReport();renderDesk();if(user?.isAdmin) loadAdmin()}
+
+/* ================= report ================= */
+$("#cats").innerHTML=CATS.map(c=>`<button type="button" class="cat" data-cat="${c.key}" aria-pressed="false"><div class="ci">${icon(c.key)}</div><b>${c.label}</b><span>${c.desc}</span></button>`).join("");
+function renderReport(){
+  const sel=$("#rpSeat"), cur=sel.value, mine=mySeat();
+  sel.innerHTML=`<option value="0">좌석 선택 안 함</option>`+SEAT_NUMS.map(n=>`<option value="${n}">${n}번${mine?.seat===n?" (내 자리)":""}</option>`).join("");
+  sel.value = cur && cur!=="0" ? cur : (mine?String(mine.seat):"0");
+  document.querySelectorAll(".cat").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===catSel));
+  $("#rpCatName").textContent = catSel ? CAT[catSel].label : "유형을 먼저 선택해 주십시오";
+  $("#rpMsg").placeholder = catSel ? CAT[catSel].ph+" (선택)" : "자세한 상황을 적어 주시면 더 빠르게 처리할 수 있습니다. (선택)";
+  const btn=$("#rpSend"); btn.disabled=!catSel; btn.textContent = !user ? "로그인 후 보내기" : "민원 보내기";
+}
+$("#reportForm").addEventListener("submit",async e=>{
+  e.preventDefault(); const f=e.target, err=f.querySelector("[data-err]"); err.textContent="";
+  if(!catSel){err.textContent="민원 유형을 선택해 주십시오.";return}
+  if(!user) return openAuth("login");
+  if(!approved()){err.textContent=errMsg({code:"not-approved"});return}
+  const btn=$("#rpSend"); btn.disabled=true; btn.textContent="보내는 중…";
+  try{
+    await backend.submitComplaint({category:catSel,seat:+$("#rpSeat").value||0,message:$("#rpMsg").value.trim().slice(0,200)});
+    toast("민원이 학생회실에 전달되었습니다. 곧 확인하겠습니다.");
+    catSel=null; $("#rpMsg").value="";
+  }catch(x){err.textContent=errMsg(x)}
+  finally{renderReport()}
+});
+
+/* ================= complaint desk ================= */
+let dtab="new", notifyOn=false, audioCtx=null;
+const BASE_TITLE=document.title;
+function chime(){
+  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    [[880,0],[1175,.18]].forEach(([f,t])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,audioCtx.currentTime+t);g.gain.linearRampToValueAtTime(.25,audioCtx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+t+.6);o.connect(g).connect(audioCtx.destination);o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+.65)});
+  }catch{}
+}
+function onDesk(list){
+  const fresh=[];
+  if(deskSeen){ list.forEach(c=>{ if(!deskSeen.has(c.id) && c.status==="new") fresh.push(c) }) }
+  deskSeen=new Set(list.map(c=>c.id));
+  deskItems=list;
+  if(fresh.length){
+    chime(); navigator.vibrate?.(200);
+    const c=fresh[0], k=CAT[c.category]||CAT.etc, msg=`새 민원 · ${k.label}${c.seat?` (${c.seat}번 좌석)`:""}`;
+    toast(msg);
+    if(notifyOn && "Notification" in window && Notification.permission==="granted" && document.hidden){ try{ new Notification("인문대 스터디카페 민원",{body:msg+(c.message?`\n${c.message}`:""),tag:c.id}) }catch{} }
+    dtab="new"; document.querySelectorAll("#deskTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.dtab==="new"));
+  }
+  renderDesk(new Set(fresh.map(c=>c.id)));
+}
+function renderDesk(freshIds=new Set()){
+  if(!isStaff()){ document.title=BASE_TITLE; return }
+  const by=s=>deskItems.filter(c=>c.status===s);
+  const nNew=by("new").length;
+  $("#cntNew").textContent=nNew; $("#cntChecking").textContent=by("checking").length;
+  document.title = nNew ? `(${nNew}) 새 민원 · ${BASE_TITLE}` : BASE_TITLE;
+  const list=by(dtab).sort((a,b)=>dtab==="done"?toMs(b.handledAt||b.createdAt)-toMs(a.handledAt||a.createdAt):toMs(a.createdAt)-toMs(b.createdAt));
+  const box=$("#deskList");
+  const typed={}; box.querySelectorAll("[data-reply-for]").forEach(i=>{if(i.value) typed[i.dataset.replyFor]=i.value});
+  const focusId=document.activeElement?.dataset?.replyFor;
+  if(!list.length){ box.innerHTML=`<div class="empty">${{new:"새로 들어온 민원이 없습니다.",checking:"확인 중인 민원이 없습니다.",done:"오늘 처리한 민원이 없습니다."}[dtab]}</div>`; return }
+  const P=user.isAdmin?people():{};
+  box.innerHTML=list.map(c=>{
+    const k=CAT[c.category]||CAT.etc, [lb,cl]=C_STATUS[c.status]||C_STATUS.new, t=toMs(c.createdAt), who=P[c.uid];
+    const acts = c.status==="done"
+      ? `<span class="m">${hm(toMs(c.handledAt))} 처리</span>`
+      : `<input data-reply-for="${esc(c.id)}" maxlength="100" placeholder="이용자에게 남길 답변 (선택)">`
+        + (c.status==="new"?`<button class="btn btn-sec" data-cstatus="checking" data-cid="${esc(c.id)}">확인 중으로 표시</button>`:"")
+        + `<button class="btn btn-pri" data-cstatus="done" data-cid="${esc(c.id)}">처리 완료</button>`;
+    return `<div class="citem${c.status==="new"?" new":""}${freshIds.has(c.id)?" fresh":""}"><div class="ci">${icon(c.category)}</div>
+      <div><div class="ctop"><b>${esc(k.label)}</b><span class="pill-s ${cl}">${lb}</span></div>
+      <div class="m">${c.seat?`<b style="color:var(--t1)">${c.seat}번 좌석</b>`:"좌석 미지정"} · ${t?`${hm(t)} 접수 (${ago(t)})`:"방금"}${user.isAdmin&&who?` · 신고자 ${esc(who.name)}(${esc(deptShort(who.dept))})`:""}</div>
+      ${c.message?`<p class="cmsg">${esc(c.message)}</p>`:""}${c.reply?`<p class="creply">답변: ${esc(c.reply)}</p>`:""}</div>
+      <div class="acts">${acts}</div></div>`;
+  }).join("");
+  box.querySelectorAll("[data-reply-for]").forEach(i=>{ if(typed[i.dataset.replyFor]) i.value=typed[i.dataset.replyFor]; if(i.dataset.replyFor===focusId) i.focus({preventScroll:true}) });
+}
+function syncNotifyBtn(){ const b=$("#notifyBtn"); b.classList.toggle("notify-on",notifyOn); b.textContent=notifyOn?"알림 켜짐":"알림 켜기" }
+
+/* ================= admin ================= */
+let atab="seats", adminCache={pending:[],rejected:[],approved:[]}, staffList=[], adminBusy=false;
+async function loadAdmin(){
+  if(adminBusy) return; adminBusy=true;
+  try{
+    const [p,r,a,s]=await Promise.all([...["pending","rejected","approved"].map(st=>backend.listUsers(st)),backend.listStaff().catch(()=>[])]);
+    const byTime=(x,y)=>(toMs(y.certUploadedAt||y.createdAt)||0)-(toMs(x.certUploadedAt||x.createdAt)||0);
+    adminCache={pending:p.sort(byTime),rejected:r.sort(byTime),approved:a.sort((x,y)=>(x.name||"").localeCompare(y.name||"","ko"))};
+    staffList=s;
+    $("#cntPending").textContent=adminCache.pending.length;
+    renderAdmin(); renderMap(); renderSheet(); renderDesk();
+  }catch(e){console.error(e);$("#adminList").innerHTML=`<div class="empty">회원 목록을 불러오지 못했습니다. 운영자 권한을 확인해 주십시오.</div>`}
+  finally{adminBusy=false}
+}
+function userLine(u){return `<div><b>${esc(u.name)}</b> <span class="m">${esc(u.studentId)} · ${esc(u.dept)}</span><div class="m">${esc(u.email)}</div></div>`}
+function renderAdmin(){
+  if(!user?.isAdmin) return;
+  const box=$("#adminList");
+  if(atab==="seats") return renderSeatRoster();
+  if(atab==="staff") return renderStaff();
+  const list=adminCache[atab];
+  if(!list.length){box.innerHTML=`<div class="empty">${{pending:"승인 대기 중인 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
+  box.innerHTML=list.map(u=>{
+    if(atab==="pending") return `<div class="arow">${userLine(u)}<div class="m">${u.certUploaded?`<span class="pill-s">증명서 제출</span>`:`<span class="pill-s no">증명서 미제출</span>`}<br>가입 ${fmtDate(toMs(u.createdAt))}</div><div class="acts"><button class="btn btn-pri" data-review="${esc(u.uid)}" ${u.certUploaded?"":"disabled"}>확인 및 승인</button></div></div>`;
+    if(atab==="rejected") return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s no">반려</span><br>${esc(u.rejectReason||"")}</div><div class="acts"><span class="m">재제출 시 승인 대기로 이동</span></div></div>`;
+    return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s ok">승인</span><br>${u.reviewedAt?`승인 ${fmtDate(toMs(u.reviewedAt))}`:""}</div><div class="acts"></div></div>`;
+  }).join("");
+}
+function renderSeatRoster(){
+  const box=$("#adminList"), P=people();
+  const list=SEAT_NUMS.map(n=>seatOf(n)).filter(Boolean);
+  if(!list.length){box.innerHTML=`<div class="empty">현재 이용 중인 좌석이 없습니다.</div>`;return}
+  box.innerHTML=list.map(s=>{const u=P[s.uid], left=toMs(s.until)-Date.now();
+    return `<div class="arow"><div><b>${s.seat}번 좌석</b> ${u?`<span class="m">${esc(u.name)} · ${esc(u.dept)} · ${esc(u.studentId)}</span>`:`<span class="m">회원 정보 없음</span>`}</div><div class="m">${hm(toMs(s.since))}부터 이용<br>${hm(toMs(s.until))} 종료 예정 ${left<CONFIG.extendWindowMin*60000?`<span class="pill-s wait">${dur(left)} 남음</span>`:""}</div><div class="acts"><button class="btn btn-ghost" data-force="${s.seat}" data-uid="${esc(s.uid)}">강제 퇴실</button></div></div>`}).join("")
+    + `<p class="admin-note">좌석 배치도에서도 좌석마다 학과·이름·이용 시작 시각이 표시됩니다. 이 정보는 운영자에게만 보입니다.</p>`;
+}
+function renderStaff(){
+  const box=$("#adminList"), ids=new Set(staffList.map(s=>s.uid));
+  const cand=adminCache.approved.filter(u=>!ids.has(u.uid));
+  box.innerHTML=(staffList.length?staffList.map(s=>{const u=adminCache.approved.find(x=>x.uid===s.uid)||s;
+      return `<div class="arow"><div><b>${esc(u.name||s.name)}</b> ${u.studentId?`<span class="m">${esc(u.studentId)} · ${esc(u.dept)}</span>`:""}</div><div class="m"><span class="pill-s ok">민원 담당</span></div><div class="acts"><button class="btn btn-ghost" data-unstaff="${esc(s.uid)}">해제</button></div></div>`}).join("")
+    : `<div class="empty">지정된 민원 담당자가 없습니다. 운영자는 지정 없이도 민원 데스크를 볼 수 있습니다.</div>`)
+    + `<div class="staff-add"><select id="staffPick"><option value="">승인된 회원 중에서 선택</option>${cand.map(u=>`<option value="${esc(u.uid)}">${esc(u.name)} · ${esc(u.studentId)} · ${esc(u.dept)}</option>`).join("")}</select><button class="btn btn-pri" id="staffAdd" style="padding:11px 18px;font-size:15px;border-radius:10px">민원 담당자로 지정</button></div>`
+    + `<p class="admin-note">학생회실 PC에 공용 계정(예: 민원 데스크) 하나를 지정해 두면 매시간 교대하는 민원인이 따로 로그인하지 않아도 됩니다. 지정된 계정은 민원 목록만 볼 수 있고, 회원 정보와 신고자 이름은 볼 수 없습니다.</p>`;
+}
+let reviewing=null, reviewUrl=null;
+async function openReview(uid){
+  const u=adminCache.pending.find(x=>x.uid===uid); if(!u) return;
+  reviewing=u;
+  $("#vSub").textContent=`제출 ${fmtDate(toMs(u.certUploadedAt||u.createdAt))}`;
+  $("#vInfo").innerHTML=`<dt>이름</dt><dd>${esc(u.name)}</dd><dt>학번</dt><dd>${esc(u.studentId)}</dd><dt>학과</dt><dd>${esc(u.dept)}</dd><dt>이메일</dt><dd style="font-weight:500">${esc(u.email)}</dd>`;
+  document.querySelectorAll(".vc").forEach(c=>c.checked=false);
+  $("#vReason").value=""; $("#vReasonEtc").hidden=true; $("#vReasonEtc").value="";
+  syncReview();
+  $("#vDoc").innerHTML=`<div class="ph">불러오는 중…</div>`;
+  $("#viewScrim").classList.add("open"); $("#viewer").classList.add("open");
+  try{
+    const c=await backend.getCert(uid);
+    if(!c){$("#vDoc").innerHTML=`<div class="ph">제출된 증명서가 없습니다.</div>`;return}
+    reviewUrl=c.url;
+    $("#vDoc").innerHTML = c.type==="application/pdf"
+      ? `<iframe title="재학증명서" src="${esc(c.url)}"></iframe>`
+      : `<img alt="재학증명서" src="${esc(c.url)}">`;
+    if(c.type==="application/pdf") $("#vDoc").insertAdjacentHTML("beforeend",`<a class="hint" href="${esc(c.url)}" target="_blank" rel="noopener">PDF가 보이지 않으면 새 창에서 열기</a>`);
+  }catch(e){console.error(e);$("#vDoc").innerHTML=`<div class="ph">증명서를 불러오지 못했습니다.</div>`}
+}
+function closeReview(){$("#viewScrim").classList.remove("open");$("#viewer").classList.remove("open");if(reviewUrl?.startsWith("blob:")) URL.revokeObjectURL(reviewUrl);reviewUrl=null;reviewing=null}
+function reasonText(){const v=$("#vReason").value;return v==="etc"?$("#vReasonEtc").value.trim():v}
+function syncReview(){
+  $("#vApprove").disabled=![...document.querySelectorAll(".vc")].every(c=>c.checked);
+  $("#vReject").disabled=!reasonText();
+}
+document.querySelectorAll(".vc").forEach(c=>c.addEventListener("change",syncReview));
+$("#vReason").addEventListener("change",()=>{$("#vReasonEtc").hidden=$("#vReason").value!=="etc";syncReview()});
+$("#vReasonEtc").addEventListener("input",syncReview);
+async function decide(ok){
+  if(!reviewing) return; const u=reviewing, btn=ok?$("#vApprove"):$("#vReject"); btn.disabled=true;
+  try{ ok ? await backend.approve(u.uid) : await backend.reject(u.uid,reasonText());
+    toast(ok?`${u.name}님의 가입을 승인했습니다.`:`${u.name}님의 가입을 반려했습니다.`); closeReview(); await loadAdmin(); }
+  catch(e){toast(errMsg(e)); btn.disabled=false}
+}
+
+/* ================= auth ================= */
+const VIEWS=["login","signup","reset","cert"];
+function openAuth(view="login"){showView(view);$("#authScrim").classList.add("open");$("#authModal").classList.add("open");setTimeout(()=>$(`#${view}Form input:not([type=file])`)?.focus(),250)}
+function closeAuth(){$("#authScrim").classList.remove("open");$("#authModal").classList.remove("open")}
+function showView(v){VIEWS.forEach(k=>$(`#${k}Form`).hidden=k!==v);document.querySelectorAll("#authModal [data-err]").forEach(e=>e.textContent="")}
+$("#deptSelect").insertAdjacentHTML("beforeend",DEPARTMENTS.map(d=>`<option>${d}</option>`).join(""));
+function busy(form,on,label){const b=form.querySelector("[type=submit]");b.disabled=on;if(label){b.dataset.l=b.dataset.l||b.textContent;b.textContent=on?label:b.dataset.l}}
+[["#suCert","#suCertBox"],["#ceCert","#ceCertBox"]].forEach(([i,bx])=>$(i).addEventListener("change",()=>{const f=$(i).files[0];$(bx).classList.toggle("has",!!f);$(bx).querySelector(".fn").textContent=f?`${f.name} (${(f.size/1048576).toFixed(1)}MB)`:"PDF 또는 이미지 (5MB 이하)"}));
+
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]");busy(f,true);
+  try{await backend.signIn(f.email.value.trim(),f.password.value);closeAuth();toast("로그인되었습니다.")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false)}});
+$("#signupForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]");
+  const data={email:f.email.value.trim(),password:f.password.value,studentId:f.studentId.value.trim(),name:f.name.value.trim(),dept:f.dept.value};
+  const file=$("#suCert").files[0];
+  if(CONFIG.allowedEmailDomain && !data.email.toLowerCase().endsWith("@"+CONFIG.allowedEmailDomain)){err.textContent=`@${CONFIG.allowedEmailDomain} 메일로만 가입할 수 있습니다.`;return}
+  if(!/^\d{8,10}$/.test(data.studentId)){err.textContent="학번은 숫자 8~10자리로 입력해 주십시오.";return}
+  if(!DEPARTMENTS.includes(data.dept)){err.textContent="학과를 선택해 주십시오.";return}
+  try{checkCert(file, backend.mode==="demo"?2:CONFIG.maxCertMB)}catch(x){err.textContent=file?errMsg(x):"재학증명서를 첨부해 주십시오.";return}
+  if(!f.agree.checked){err.textContent="개인정보 수집·이용에 동의하셔야 가입할 수 있습니다.";return}
+  busy(f,true,"제출 중…");
+  try{user=await backend.signUp(data,file);closeAuth();renderAll();toast("가입 신청이 완료되었습니다. 운영자 승인 후 이용할 수 있습니다.")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false,"제출 중…")}});
+$("#certForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]"),file=$("#ceCert").files[0];
+  try{checkCert(file, backend.mode==="demo"?2:CONFIG.maxCertMB)}catch(x){err.textContent=file?errMsg(x):"재학증명서를 첨부해 주십시오.";return}
+  busy(f,true,"제출 중…");
+  try{await backend.resubmitCert(file);closeAuth();toast("재학증명서를 제출했습니다. 운영자 승인을 기다려 주십시오.")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false,"제출 중…")}});
+$("#resetForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,err=f.querySelector("[data-err]");busy(f,true);
+  try{await backend.resetPassword(f.email.value.trim());toast("재설정 메일을 발송했습니다.");showView("login")}catch(x){err.textContent=errMsg(x)}finally{busy(f,false)}});
+
+/* ================= events ================= */
+async function act(btn,fn,okMsg){ btn.disabled=true; try{ await fn(); if(okMsg) toast(okMsg) }catch(x){ toast(errMsg(x)); btn.disabled=false } }
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,a"); if(!t) return;
+  if(t.matches(".seat")&&!t.disabled) return openSheet(+t.dataset.seat);
+  if(t.dataset.go) return showView(t.dataset.go);
+  if(t.hasAttribute("data-cert")) return openAuth("cert");
+  if(t.id==="loginTop") return openAuth("login");
+  if(t.dataset.demo){ backend.demoLogin(t.dataset.demo); const m={admin:["운영자 계정으로 로그인했습니다.","#admin"],desk:["민원 데스크 계정으로 로그인했습니다.","#desk"],s1:["학생(김인문) 계정으로 로그인했습니다.","#seats"]}[t.dataset.demo]; toast(m[0]); setTimeout(()=>$(m[1]).scrollIntoView({behavior:"smooth"}),100); return }
+  if(t.id==="heroAuth"){ if(user) $("#mine").scrollIntoView({behavior:"smooth"}); else openAuth("login"); return }
+  if(t.id==="logout"){await backend.signOut();toast("로그아웃되었습니다.");return}
+  if(t.id==="sheetClose") return closeSheet();
+  if(t.id==="vClose") return closeReview();
+  if(t.id==="vApprove") return decide(true);
+  if(t.id==="vReject") return decide(false);
+  if(t.id==="adminRefresh") return loadAdmin();
+  if(t.dataset.atab){atab=t.dataset.atab;document.querySelectorAll("#adminTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderAdmin()}
+  if(t.dataset.dtab){dtab=t.dataset.dtab;document.querySelectorAll("#deskTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderDesk()}
+  if(t.dataset.review) return openReview(t.dataset.review);
+  if(t.dataset.cat){catSel=catSel===t.dataset.cat?null:t.dataset.cat;renderReport();if(catSel)$("#rpMsg").focus({preventScroll:true});return}
+  if(t.id==="takeBtn"){
+    if(!user) return openAuth("login");
+    if(!approved()) return toast(errMsg({code:"not-approved"}));
+    if(!inHours()) return toast(errMsg({code:"closed"}));
+    const n=openSeat, moving=mySeat();
+    t.disabled=true; t.textContent="처리 중…";
+    try{ await backend.takeSeat(n); toast(moving?`${n}번 좌석으로 옮겼습니다.`:`${n}번 좌석 이용을 시작했습니다. ${hm(calcUntil())}까지 이용할 수 있습니다.`); closeSheet() }
+    catch(x){ toast(errMsg(x)); renderSheet() }
+    return }
+  if(t.dataset.extend){ const s=mySeat(); if(!s) return; if(toMs(s.until)-Date.now()>CONFIG.extendWindowMin*60000) return toast(errMsg({code:"too-early"})); return act(t,()=>backend.extend(+t.dataset.extend),`${hm(calcUntil())}까지 연장되었습니다.`) }
+  if(t.dataset.leave) return act(t,async()=>{await backend.leave(+t.dataset.leave);closeSheet()},"퇴실 처리되었습니다. 이용해 주셔서 감사합니다.");
+  if(t.dataset.force) return act(t,async()=>{await backend.forceLeave(+t.dataset.force,t.dataset.uid);closeSheet()},`${t.dataset.force}번 좌석을 강제 퇴실 처리했습니다.`);
+  if(t.dataset.cstatus){ const id=t.dataset.cid, reply=document.querySelector(`[data-reply-for="${CSS.escape(id)}"]`)?.value.trim().slice(0,100)||""; return act(t,()=>backend.updateComplaint(id,{status:t.dataset.cstatus,reply}),t.dataset.cstatus==="done"?"처리 완료로 표시했습니다.":"확인 중으로 표시했습니다.") }
+  if(t.id==="notifyBtn"){
+    notifyOn=!notifyOn;
+    if(notifyOn){ chime(); if("Notification" in window && Notification.permission==="default"){ try{ await Notification.requestPermission() }catch{} } toast("새 민원이 들어오면 알림음과 알림으로 알려 드립니다.") }
+    return syncNotifyBtn() }
+  if(t.id==="staffAdd"){ const uid=$("#staffPick").value; if(!uid) return toast("담당자로 지정할 회원을 선택해 주십시오."); const u=adminCache.approved.find(x=>x.uid===uid); return act(t,async()=>{await backend.addStaff(uid,u?.name||"");await loadAdmin()},`${u?.name||""}님을 민원 담당자로 지정했습니다.`) }
+  if(t.dataset.unstaff) return act(t,async()=>{await backend.removeStaff(t.dataset.unstaff);await loadAdmin()},"민원 담당자 지정을 해제했습니다.");
+});
+$("#scrim").addEventListener("click",closeSheet);
+$("#authScrim").addEventListener("click",closeAuth);
+$("#viewScrim").addEventListener("click",closeReview);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeSheet();closeReview()}});
+const topbar=$("#topbar");
+const onScroll=()=>topbar.classList.toggle("solid",scrollY>40);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ================= boot ================= */
+$("#metaTotal").textContent=`${SEAT_NUMS.length}석`;
+$("#metaHours").textContent=`${pad(CONFIG.openHour)}-${CONFIG.closeHour}시`;
+$("#wallTop").textContent=CONFIG.wallTop; $("#wallBottom").textContent=CONFIG.wallBottom;
+$("#ruleLimit").textContent=`1회 최대 ${CONFIG.sessionHours}시간 이용할 수 있으며, 종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`;
+function resubscribe(){
+  unsubMine?.(); unsubDesk?.(); unsubMine=unsubDesk=null; myComplaints=[]; deskItems=[]; deskSeen=null;
+  if(user) unsubMine=backend.watchMyComplaints(list=>{myComplaints=list;renderMine()});
+  if(isStaff()) unsubDesk=backend.watchDesk(onDesk);
+}
+(async()=>{
+  try{ backend = firebaseConfig.apiKey ? await firebaseBackend() : demoBackend(); }
+  catch(e){ console.error(e); backend = demoBackend(); toast("Firebase 연결에 실패하여 미리보기 모드로 실행합니다."); }
+  if(backend.mode==="demo") $(".stats").insertAdjacentHTML("afterend",`<p class="demo-flag">현재 미리보기 모드로, 실제 이용이 저장되지 않습니다. 체험하기:<button class="demo-try" data-demo="s1" type="button">학생</button><button class="demo-try" data-demo="desk" type="button">민원 데스크</button><button class="demo-try" data-demo="admin" type="button">운영자</button></p>`);
+  let lastKey="";
+  backend.onAuth(u=>{ user=u; const key=u?`${u.uid}|${u.isAdmin}|${u.isStaff}`:""; if(key!==lastKey){ lastKey=key; resubscribe() } renderAll() });
+  backend.watchSeats(list=>{ seats=Object.fromEntries(list.map(s=>[s.seat??+s.id,s])); renderMap(); renderSheet(); renderMine(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() });
+  renderAll();
+  setInterval(()=>{ renderMap(); renderSheet(); renderMine(); if(isStaff()) renderDesk(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() },30_000);
+})();
+
+</script>
+</body>
+</html>
