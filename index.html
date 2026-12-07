@@ -241,6 +241,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
 .arow .btn{padding:9px 14px;font-size:14px;border-radius:10px}
 .pill-s{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--fill);color:var(--t2);letter-spacing:-.5px}
 .pill-s.ok{background:var(--primary-soft);color:var(--primary)}
+.pill-s.wait{background:color-mix(in srgb,#f5a524 16%,var(--card));color:#b7791f}
 .pill-s.no{background:color-mix(in srgb,#e5484d 12%,var(--card));color:var(--danger)}
 .roster-day{font-size:15px;font-weight:700;margin:14px 0 6px}
 .roster-day:first-child{margin-top:0}
@@ -360,7 +361,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     <div class="wrap">
       <div class="sec-head"><div><h2>운영자 관리</h2><p>재학증명서와 가입 정보를 대조하여 승인합니다. 증명서 파일은 승인 또는 반려 즉시 삭제됩니다.</p></div><button class="btn btn-ghost" id="adminRefresh">새로고침</button></div>
       <div class="admin-tabs" id="adminTabs" role="tablist">
-        <button role="tab" data-atab="pending" aria-selected="true">승인 대기<span class="cnt" id="cntPending">0</span></button>
+        <button role="tab" data-atab="pending" aria-selected="true">가입 검토<span class="cnt" id="cntPending">0</span></button>
         <button role="tab" data-atab="rejected" aria-selected="false">반려</button>
         <button role="tab" data-atab="approved" aria-selected="false">승인 완료</button>
         <button role="tab" data-atab="roster" aria-selected="false">예약 명단</button>
@@ -376,7 +377,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
           <h4>예약 방법</h4>
-          <ul><li>사이트 회원가입 시 최근 3개월 이내 발급된 재학증명서를 첨부합니다.</li><li>운영자가 증명서와 가입 정보를 대조하여 승인한 뒤 예약할 수 있습니다.</li><li>날짜를 선택한 뒤 원하는 시간을 고릅니다.</li><li>연속된 시간을 최대 3시간까지 한 번에 선택할 수 있습니다.</li></ul>
+          <ul><li>사이트 회원가입 시 최근 3개월 이내 발급된 재학증명서를 첨부합니다.</li><li>가입 후 메일 인증을 마치면 바로 예약할 수 있으며, 학생회에서 재학증명서를 사후 확인합니다.</li><li>날짜를 선택한 뒤 원하는 시간을 고릅니다.</li><li>연속된 시간을 최대 3시간까지 한 번에 선택할 수 있습니다.</li></ul>
         </div>
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -397,7 +398,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
             <dt>수집 항목</dt><dd>이메일, 학번, 이름, 학과, 재학증명서(최근 3개월 이내 발급)</dd>
             <dt>이용 목적</dt><dd>재학생 본인 확인, 예약 관리, 노쇼·분쟁 발생 시 연락. 이 외의 목적(홍보, 마케팅, 다른 행사 명단 등)으로 재사용하지 않으며 제3자에게 제공하지 않습니다.</dd>
             <dt>보관 기간</dt><dd>재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제합니다. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기합니다. 탈퇴를 요청하시면 즉시 삭제합니다.</dd>
-            <dt>공개 범위</dt><dd>다른 이용자에게는 예약 여부만 표시되며 이름과 학번은 공개되지 않습니다.</dd>
+            <dt>공개 범위</dt><dd>다른 이용자에게는 예약 여부만 표시되며 이름과 학번은 공개되지 않습니다. 가입 확인을 위해 운영자와 학생회실 민원 담당자(학생회 집행부)가 이름·학번·학과·재학증명서를 열람합니다.</dd>
           </dl>
         </div>
       </div>
@@ -448,12 +449,12 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     <label class="field"><span>학과</span><select name="dept" required id="deptSelect"><option value="">학과를 선택해 주십시오</option></select></label>
     <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
       <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
-      <p class="hint">인문대학 재학 증명을 위해 증명서의 이름·학번·학과와 발급일을 확인한 뒤 승인합니다. 승인까지 걸리는 시간은 1시간 내외이며, 승인 전에는 예약할 수 없습니다.</p>
+      <p class="hint">가입 후 메일 인증을 마치면 바로 예약할 수 있습니다. 학생회실 민원 담당자가 증명서의 이름·학번·학과와 발급일을 사후 확인하며, 인문대학 재학생이 아니면 이용이 중지됩니다.</p>
     </div>
     <div class="privacy-box">
       <strong>개인정보 수집·이용 동의</strong><br>
       수집 항목: 이메일, 학번, 이름, 학과, 재학증명서<br>
-      이용 목적: 재학생 본인 확인, 스터디실 예약 관리, 노쇼·분쟁 발생 시 연락<br>
+      이용 목적: 재학생 본인 확인, 스터디실 예약 관리, 노쇼·분쟁 발생 시 연락<br>열람자: 운영자(홍보국장) 및 학생회실 민원 담당자(학생회 집행부)가 가입 확인을 위해 이름·학번·학과·재학증명서를 열람합니다.<br>
       보관 기간: 재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기, 탈퇴 요청 시 즉시 삭제<br>
       <strong>수집한 정보는 위 목적 외에는 절대 재사용하지 않으며, 홍보·마케팅·다른 행사 명단 등에 이용하거나 제3자에게 제공하지 않습니다.</strong><br>
       동의를 거부하실 수 있으나, 이 경우 온라인 예약을 이용하실 수 없습니다.
@@ -579,7 +580,7 @@ const ERR_KO = {
   "auth/too-many-requests":"시도 횟수가 많습니다. 잠시 후 다시 시도해 주십시오.",
   "slot-taken":"이미 예약된 시간입니다. 다른 시간을 선택해 주십시오.",
   "limit":`1회 최대 ${MAX}시간까지 예약할 수 있습니다. 초과 이용이 필요할 경우 추가 예약이 가능합니다.`,
-  "not-approved":"운영자 승인 후 예약할 수 있습니다.",
+  "not-approved":"지금은 예약할 수 없습니다. 화면 위의 안내(메일 인증·재학증명서)를 확인해 주십시오.",
   "cert-type":"재학증명서는 PDF 또는 이미지 파일만 첨부할 수 있습니다.",
   "cert-size":`재학증명서는 ${CONFIG.maxCertMB}MB 이하로 첨부해 주십시오.`,
   "storage-full":"미리보기 모드의 저장 공간이 부족합니다. 더 작은 파일을 첨부해 주십시오.",
@@ -607,7 +608,7 @@ async function firebaseBackend(){
   let authCb = ()=>{};
   async function loadMe(u){
     const [snap, adm] = await Promise.all([F.getDoc(F.doc(db,"users",u.uid)), F.getDoc(F.doc(db,"admins",u.uid)).catch(()=>null)]);
-    return {uid:u.uid,email:u.email,...(snap.exists()?snap.data():{status:"pending",certUploaded:false,incomplete:true}),isAdmin:!!adm?.exists()};
+    return {uid:u.uid,email:u.email,emailVerified:!!u.emailVerified,...(snap.exists()?snap.data():{status:"pending",certUploaded:false,incomplete:true}),isAdmin:!!adm?.exists()};
   }
   async function deleteCert(uid){
     const meta = await F.getDoc(F.doc(db,"certificates",uid));
@@ -622,16 +623,18 @@ async function firebaseBackend(){
     await deleteCert(uid).catch(()=>{});
     for(let i=0;i<parts.length;i++) await F.setDoc(F.doc(db,"certificates",uid,"chunks",String(i)),{data:parts[i]});
     await F.setDoc(F.doc(db,"certificates",uid),{name:file.name.slice(0,120),type:file.type,size:file.size,chunks:parts.length,uploadedAt:F.serverTimestamp()});
-    await F.updateDoc(F.doc(db,"users",uid),{status:"pending",certUploaded:true,certUploadedAt:F.serverTimestamp()});
+    const cur=(await F.getDoc(F.doc(db,"users",uid))).data()?.status;
+    await F.updateDoc(F.doc(db,"users",uid),{...(cur==="rejected"?{status:"pending"}:{}),certUploaded:true,certUploadedAt:F.serverTimestamp()});
   }
   return {
     mode:"firebase",
-    onAuth(cb){authCb=cb;A.onAuthStateChanged(auth,async u=>cb(u?await loadMe(u):null))},
+    onAuth(cb){authCb=cb;let unMe=null;A.onAuthStateChanged(auth,async u=>{unMe&&unMe();unMe=null;cb(u?await loadMe(u):null);if(u){let first=true;unMe=F.onSnapshot(F.doc(db,"users",u.uid),async()=>{if(first){first=false;return}if(auth.currentUser?.uid===u.uid)authCb(await loadMe(u))},e=>console.error(e))}})},
     async refreshMe(){ if(auth.currentUser) authCb(await loadMe(auth.currentUser)) },
     async signUp({email,password,studentId,name,dept},file){
       checkCert(file);
       const cred = await A.createUserWithEmailAndPassword(auth,email,password);
-      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"pending",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
+      auth.languageCode="ko"; A.sendEmailVerification(cred.user).catch(e=>console.error(e));
+      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"provisional",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
       try{ await uploadCert(cred.user.uid,file) }catch(e){ console.error(e); toast("재학증명서 업로드에 실패했습니다. 다시 제출해 주십시오.") }
       const me = await loadMe(cred.user); authCb(me); return me;
     },
@@ -639,6 +642,8 @@ async function firebaseBackend(){
     signIn:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
     signOut:()=>A.signOut(auth),
     resetPassword:e=>A.sendPasswordResetEmail(auth,e),
+    async resendVerification(){ auth.languageCode="ko"; await A.sendEmailVerification(auth.currentUser) },
+    async checkVerified(){ await auth.currentUser.reload(); await auth.currentUser.getIdToken(true); await this.refreshMe(); return auth.currentUser.emailVerified },
     watchReservations(cb){
       const q = F.query(F.collection(db,"reservations"),F.where("date",">=",START),F.where("date","<=",END));
       return F.onSnapshot(q,s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);toast("예약 현황을 불러오지 못했습니다.")});
@@ -691,7 +696,7 @@ function demoBackend(){
       admin:{email:"admin@demo.kr",pw:"admin123",studentId:"202011111",name:"홍보국장",dept:"사학과",status:"approved",createdAt:now-30*day},
       s1:{email:"kim@demo.kr",pw:"x",studentId:"202412345",name:"김인문",dept:"국어국문학과",status:"approved",createdAt:now-9*day},
       s2:{email:"lee@demo.kr",pw:"x",studentId:"202356789",name:"이청연",dept:"철학과",status:"approved",createdAt:now-8*day},
-      s3:{email:"park@demo.kr",pw:"x",studentId:"202522222",name:"박문헌",dept:"문헌정보학과",status:"pending",certUploaded:true,createdAt:now-2*day},
+      s3:{email:"park@demo.kr",pw:"x",studentId:"202522222",name:"박문헌",dept:"문헌정보학과",status:"pending",certUploaded:true,createdAt:now-2*day,status:"provisional"},
       s4:{email:"choi@demo.kr",pw:"x",studentId:"202433333",name:"최사학",dept:"사학과",status:"pending",certUploaded:true,createdAt:now-day},
       s5:{email:"jung@demo.kr",pw:"x",studentId:"202244444",name:"정고고",dept:"고고문화인류학과",status:"rejected",rejectReason:"발급일이 3개월을 초과했습니다.",createdAt:now-5*day}
     }};
@@ -703,13 +708,14 @@ function demoBackend(){
   const save = () => { try{LS.setItem(K,JSON.stringify(st));return true}catch{return false} };
   save();
   let authCb=()=>{}, resCb=()=>{};
-  const me = () => st.session ? {uid:st.session,...st.users[st.session],isAdmin:st.admins.includes(st.session)} : null;
+  const DEMO_SESSION = () => st.session;
+  const me = () => st.session ? {uid:st.session,...st.users[st.session],isAdmin:st.admins.includes(st.session),emailVerified:st.users[st.session].emailVerified!==false} : null;
   const emit = () => resCb(Object.values(st.res).filter(r=>r.date>=START&&r.date<=END));
   const wait = ms => new Promise(r=>setTimeout(r,ms));
   async function putCert(uid,file){
     checkCert(file,2);
     st.certs[uid]={name:file.name,type:file.type,url:await readDataURL(file)};
-    Object.assign(st.users[uid],{status:"pending",certUploaded:true,certUploadedAt:Date.now()});
+    Object.assign(st.users[uid],{...(st.users[uid].status==="rejected"?{status:"pending"}:{}),certUploaded:true,certUploadedAt:Date.now()});
     if(!save()){ delete st.certs[uid]; st.users[uid].certUploaded=false; save(); throw {code:"storage-full"} }
   }
   return {
@@ -719,7 +725,7 @@ function demoBackend(){
     async signUp(f,file){await wait(300);
       checkCert(file,2);
       if(Object.values(st.users).some(u=>u.email===f.email)) throw {code:"auth/email-already-in-use"};
-      const uid="u"+Date.now(); st.users[uid]={email:f.email,pw:f.password,studentId:f.studentId,name:f.name,dept:f.dept,status:"pending",certUploaded:false,createdAt:Date.now()};
+      const uid="u"+Date.now(); st.users[uid]={email:f.email,pw:f.password,studentId:f.studentId,name:f.name,dept:f.dept,status:"provisional",emailVerified:false,certUploaded:false,createdAt:Date.now()};
       st.session=uid; save();
       try{ await putCert(uid,file) }catch(e){ toast(errMsg(e)) }
       authCb(me()); return me();},
@@ -729,9 +735,11 @@ function demoBackend(){
       if(!hit) throw {code:"auth/invalid-credential"}; st.session=hit[0]; save(); authCb(me());},
     async signOut(){st.session=null;save();authCb(null)},
     async resetPassword(){await wait(300)},
+    async resendVerification(){await wait(300)},
+    async checkVerified(){await wait(300); const id=DEMO_SESSION(); if(id){st.users[id].emailVerified=true; save()} this.refreshMe(); return true},
     watchReservations(cb){resCb=cb;emit()},
     async reserve(date,room,hours){await wait(300);
-      if(st.users[st.session]?.status!=="approved") throw {code:"not-approved"};
+      {const _u=st.users[st.session]; if(!(_u?.status==="approved"||(_u?.status==="provisional"&&_u.emailVerified!==false))) throw {code:"not-approved"};}
       const ids=hours.map(h=>slotKey(date,room,h));
       if(ids.some(id=>st.res[id])) throw {code:"slot-taken"};
       ids.forEach((id,i)=>st.res[id]={id,date,room,hour:hours[i],uid:st.session}); save(); emit();},
@@ -746,7 +754,9 @@ function demoBackend(){
 
 /* ================= state ================= */
 let backend, user=null, reservations=[], openDate=null, openRoom=CONFIG.rooms[0], sel=null;
-const approved = () => user?.status==="approved";
+const approved = () => user?.status==="approved" || (user?.status==="provisional" && !!user.emailVerified);
+const provisional = () => user?.status==="provisional";
+const lockLabel = verb => user?.status==="rejected" ? "이용할 수 없습니다" : user?.status==="pending" ? "재검토 대기 중" : (provisional() && !user.emailVerified) ? "메일 인증 후 "+verb : "승인 대기 중";
 const byKey = () => { const m=new Map(); reservations.forEach(r=>m.set(slotKey(r.date,r.room,r.hour),r)); return m };
 const isPast = (date,h) => { const now=new Date(); return date<ymd(now) || (date===ymd(now) && h<now.getHours()) };
 const selHours = () => sel ? Array.from({length:sel[1]-sel[0]+1},(_,i)=>sel[0]+i) : [];
@@ -784,11 +794,14 @@ function renderDays(){
 /* ================= status banner ================= */
 function renderBanner(){
   const b=$("#statusBanner");
-  if(!user||approved()){b.hidden=true;return}
+  if(!user||user.status==="approved"){b.hidden=true;return}
   b.hidden=false; b.classList.toggle("warn",user.status==="rejected");
-  if(user.status==="rejected") b.innerHTML=`<div><b>가입 승인이 반려되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출해 주십시오.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
-  else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 운영자 확인 후 예약할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
-  else b.innerHTML=`<div><b>승인 대기 중입니다</b><p>운영자가 재학증명서와 가입 정보를 확인한 뒤 승인하면 예약할 수 있습니다. 승인까지 1시간 내외가 소요됩니다.</p></div>`;
+  if(provisional() && !user.emailVerified) b.innerHTML=`<div><b>메일 인증 후 바로 예약할 수 있습니다</b><p>${esc(user.email)}로 보낸 인증 메일의 링크를 누른 뒤 '인증 완료 확인'을 눌러 주십시오. 메일이 보이지 않으면 스팸함을 확인해 주십시오.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sec" data-resend>메일 다시 보내기</button><button class="btn btn-pri" data-checkverify>인증 완료 확인</button></div>`;
+  else if(provisional() && !user.certUploaded) b.innerHTML=`<div><b>재학증명서를 제출해 주십시오</b><p>지금 바로 예약할 수 있지만, 학생회실에서 재학증명서를 확인하지 못하면 이용이 중지됩니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
+  else if(provisional()) { b.innerHTML=`<div><b>바로 예약할 수 있습니다</b><p>학생회실에서 재학증명서를 확인하는 중입니다. 확인 결과 인문대학 재학생이 아니면 이용이 중지됩니다.</p></div>`; }
+  else if(user.status==="rejected") b.innerHTML=`<div><b>가입이 반려되어 이용이 중지되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출하시면 확인 후 예약할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
+  else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 확인 후 예약할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
+  else b.innerHTML=`<div><b>확인 대기 중입니다</b><p>다시 제출하신 재학증명서를 학생회에서 확인한 뒤 예약할 수 있습니다.</p></div>`;
 }
 
 /* ================= sheet ================= */
@@ -814,12 +827,12 @@ function renderSlots(){
     const sub = mine?"내 예약":r?"예약 완료":past?"마감":on?"선택":"예약 가능";
     return `<button class="slot${mine?" mine":""}${on?" sel":""}" data-h="${h}" ${r||past?"disabled":""}><span>${slotLabel(h)}</span><small>${sub}</small></button>`}).join("")}</div>`).join("");
   const btn=$("#reserveBtn");
-  const hint = !user ? "예약하려면 로그인이 필요합니다" : !approved() ? "운영자 승인 후 예약할 수 있습니다" : `1회 최대 ${MAX}시간`;
+  const hint = !user ? "예약하려면 로그인이 필요합니다" : !approved() ? "메일 인증 후 예약할 수 있습니다" : `1회 최대 ${MAX}시간`;
   $("#sum").innerHTML = hs.length
     ? `<b>${slotLabel(hs[0])} – ${slotLabel(hs[hs.length-1]+1)}</b>${hs.length}시간 선택됨`
     : `<b>시간을 선택해 주십시오</b>${hint}`;
   btn.disabled=!hs.length || (user && !approved());
-  btn.textContent = !user ? "로그인 후 예약" : approved() ? "예약하기" : "승인 대기 중";
+  btn.textContent = !user ? "로그인 후 예약" : approved() ? "예약하기" : lockLabel("예약");
 }
 function pickSlot(h){
   const map=byKey();
@@ -855,7 +868,7 @@ let atab="pending", adminCache={pending:[],rejected:[],approved:[]}, adminBusy=f
 async function loadAdmin(){
   if(adminBusy) return; adminBusy=true;
   try{
-    const [p,r,a]=await Promise.all(["pending","rejected","approved"].map(s=>backend.listUsers(s)));
+    const [p0,p1,r,a]=await Promise.all(["provisional","pending","rejected","approved"].map(s=>backend.listUsers(s))); const p=[...p0,...p1];
     const byTime=(x,y)=>(toMs(y.certUploadedAt||y.createdAt)||0)-(toMs(x.certUploadedAt||x.createdAt)||0);
     adminCache={pending:p.sort(byTime),rejected:r.sort(byTime),approved:a.sort((x,y)=>(x.name||"").localeCompare(y.name||"","ko"))};
     $("#cntPending").textContent=adminCache.pending.length;
@@ -863,14 +876,18 @@ async function loadAdmin(){
   }catch(e){console.error(e);$("#adminList").innerHTML=`<div class="empty">회원 목록을 불러오지 못했습니다. 운영자 권한을 확인해 주십시오.</div>`}
   finally{adminBusy=false}
 }
+function reviewRow(u){
+  const tag = u.status==="provisional" ? (u.emailVerified===false?`<span class="pill-s">메일 미인증</span>`:`<span class="pill-s wait">임시 이용 중</span>`) : `<span class="pill-s">재제출</span>`;
+  return `<div class="arow">${userLine(u)}<div class="m">${tag} ${u.certUploaded?`<span class="pill-s">증명서 제출</span>`:`<span class="pill-s no">증명서 미제출</span>`}<br>가입 ${fmtDate(toMs(u.createdAt))}</div><div class="acts">${u.certUploaded?"":`<button class="btn btn-ghost" data-review-nocert="${esc(u.uid)}">미제출 반려</button>`}<button class="btn btn-pri" data-review="${esc(u.uid)}" ${u.certUploaded?"":"disabled"}>확인하기</button></div></div>`;
+}
 function userLine(u){return `<div><b>${esc(u.name)}</b> <span class="m">${esc(u.studentId)} · ${esc(u.dept)}</span><div class="m">${esc(u.email)}</div></div>`}
 function renderAdmin(){
   const box=$("#adminList");
   if(atab==="roster") return renderRoster();
   const list=adminCache[atab];
-  if(!list.length){box.innerHTML=`<div class="empty">${{pending:"승인 대기 중인 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
+  if(!list.length){box.innerHTML=`<div class="empty">${{pending:"검토할 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
   box.innerHTML=list.map(u=>{
-    if(atab==="pending") return `<div class="arow">${userLine(u)}<div class="m">${u.certUploaded?`<span class="pill-s">증명서 제출</span>`:`<span class="pill-s no">증명서 미제출</span>`}<br>가입 ${fmtDate(toMs(u.createdAt))}</div><div class="acts"><button class="btn btn-pri" data-review="${esc(u.uid)}" ${u.certUploaded?"":"disabled"}>확인 및 승인</button></div></div>`;
+    if(atab==="pending") return reviewRow(u);
     if(atab==="rejected") return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s no">반려</span><br>${esc(u.rejectReason||"")}</div><div class="acts"><span class="m">재제출 시 승인 대기로 이동</span></div></div>`;
     return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s ok">승인</span><br>${u.reviewedAt?`승인 ${fmtDate(toMs(u.reviewedAt))}`:""}</div><div class="acts"></div></div>`;
   }).join("");
@@ -917,10 +934,13 @@ function syncReview(){
 document.querySelectorAll(".vc").forEach(c=>c.addEventListener("change",syncReview));
 $("#vReason").addEventListener("change",()=>{$("#vReasonEtc").hidden=$("#vReason").value!=="etc";syncReview()});
 $("#vReasonEtc").addEventListener("input",syncReview);
+async function afterReject(uid){
+}
+async function refreshReview(){ if(user?.isAdmin) await loadAdmin(); else if(typeof loadReview==="function") await loadReview(); }
 async function decide(ok){
   if(!reviewing) return; const u=reviewing, btn=ok?$("#vApprove"):$("#vReject"); btn.disabled=true;
   try{ ok ? await backend.approve(u.uid) : await backend.reject(u.uid,reasonText());
-    toast(ok?`${u.name}님의 가입을 승인했습니다.`:`${u.name}님의 가입을 반려했습니다.`); closeReview(); await loadAdmin(); }
+    if(!ok) await afterReject(u.uid); toast(ok?`${u.name}님을 승인했습니다.`:`${u.name}님을 반려하고 이용을 중지했습니다.`); closeReview(); await refreshReview(); }
   catch(e){toast(errMsg(e)); btn.disabled=false}
 }
 
@@ -968,7 +988,7 @@ function showPw(email,pw){
 }
 $("#pwSaved").addEventListener("change",e=>{$("#pwDone").disabled=!e.target.checked});
 $("#pwCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#pwText").textContent);toast("비밀번호를 복사했습니다.")}catch{toast("복사하지 못했습니다. 직접 적어 두십시오.")}});
-$("#pwDone").addEventListener("click",()=>{$("#pwScrim").classList.remove("open");$("#pwModal").classList.remove("open");$("#pwText").textContent="";toast("운영자 승인 후 예약할 수 있습니다.")});
+$("#pwDone").addEventListener("click",()=>{$("#pwScrim").classList.remove("open");$("#pwModal").classList.remove("open");$("#pwText").textContent="";toast("메일함의 인증 링크를 누르면 바로 예약할 수 있습니다.")});
 
 /* ================= events ================= */
 document.addEventListener("click",async e=>{
@@ -976,6 +996,8 @@ document.addEventListener("click",async e=>{
   if(t.matches(".day")) return openSheet(t.dataset.date);
   if(t.dataset.go) return showView(t.dataset.go);
   if(t.hasAttribute("data-cert")) return openAuth("cert");
+  if(t.hasAttribute("data-resend")){t.disabled=true;try{await backend.resendVerification();toast("인증 메일을 다시 보냈습니다.")}catch(x){toast(errMsg(x))}setTimeout(()=>t.disabled=false,30000);return}
+  if(t.hasAttribute("data-checkverify")){t.disabled=true;try{const ok=await backend.checkVerified();toast(ok?"메일 인증이 완료되었습니다. 바로 예약할 수 있습니다.":"아직 인증되지 않았습니다. 메일의 링크를 먼저 눌러 주십시오.")}catch(x){toast(errMsg(x))}t.disabled=false;return}
   if(t.id==="loginTop") return openAuth("login");
   if(t.id==="demoAdmin"){await backend.demoAdmin();toast("운영자 계정으로 로그인했습니다.");$("#admin").scrollIntoView({behavior:"smooth"});return}
   if(t.id==="heroAuth"){ if(user) $("#mine").scrollIntoView({behavior:"smooth"}); else openAuth("login"); return }
@@ -987,6 +1009,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="adminRefresh") return loadAdmin();
   if(t.dataset.atab){atab=t.dataset.atab;document.querySelectorAll("#adminTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderAdmin()}
   if(t.dataset.review) return openReview(t.dataset.review);
+  if(t.dataset.reviewNocert){ const uid=t.dataset.reviewNocert; t.disabled=true; try{ await backend.reject(uid,"재학증명서를 제출하지 않았습니다."); await afterReject(uid); toast("반려하고 이용을 중지했습니다."); await refreshReview() }catch(x){ toast(errMsg(x)); t.disabled=false } return }
   if(t.dataset.room){openRoom=t.dataset.room;sel=null;document.querySelectorAll("#roomTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.room===openRoom));return renderSlots()}
   if(t.matches(".slot")&&!t.disabled){pickSlot(+t.dataset.h);return renderSlots()}
   if(t.id==="reserveBtn"){

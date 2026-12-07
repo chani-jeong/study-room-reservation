@@ -306,9 +306,23 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
 .wall{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--t3);letter-spacing:-.5px;max-width:860px;margin:0 auto}
 .wall::before,.wall::after{content:"";flex:1;height:1px;background:var(--line)}
 .wall.top{margin-bottom:14px}.wall.bottom{margin-top:14px}
-.map{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:6px;min-width:calc(var(--cols) * 34px);max-width:860px;margin:0 auto}
-.aisle{grid-column:1/-1;height:18px}
-.desk{height:10px;margin:2px -3px;background:var(--fill-2);border-radius:2px}
+.plan{position:relative;width:100%;max-width:1080px;min-width:760px;margin:0 auto}
+.plan svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pl-wall{fill:none;stroke:var(--line);stroke-width:4}
+.pl-room{fill:color-mix(in srgb,var(--fill) 60%,var(--card));stroke:var(--fill-2);stroke-width:6}
+.pl-label{font:700 26px Pretendard,'Noto Sans KR',sans-serif;fill:var(--t3);text-anchor:middle;dominant-baseline:middle;letter-spacing:-1px}
+.pl-desk{fill:var(--fill-2)}
+.pl-room-fill{fill:color-mix(in srgb,var(--fill) 60%,var(--card))}
+.pl-room-wall{fill:none;stroke:var(--fill-2);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.seat-layer{position:absolute;inset:0}
+.swipe-hint{display:none;margin:0 0 10px;font-size:12.5px;color:var(--t3);letter-spacing:-.5px}
+@media (max-width:700px){.swipe-hint{display:block;position:sticky;left:0}}
+.plan .seat{position:absolute;transform:translate(-50%,-50%);width:var(--chip,4.4%);height:auto;aspect-ratio:1;margin:0;padding:0;border-radius:50%;gap:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.plan .seat b{font-size:clamp(10px,1.1vw,13px);letter-spacing:-.5px}
+.plan .seat small{display:none}
+.plan .seat:active:not(:disabled){transform:translate(-50%,-50%) scale(.94)}
+.plan .seat.active{outline-color:var(--primary)}
+.plan .seat.away{box-shadow:inset 0 0 0 2.5px #f5a524}
 .seat{position:relative;border:0;height:60px;margin:3px 0;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 4px;line-height:1.15;transition:background .12s,transform .1s,box-shadow .12s;outline:2px solid transparent;outline-offset:1px}
 .seat b{font-size:16px;font-weight:700}
 .seat small{display:block;font-size:10.5px;font-weight:600;letter-spacing:-.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -319,6 +333,10 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
 .seat.adm{background:color-mix(in srgb,var(--primary) 16%,var(--card));background-image:none;color:var(--t1)}
 .seat.adm:hover{background:color-mix(in srgb,var(--primary) 26%,var(--card))}
 .seat.adm.soon{box-shadow:inset 0 -3px 0 #f5a524}
+.seat.away{box-shadow:inset 0 0 0 2px #f5a524}
+.seat.away small.aw{color:#b26a00;font-weight:600}
+.seat.mine small.aw{color:#ffd58a}
+.seat.busy.staff{cursor:pointer}
 .seat.mine{background:var(--mine);color:#fff}
 .seat.mine:hover:not(:disabled){background:var(--mine);filter:brightness(1.05)}
 .seat.active{outline-color:var(--primary)}
@@ -444,7 +462,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
       </div>
       <div class="stats">
         <div><b id="metaLeft">-석</b>지금 잔여 좌석</div>
-        <div><b id="metaTotal">48석</b>전체 좌석</div>
+        <div><b id="metaTotal">79석</b>전체 좌석</div>
         <div><b id="metaHours">09-18시</b>운영 시간</div>
       </div>
     </div>
@@ -458,15 +476,14 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     <div class="wrap">
       <div class="sec-head">
         <div><h2>스터디카페 좌석 현황</h2><p>빈 좌석을 선택하면 바로 이용을 시작할 수 있습니다.</p></div>
-        <div class="legend"><span><i class="sq" style="background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)"></i>이용 가능</span><span><i class="sq" style="background:var(--fill-2)"></i>사용 중</span><span><i class="sq" style="background:var(--mine)"></i>내 자리</span></div>
+        <div class="legend"><span><i class="sq" style="background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)"></i>이용 가능</span><span><i class="sq" style="background:var(--fill-2)"></i>사용 중</span><span><i class="sq" style="background:var(--mine)"></i>내 자리</span><span><i class="sq" style="background:var(--fill);box-shadow:inset 0 0 0 2px #f5a524"></i>자리 비움</span></div>
       </div>
       <div class="banner" id="statusBanner" hidden></div>
       <div class="room">
-        <div class="wall top" id="wallTop">창가</div>
-        <div class="map" id="map"></div>
-        <div class="wall bottom" id="wallBottom">출입문 · 학생회실 방향</div>
+        <p class="swipe-hint">좌우로 밀어 전체 배치도를 볼 수 있습니다.</p>
+        <div class="plan" id="map"></div>
       </div>
-      <div class="room-foot"><span class="live"><i></i><span id="liveText">실시간 반영 중</span></span><span id="mapNote">배치도는 임시안이며, 실제 배치에 맞춰 변경될 예정입니다.</span></div>
+      <div class="room-foot"><span class="live"><i></i><span id="liveText">실시간 반영 중</span></span><span id="mapNote">왼쪽 1~4실은 벽을 보는 방이며, 벽면 자리도 벽을 보고 앉습니다.</span></div>
     </div>
   </section>
 
@@ -505,6 +522,8 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
           <button role="tab" data-dtab="new" aria-selected="true">새 민원<span class="cnt" id="cntNew">0</span></button>
           <button role="tab" data-dtab="checking" aria-selected="false">확인 중<span class="cnt" id="cntChecking">0</span></button>
           <button role="tab" data-dtab="done" aria-selected="false">처리 완료</button>
+          <button role="tab" data-dtab="away" aria-selected="false">자리 비움<span class="cnt" id="cntAway">0</span></button>
+          <button role="tab" data-dtab="review" aria-selected="false">가입 검토<span class="cnt" id="cntReview">0</span></button>
         </div>
         <span class="live"><i></i>오늘 접수된 민원</span>
       </div>
@@ -517,7 +536,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
       <div class="sec-head"><div><h2>운영자 관리</h2><p>재학증명서와 가입 정보를 대조하여 승인합니다. 증명서 파일은 승인 또는 반려 즉시 삭제됩니다.</p></div><button class="btn btn-ghost" id="adminRefresh">새로고침</button></div>
       <div class="admin-tabs" id="adminTabs" role="tablist">
         <button role="tab" data-atab="seats" aria-selected="true">좌석 이용 현황<span class="cnt" id="cntSeats">0</span></button>
-        <button role="tab" data-atab="pending" aria-selected="false">승인 대기<span class="cnt" id="cntPending">0</span></button>
+        <button role="tab" data-atab="pending" aria-selected="false">가입 검토<span class="cnt" id="cntPending">0</span></button>
         <button role="tab" data-atab="rejected" aria-selected="false">반려</button>
         <button role="tab" data-atab="approved" aria-selected="false">승인 완료</button>
         <button role="tab" data-atab="staff" aria-selected="false">민원 담당자</button>
@@ -533,12 +552,12 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="15" width="7" height="6" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/></svg></div>
           <h4>이용 방법</h4>
-          <ul><li>사이트 회원가입 시 최근 3개월 이내 발급된 재학증명서를 첨부합니다.</li><li>운영자 승인 후 빈 좌석을 선택하면 바로 이용이 시작됩니다.</li><li>스터디룸 예약 사이트와 같은 계정으로 이용할 수 있습니다.</li></ul>
+          <ul><li>사이트 회원가입 시 최근 3개월 이내 발급된 재학증명서를 첨부합니다.</li><li>가입 후 메일 인증을 마치면 바로 이용할 수 있으며, 학생회실에서 재학증명서를 사후 확인합니다.</li><li>스터디룸 예약 사이트와 같은 계정으로 이용할 수 있습니다.</li></ul>
         </div>
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <h4>이용 규칙</h4>
-          <ul><li id="ruleLimit">1회 최대 4시간 이용할 수 있으며, 종료 30분 전부터 연장할 수 있습니다.</li><li>1인 1좌석만 이용할 수 있습니다. 자리를 옮기면 이전 좌석은 자동으로 반납됩니다.</li><li>자리를 비울 때는 반드시 퇴실 처리해 주시기 바랍니다.</li></ul>
+          <ul><li id="ruleLimit">1회 최대 4시간 이용할 수 있으며, 종료 30분 전부터 연장할 수 있습니다.</li><li>1인 1좌석만 이용할 수 있습니다. 자리를 옮기면 이전 좌석은 자동으로 반납됩니다.</li><li>자리를 1시간 이상 비우면 좌석 이용이 강제 종료됩니다. 학생회실에서 빈자리를 확인하면 그때부터 1시간 안에 돌아와 '돌아왔습니다'를 눌러 주십시오.</li><li>짐만 남겨 두고 1시간 이상 비운 경우 짐은 스터디카페 앞으로 옮깁니다.</li></ul>
         </div>
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
@@ -554,7 +573,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
             <dt>수집 항목</dt><dd>이메일, 학번, 이름, 학과, 재학증명서(최근 3개월 이내 발급), 좌석 이용 시각, 접수한 민원 내용</dd>
             <dt>이용 목적</dt><dd>재학생 본인 확인, 좌석 이용 관리, 민원 처리, 분쟁 발생 시 연락. 이 외의 목적(홍보, 마케팅, 다른 행사 명단 등)으로 재사용하지 않으며 제3자에게 제공하지 않습니다.</dd>
             <dt>보관 기간</dt><dd>재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제합니다. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기합니다. 탈퇴를 요청하시면 즉시 삭제합니다.</dd>
-            <dt>공개 범위</dt><dd>다른 이용자에게는 좌석의 사용 여부만 표시됩니다. 이용자의 이름·학과·이용 시각은 운영자만 볼 수 있으며, 민원 담당자에게도 신고자 정보는 공개되지 않습니다.</dd>
+            <dt>공개 범위</dt><dd>다른 이용자에게는 좌석의 사용 여부만 표시됩니다. 좌석별 이름·학과·이용 시각은 운영자만 볼 수 있습니다. 가입 확인을 위해 학생회실 민원 담당자(학생회 집행부)가 이름·학번·학과·재학증명서를 열람하며, 민원 신고자 정보는 담당자에게 공개되지 않습니다.</dd>
           </dl>
         </div>
       </div>
@@ -604,12 +623,12 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     <label class="field"><span>학과</span><select name="dept" required id="deptSelect"><option value="">학과를 선택해 주십시오</option></select></label>
     <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
       <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
-      <p class="hint">인문대학 재학 증명을 위해 증명서의 이름·학번·학과와 발급일을 확인한 뒤 승인합니다. 승인까지 걸리는 시간은 1시간 내외이며, 승인 전에는 좌석을 이용할 수 없습니다.</p>
+      <p class="hint">가입 후 메일 인증을 마치면 바로 이용할 수 있습니다. 학생회실 민원 담당자가 증명서의 이름·학번·학과와 발급일을 사후 확인하며, 인문대학 재학생이 아니면 이용이 중지됩니다.</p>
     </div>
     <div class="privacy-box">
       <strong>개인정보 수집·이용 동의</strong><br>
       수집 항목: 이메일, 학번, 이름, 학과, 재학증명서<br>
-      이용 목적: 재학생 본인 확인, 스터디카페 좌석 이용 관리, 노쇼·분쟁 발생 시 연락<br>
+      이용 목적: 재학생 본인 확인, 스터디카페 좌석 이용 관리, 노쇼·분쟁 발생 시 연락<br>열람자: 운영자(홍보국장) 및 학생회실 민원 담당자(학생회 집행부)가 가입 확인을 위해 이름·학번·학과·재학증명서를 열람합니다.<br>
       보관 기간: 재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기, 탈퇴 요청 시 즉시 삭제<br>
       <strong>수집한 정보는 위 목적 외에는 절대 재사용하지 않으며, 홍보·마케팅·다른 행사 명단 등에 이용하거나 제3자에게 제공하지 않습니다.</strong><br>
       동의를 거부하실 수 있으나, 이 경우 온라인 좌석 이용을 하실 수 없습니다.
@@ -683,7 +702,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
    1) Firebase 설정 — 스터디룸 사이트와 같은 값을 넣으면 같은 계정·승인 정보를 함께 씁니다.
       apiKey가 비어 있으면 '미리보기 모드'로 동작합니다(브라우저에만 저장, 실제 이용 아님).
    ========================================================= */
-let firebaseConfig = { apiKey: "AIzaSyBPC5j5LJ0EWZybVI1pJjNHbmMCJEfjFPs" };
+let firebaseConfig = { apiKey: "" };
 /* 설정값은 사이트 맨 위 폴더의 firebase-config.js 한 곳에만 넣습니다. (스터디룸·스터디카페 공용) */
 try { firebaseConfig = (await import("../firebase-config.js")).firebaseConfig || firebaseConfig; } catch { /* 파일이 없으면 미리보기 모드 */ }
 
@@ -691,6 +710,7 @@ try { firebaseConfig = (await import("../firebase-config.js")).firebaseConfig ||
 const CONFIG = {
   openHour: 9,                      // 운영 시작 시각
   closeHour: 18,                    // 운영 종료 시각 (이 시각에 모든 이용이 자동 종료)
+  awayLimitMin: 60,                 // 자리 비움 확인 후 이 시간 안에 돌아오지 않으면 자동 종료. firestore.rules의 awayMax()와 맞춰 주세요.
   sessionHours: 4,                  // 1회 이용 시간. firestore.rules의 hold()와 같이 바꿔 주세요.
   extendWindowMin: 30,              // 종료 몇 분 전부터 연장할 수 있는지
   closedWeekdays: [],               // 휴무 요일 (0=일, 6=토). 예: [0, 6]
@@ -698,30 +718,17 @@ const CONFIG = {
   maxCertMB: 5,                     // 재학증명서 최대 용량
   complaintCooldownSec: 60,         // 민원 연속 접수 간격(초). firestore.rules와 같은 값
 
-  /* 좌석 배치(임시: 도서관 독서실형 48석)
-     숫자 = 좌석 번호, # = 책상(칸막이), . = 통로. 한 줄이 모두 . 이면 가로 통로입니다.
-     실제 배치도가 정해지면 이 부분만 바꾸면 됩니다. (좌석 번호는 1~200) */
-  layout: [
-    "1  2  3  4  .  25 26 27 28",
-    "#  #  #  #  .  #  #  #  # ",
-    "5  6  7  8  .  29 30 31 32",
-    ".  .  .  .  .  .  .  .  . ",
-    "9  10 11 12 .  33 34 35 36",
-    "#  #  #  #  .  #  #  #  # ",
-    "13 14 15 16 .  37 38 39 40",
-    ".  .  .  .  .  .  .  .  . ",
-    "17 18 19 20 .  41 42 43 44",
-    "#  #  #  #  .  #  #  #  # ",
-    "21 22 23 24 .  45 46 47 48"
-  ],
-  wallTop: "창가",
-  wallBottom: "출입문 · 학생회실 방향"
+  /* 좌석 배치(2026-12-07 실제 배치도 기준, 79석)
+     좌표 단위는 배치도 그림의 픽셀(가로 w × 세로 h). seats: [좌석 번호, x, y, zones 번호]
+     rooms: 왼쪽 벽 보는 방 4개, desks: 벽면 책상(r)과 곡선 책상(p, SVG 경로).
+     좌석 번호를 바꾸려면 seats의 첫 번째 값만 바꾸면 됩니다. (좌석 번호는 1~200) */
+  plan: {"w":1687,"h":1198,"chip":48,"zones":["1실(벽 보는 방)","2실(벽 보는 방)","3실(벽 보는 방)","4실(벽 보는 방)","위쪽 벽면 자리","오른쪽 벽면 자리","가운데 곡선 책상"],"rooms":[{"x":90.8,"y":84.8,"w":239.2,"h":236.7,"name":"1실","open":"right"},{"x":90.8,"y":362.3,"w":239.2,"h":235.9,"name":"2실","open":"right"},{"x":90.8,"y":623.8,"w":239.2,"h":236.7,"name":"3실","open":"right"},{"x":90.8,"y":886.1,"w":239.2,"h":236.7,"name":"4실","open":"right"}],"desks":[{"t":"r","x":386.6,"y":84.8,"w":230.6,"h":58.0},{"t":"r","x":673.7,"y":84.8,"w":221.9,"h":58.0},{"t":"r","x":928.9,"y":84.8,"w":321.9,"h":58.0},{"t":"r","x":1305.9,"y":84.8,"w":275.5,"h":58.0},{"t":"r","x":1523.4,"y":142.8,"w":58.0,"h":197.1},{"t":"r","x":1523.4,"y":367.9,"w":58.0,"h":374.3},{"t":"r","x":1523.4,"y":769.3,"w":58.0,"h":331.1},{"t":"p","d":"M460.5 474.5L464.5 471.6L468.6 468.8L472.7 466.0L476.9 463.2L481.1 460.4L485.4 457.7L489.8 455.0L494.3 452.3L498.9 449.6L503.5 447.0L508.2 444.4L512.9 441.8L517.8 439.3L522.6 436.7L527.6 434.3L532.6 431.8L537.7 429.4L542.9 427.0L548.1 424.7L553.3 422.3L558.7 420.1L564.1 417.8L569.5 415.6L575.0 413.4L580.6 411.3L586.2 409.2L591.9 407.1L597.6 405.1L603.4 403.1L609.3 401.2L615.1 399.3L621.1 397.4L627.1 395.6L633.1 393.8L639.2 392.1L645.3 390.4L651.4 388.8L657.6 387.2L663.9 385.6L670.2 384.1L676.5 382.6L682.8 381.2L689.2 379.8L695.7 378.4L702.1 377.1L708.6 375.9L715.2 374.7L721.7 373.5L728.3 372.4L734.9 371.3L741.6 370.3L748.2 369.4L754.9 368.4L761.7 367.6L768.4 366.7L775.2 366.0L781.9 365.2L788.7 364.5L795.5 363.9L802.4 363.3L809.2 362.8L816.1 362.3L822.9 361.9L829.8 361.5L836.7 361.1L843.6 360.8L850.5 360.6L857.4 360.4L864.3 360.2L871.3 360.2L878.2 360.1L885.1 360.1L892.0 360.2L898.9 360.3L905.8 360.4L912.8 360.6L919.7 360.9L926.6 361.2L933.4 361.5L941.6 279.8L934.2 279.4L926.7 279.1L919.2 278.8L911.7 278.6L904.2 278.4L896.7 278.2L889.2 278.1L881.7 278.1L874.2 278.1L866.7 278.2L859.2 278.3L851.7 278.5L844.2 278.8L836.7 279.0L829.2 279.4L821.7 279.8L814.3 280.2L806.8 280.7L799.4 281.3L792.0 281.9L784.5 282.6L777.1 283.3L769.7 284.1L762.4 284.9L755.0 285.8L747.7 286.7L740.4 287.7L733.1 288.7L725.8 289.8L718.6 290.9L711.4 292.1L704.2 293.3L697.0 294.6L689.9 296.0L682.8 297.4L675.7 298.8L668.7 300.3L661.7 301.9L654.7 303.5L647.7 305.1L640.8 306.8L634.0 308.6L627.1 310.4L620.3 312.2L613.6 314.1L606.9 316.1L600.2 318.1L593.6 320.1L587.0 322.2L580.4 324.4L573.9 326.6L567.5 328.8L561.1 331.1L554.8 333.4L548.5 335.8L542.2 338.2L536.0 340.7L529.9 343.2L523.8 345.8L517.7 348.4L511.8 351.1L505.8 353.8L500.0 356.5L494.1 359.3L488.4 362.2L482.7 365.1L477.1 368.0L471.5 371.0L466.0 374.0L460.6 377.1L455.2 380.2L449.9 383.3L444.6 386.5L439.4 389.7L434.3 393.0L429.3 396.3L424.3 399.7L419.4 403.1L414.5 406.6Z"},{"t":"p","d":"M1141.2 404.8L1144.4 406.5L1148.8 408.8L1152.9 411.2L1156.9 413.8L1160.8 416.5L1164.6 419.3L1168.3 422.3L1171.8 425.4L1175.2 428.7L1178.4 432.0L1181.5 435.6L1184.4 439.2L1187.2 442.9L1189.8 446.8L1192.2 450.8L1194.5 454.9L1196.6 459.0L1198.5 463.3L1200.2 467.7L1201.8 472.1L1203.2 476.6L1204.4 481.2L1205.4 485.8L1206.3 490.5L1207.0 495.3L1207.5 500.0L1207.9 504.8L1208.1 509.6L1208.1 514.5L1208.0 519.3L1207.6 524.2L1207.2 529.0L1206.6 533.8L1205.8 538.7L1204.8 543.5L1203.8 548.2L1202.5 552.9L1201.1 557.6L1199.6 562.3L1197.9 566.9L1196.1 571.4L1194.1 575.8L1192.0 580.2L1189.8 584.5L1187.4 588.7L1184.9 592.8L1182.2 596.8L1179.4 600.7L1176.5 604.4L1173.5 608.1L1170.3 611.6L1167.0 614.9L1163.6 618.1L1160.1 621.0L1156.5 623.9L1152.7 626.5L1148.9 628.9L1144.9 631.2L1140.9 633.2L1136.8 635.0L1132.6 636.6L1128.3 637.9L1123.9 639.1L1119.4 640.1L1114.8 640.9L1110.1 641.5L1105.3 642.0L1100.5 642.2L1095.6 642.4L1090.6 642.4L1085.6 642.2L1080.6 641.9L1075.5 641.6L1070.4 641.1L1065.2 640.5L1060.0 639.8L1054.9 639.1L1049.7 638.2L1044.4 637.3L1039.2 636.4L1033.9 635.4L1028.7 634.3L1023.4 633.2L1018.1 632.1L1012.8 630.9L1007.5 629.8L1002.1 628.6L996.8 627.3L991.4 626.1L986.0 624.9L980.6 623.6L975.2 622.4L969.8 621.2L964.3 619.9L958.8 618.7L953.3 617.6L947.8 616.4L942.3 615.3L936.7 614.2L931.1 613.2L925.4 612.2L919.7 611.3L914.0 610.5L908.3 609.7L902.5 609.0L896.7 608.4L890.8 607.9L885.0 607.4L879.0 607.2L873.1 607.0L867.1 607.0L861.0 607.1L855.0 607.3L848.9 607.8L842.8 608.4L836.7 609.3L830.6 610.3L824.4 611.6L818.4 613.1L812.3 614.8L806.3 616.8L800.3 619.1L794.5 621.6L788.7 624.3L783.1 627.3L777.5 630.6L772.2 634.1L767.0 637.9L762.0 641.8L757.2 646.0L752.6 650.3L748.2 654.7L744.0 659.3L739.9 663.9L736.1 668.7L732.4 673.5L728.9 678.3L725.5 683.2L722.2 688.2L719.0 693.1L716.0 698.1L713.0 703.1L710.2 708.1L707.4 713.1L704.6 718.1L702.0 723.1L699.3 728.1L696.7 733.0L694.2 738.0L691.6 742.9L689.1 747.8L686.6 752.6L684.1 757.4L681.5 762.2L679.0 766.9L676.4 771.6L673.8 776.2L671.2 780.7L668.5 785.0L665.8 789.3L663.0 793.5L660.1 797.5L657.2 801.4L654.2 805.1L651.1 808.7L647.8 812.1L644.5 815.3L641.1 818.2L637.6 821.0L634.0 823.6L630.2 825.9L626.3 828.1L622.3 830.0L618.2 831.7L614.0 833.3L609.5 834.6L605.0 835.8L600.2 836.9L595.3 837.9L590.2 838.7L585.0 839.5L579.8 840.3L574.4 841.0L568.9 841.8L563.4 842.5L557.8 843.3L552.1 844.2L546.3 845.1L540.5 846.2L534.6 847.4L528.7 848.8L522.8 850.3L517.0 852.0L511.2 853.9L505.4 856.0L499.7 858.2L494.0 860.7L488.4 863.3L482.9 866.2L477.4 869.2L472.1 872.5L466.8 875.9L461.7 879.6L456.7 883.5L451.9 887.6L447.2 892.0L442.7 896.6L438.4 901.4L434.3 906.4L430.4 911.6L426.8 917.0L423.5 922.6L420.4 928.4L417.7 934.3L415.2 940.4L413.1 946.5L411.2 952.8L409.7 959.1L408.5 965.4L407.6 971.7L406.9 978.0L406.5 984.3L406.4 990.4L406.4 996.6L406.6 1002.7L407.0 1008.7L407.5 1014.7L408.2 1020.6L408.9 1026.5L409.9 1032.4L410.9 1038.2L412.0 1044.0L413.2 1049.7L414.5 1055.4L415.9 1061.1L417.4 1066.7L419.0 1072.3L420.6 1077.9L422.4 1083.4L424.2 1088.9L426.0 1094.4L428.0 1099.9L430.0 1105.3L432.1 1110.7L434.2 1116.1L436.5 1121.4L438.8 1126.8L441.2 1132.1L443.5 1136.8L480.2 1120.9L478.6 1117.6L476.4 1112.8L474.3 1108.1L472.2 1103.3L470.3 1098.4L468.3 1093.6L466.5 1088.7L464.7 1083.7L462.9 1078.8L461.3 1073.8L459.7 1068.8L458.2 1063.8L456.7 1058.7L455.4 1053.7L454.1 1048.6L452.8 1043.6L451.7 1038.5L450.7 1033.5L449.8 1028.4L448.9 1023.3L448.2 1018.3L447.6 1013.3L447.1 1008.2L446.7 1003.2L446.5 998.3L446.4 993.4L446.4 988.5L446.6 983.7L447.0 978.9L447.6 974.3L448.4 969.7L449.3 965.3L450.5 960.9L451.9 956.6L453.5 952.4L455.3 948.3L457.3 944.2L459.5 940.3L461.9 936.5L464.5 932.7L467.3 929.1L470.3 925.7L473.4 922.3L476.7 919.1L480.2 916.0L483.8 913.0L487.6 910.2L491.5 907.5L495.5 905.0L499.7 902.6L503.9 900.3L508.2 898.2L512.7 896.2L517.2 894.3L521.8 892.6L526.4 891.0L531.2 889.6L535.9 888.2L540.8 887.0L545.7 886.0L550.6 885.0L555.7 884.1L560.9 883.3L566.2 882.5L571.5 881.8L577.0 881.1L582.5 880.3L588.1 879.5L593.8 878.7L599.6 877.7L605.4 876.7L611.4 875.4L617.4 873.9L623.6 872.2L629.7 870.1L635.8 867.8L641.8 865.1L647.6 862.0L653.3 858.7L658.8 855.0L664.1 851.1L669.1 846.9L673.9 842.5L678.4 838.0L682.7 833.3L686.7 828.5L690.6 823.6L694.2 818.7L697.6 813.7L700.9 808.7L704.0 803.7L707.1 798.6L709.9 793.6L712.8 788.6L715.5 783.6L718.2 778.6L720.8 773.6L723.4 768.6L725.9 763.7L728.4 758.8L731.0 753.9L733.5 749.1L736.0 744.3L738.5 739.5L741.1 734.8L743.7 730.1L746.3 725.5L748.9 721.0L751.6 716.5L754.4 712.1L757.2 707.8L760.0 703.5L763.0 699.4L765.9 695.4L769.0 691.5L772.2 687.8L775.4 684.1L778.7 680.7L782.2 677.4L785.7 674.2L789.3 671.2L793.0 668.4L796.8 665.8L800.7 663.4L804.7 661.1L808.9 659.0L813.1 657.1L817.4 655.3L821.9 653.8L826.4 652.4L831.0 651.1L835.6 650.1L840.4 649.2L845.2 648.5L850.0 647.9L854.9 647.4L859.8 647.1L864.8 647.0L869.9 646.9L874.9 647.0L880.0 647.2L885.1 647.5L890.3 647.9L895.4 648.5L900.6 649.0L905.8 649.7L911.0 650.5L916.2 651.3L921.4 652.1L926.7 653.1L931.9 654.1L937.2 655.1L942.5 656.2L947.8 657.3L953.1 658.4L958.4 659.6L963.7 660.8L969.0 662.0L974.4 663.2L979.8 664.5L985.2 665.7L990.6 666.9L996.0 668.2L1001.4 669.4L1006.9 670.6L1012.4 671.8L1017.9 673.0L1023.5 674.1L1029.0 675.2L1034.7 676.2L1040.3 677.2L1046.0 678.2L1051.7 679.0L1057.5 679.8L1063.3 680.5L1069.1 681.2L1075.0 681.7L1081.0 682.0L1087.0 682.3L1093.0 682.4L1099.1 682.3L1105.3 682.1L1111.4 681.6L1117.7 680.9L1123.9 679.9L1130.2 678.7L1136.5 677.2L1142.7 675.4L1148.9 673.2L1155.0 670.7L1160.9 667.9L1166.6 664.9L1172.2 661.5L1177.6 657.9L1182.8 654.1L1187.8 650.0L1192.6 645.8L1197.1 641.4L1201.5 636.8L1205.7 632.0L1209.6 627.1L1213.4 622.1L1216.9 616.9L1220.3 611.7L1223.4 606.3L1226.4 600.9L1229.1 595.4L1231.7 589.8L1234.1 584.1L1236.3 578.3L1238.4 572.5L1240.2 566.6L1241.9 560.7L1243.3 554.7L1244.6 548.7L1245.7 542.6L1246.6 536.6L1247.3 530.4L1247.7 524.3L1248.0 518.1L1248.1 511.9L1248.0 505.7L1247.6 499.5L1247.0 493.3L1246.2 487.1L1245.2 480.9L1244.0 474.7L1242.5 468.6L1240.7 462.6L1238.7 456.6L1236.5 450.6L1234.0 444.8L1231.3 439.0L1228.3 433.4L1225.1 427.9L1221.7 422.5L1218.0 417.3L1214.1 412.3L1210.0 407.4L1205.7 402.7L1201.2 398.2L1196.6 393.9L1191.7 389.8L1186.8 385.9L1181.6 382.2L1176.4 378.8L1171.1 375.5L1165.6 372.4L1160.9 369.9Z"},{"t":"p","d":"M899.0 1095.4L906.5 1094.7L914.0 1094.1L921.5 1093.3L929.0 1092.5L936.5 1091.7L944.0 1090.8L951.4 1089.8L958.8 1088.8L966.2 1087.7L973.6 1086.5L980.9 1085.3L988.2 1084.1L995.5 1082.8L1002.7 1081.4L1010.0 1079.9L1017.1 1078.4L1024.3 1076.9L1031.4 1075.3L1038.5 1073.6L1045.5 1071.9L1052.5 1070.1L1059.4 1068.3L1066.3 1066.4L1073.2 1064.4L1080.0 1062.4L1086.8 1060.4L1093.5 1058.3L1100.2 1056.1L1106.8 1053.9L1113.3 1051.6L1119.8 1049.3L1126.3 1046.9L1132.7 1044.5L1139.1 1042.0L1145.3 1039.5L1151.6 1036.9L1157.7 1034.2L1163.9 1031.5L1169.9 1028.8L1175.9 1026.0L1181.8 1023.1L1187.7 1020.2L1193.4 1017.3L1199.2 1014.3L1204.8 1011.2L1210.4 1008.1L1215.9 1005.0L1221.3 1001.8L1226.7 998.5L1232.0 995.2L1237.2 991.9L1242.4 988.5L1247.4 985.1L1252.4 981.6L1257.3 978.0L1262.1 974.5L1266.9 970.8L1271.5 967.2L1276.1 963.4L1280.6 959.7L1285.0 955.9L1289.4 952.0L1293.6 948.1L1297.7 944.1L1301.8 940.1L1305.8 936.1L1309.6 932.0L1313.4 927.9L1317.1 923.7L1320.7 919.5L1324.2 915.2L1327.6 910.9L1330.9 906.6L1334.1 902.2L1337.2 897.8L1340.2 893.3L1343.1 888.8L1345.9 884.2L1348.5 879.7L1278.2 837.4L1276.4 840.7L1274.5 843.8L1272.6 846.8L1270.6 849.9L1268.5 853.0L1266.3 856.1L1264.0 859.2L1261.6 862.3L1259.1 865.4L1256.5 868.4L1253.9 871.5L1251.1 874.6L1248.2 877.6L1245.3 880.7L1242.3 883.7L1239.1 886.7L1235.9 889.8L1232.6 892.8L1229.2 895.7L1225.7 898.7L1222.1 901.7L1218.5 904.6L1214.7 907.5L1210.9 910.4L1206.9 913.3L1202.9 916.1L1198.8 919.0L1194.6 921.8L1190.4 924.5L1186.0 927.3L1181.6 930.0L1177.1 932.7L1172.5 935.4L1167.8 938.0L1163.0 940.6L1158.2 943.2L1153.3 945.7L1148.3 948.2L1143.3 950.7L1138.2 953.1L1133.0 955.5L1127.7 957.9L1122.4 960.2L1117.0 962.5L1111.5 964.7L1106.0 966.9L1100.4 969.1L1094.7 971.2L1089.0 973.2L1083.2 975.3L1077.4 977.3L1071.5 979.2L1065.6 981.1L1059.6 983.0L1053.5 984.8L1047.4 986.5L1041.2 988.3L1035.0 989.9L1028.8 991.5L1022.5 993.1L1016.1 994.6L1009.7 996.1L1003.3 997.5L996.8 998.9L990.3 1000.2L983.8 1001.5L977.2 1002.7L970.6 1003.9L964.0 1005.0L957.3 1006.1L950.6 1007.1L943.8 1008.1L937.1 1009.0L930.3 1009.8L923.5 1010.7L916.6 1011.4L909.8 1012.1L902.9 1012.7L896.0 1013.3Z"}],"seats":[[1,133.3,114.8,0],[2,210.4,114.8,0],[3,287.5,114.8,0],[4,133.3,291.5,0],[5,210.4,291.5,0],[6,287.5,291.5,0],[7,133.3,392.3,1],[8,210.4,392.3,1],[9,287.5,392.3,1],[10,133.3,568.2,1],[11,210.4,568.2,1],[12,287.5,568.2,1],[13,133.3,653.8,2],[14,210.4,653.8,2],[15,287.5,653.8,2],[16,133.3,830.5,2],[17,210.4,830.5,2],[18,287.5,830.5,2],[19,133.3,916.1,3],[20,210.4,916.1,3],[21,287.5,916.1,3],[22,133.3,1092.8,3],[23,210.4,1092.8,3],[24,287.5,1092.8,3],[25,425.0,172.8,4],[26,501.9,172.8,4],[27,578.7,172.8,4],[28,729.2,172.8,4],[29,840.1,172.8,4],[30,982.5,172.8,4],[31,1089.8,172.8,4],[32,1197.2,172.8,4],[33,1358.3,172.8,4],[34,1463.0,172.8,4],[35,1493.4,218.6,4],[36,1493.4,274.3,4],[37,1493.4,330.0,4],[38,1493.4,414.7,5],[39,1493.4,508.2,5],[40,1493.4,601.8,5],[41,1493.4,695.4,5],[42,1493.4,810.7,5],[43,1493.4,893.5,5],[44,1493.4,976.3,5],[45,1493.4,1059.0,5],[46,460.1,343.0,6],[47,560.9,299.3,6],[48,665.9,270.2,6],[49,770.3,253.8,6],[50,874.0,248.1,6],[51,527.1,468.3,6],[52,607.5,433.5,6],[53,695.5,409.1,6],[54,785.0,395.1,6],[55,874.9,390.1,6],[56,1275.4,452.8,6],[57,1167.1,501.7,6],[58,1267.7,597.0,6],[59,1150.5,710.7,6],[60,1011.5,726.0,6],[61,822.5,553.2,6],[62,734.3,823.0,6],[63,636.7,768.1,6],[64,659.3,911.0,6],[65,577.2,804.3,6],[66,488.3,824.0,6],[67,505.4,941.9,6],[68,400.5,891.6,6],[69,367.0,1026.0,6],[70,502.8,1082.8,6],[71,982.1,1115.5,6],[72,1099.1,1088.0,6],[73,1213.3,1040.8,6],[74,1320.8,963.5,6],[75,946.2,977.4,6],[76,1027.4,960.9,6],[77,1102.9,935.8,6],[78,1172.2,900.6,6],[79,1226.5,857.0,6]]}
 };
 
 /* 3) 전북대학교 인문대학 학부 학과 12개 (human.jbnu.ac.kr 학과소개 기준, 2026) */
 const DEPARTMENTS = [
-  "국어국문학과","국제학부","영어영문학과","독일학과","프랑스·아프리카학과","스페인·중남미학과","일본학과",
-  "중어중문학과","사학과","철학과","고고문화인류학과","문헌정보학과"
+  "국어국문학과","영어영문학과","독일학과","프랑스·아프리카학과","스페인·중남미학과","일본학과",
+  "중어중문학과","사학과","철학과","고고문화인류학과","문헌정보학과","국제학부"
 ];
 
 /* 4) 민원 유형 (key는 firestore.rules의 목록과 같아야 합니다) */
@@ -733,11 +740,13 @@ const ICON = {
   facility:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
   etc:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>'
 };
+ICON.away='<path d="M5 21V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v13"/><path d="M3 21h18"/><circle cx="12" cy="12" r="3"/><path d="M12 10.5V12l1 .8"/>';
 const CATS = [
   {key:"cold",     label:"추워요",           desc:"난방·창문·냉방 과다",       ph:"예) 창가 쪽 좌석이 많이 춥습니다."},
   {key:"hot",      label:"더워요",           desc:"난방 과다·환기 필요",       ph:"예) 실내가 너무 덥고 답답합니다."},
   {key:"noise",    label:"소란·소음",         desc:"대화·통화·소음",           ph:"예) 30번 근처에서 계속 통화 소리가 납니다."},
   {key:"outsider", label:"타 단대·외부인 출입", desc:"인문대 외 이용자 출입",     ph:"예) 인문대 학생이 아닌 분들이 좌석을 사용하고 있습니다."},
+  {key:"away",     label:"장시간 자리 비움",   desc:"짐만 두고 오래 비운 자리",   ph:"예) 25번 좌석이 1시간 넘게 짐만 있고 비어 있습니다."},
   {key:"facility", label:"시설 고장",         desc:"조명·콘센트·와이파이 등",   ph:"예) 12번 좌석 콘센트가 작동하지 않습니다."},
   {key:"etc",      label:"기타",             desc:"그 밖의 불편 사항",         ph:"불편 사항을 적어 주십시오."}
 ];
@@ -761,9 +770,9 @@ function safeStore(kind){try{const s=window[kind];const k="__t";s.setItem(k,"1")
 const readDataURL = f => new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
 
 /* 좌석 배치 해석 */
-const GRID = CONFIG.layout.map(r=>r.trim().split(/\s+/));
-const COLS = Math.max(...GRID.map(r=>r.length));
-const SEAT_NUMS = GRID.flat().filter(t=>/^\d+$/.test(t)).map(Number).sort((a,b)=>a-b);
+const PL = CONFIG.plan;
+const SEAT_AT = Object.fromEntries(PL.seats.map(a=>[a[0],a]));
+const SEAT_NUMS = PL.seats.map(a=>a[0]).sort((a,b)=>a-b);
 const HOUR = 3600000;
 const closeMsToday = () => { const d=new Date(); d.setHours(CONFIG.closeHour,0,0,0); return d.getTime() };
 const inHours = () => { if(backend?.mode==="demo") return true; const d=new Date(); return !CONFIG.closedWeekdays.includes(d.getDay()) && d.getHours()>=CONFIG.openHour && d.getTime()<closeMsToday() };
@@ -778,9 +787,11 @@ const ERR_KO = {
   "auth/wrong-password":"이메일 또는 비밀번호가 일치하지 않습니다.",
   "auth/user-not-found":"가입되지 않은 이메일입니다.",
   "auth/too-many-requests":"시도 횟수가 많습니다. 잠시 후 다시 시도해 주십시오.",
+  "seat-gone":"이미 이용이 끝난 좌석입니다.",
+  "already-away":"이미 자리 비움으로 표시된 좌석입니다.",
   "seat-taken":"방금 다른 분이 이용을 시작한 좌석입니다. 다른 좌석을 선택해 주십시오.",
   "closed":`운영 시간(${pad(CONFIG.openHour)}:00–${pad(CONFIG.closeHour)}:00)에만 이용할 수 있습니다.`,
-  "not-approved":"운영자 승인 후 이용할 수 있습니다.",
+  "not-approved":"지금은 이용할 수 없습니다. 화면 위의 안내(메일 인증·재학증명서)를 확인해 주십시오.",
   "too-early":`종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`,
   "cooldown":`민원은 ${CONFIG.complaintCooldownSec}초에 한 번 보낼 수 있습니다. 잠시 후 다시 시도해 주십시오.`,
   "cert-type":"재학증명서는 PDF 또는 이미지 파일만 첨부할 수 있습니다.",
@@ -820,7 +831,7 @@ async function firebaseBackend(){
       F.getDoc(F.doc(db,"admins",u.uid)).catch(()=>null),
       F.getDoc(F.doc(db,"staff",u.uid)).catch(()=>null)
     ]);
-    return {uid:u.uid,email:u.email,...(snap.exists()?snap.data():{status:"pending",certUploaded:false,incomplete:true}),isAdmin:!!adm?.exists(),isStaff:!!stf?.exists()};
+    return {uid:u.uid,email:u.email,emailVerified:!!u.emailVerified,...(snap.exists()?snap.data():{status:"pending",certUploaded:false,incomplete:true}),isAdmin:!!adm?.exists(),isStaff:!!stf?.exists()};
   }
   async function deleteCert(uid){
     const meta = await F.getDoc(F.doc(db,"certificates",uid));
@@ -835,18 +846,20 @@ async function firebaseBackend(){
     await deleteCert(uid).catch(()=>{});
     for(let i=0;i<parts.length;i++) await F.setDoc(F.doc(db,"certificates",uid,"chunks",String(i)),{data:parts[i]});
     await F.setDoc(F.doc(db,"certificates",uid),{name:file.name.slice(0,120),type:file.type,size:file.size,chunks:parts.length,uploadedAt:F.serverTimestamp()});
-    await F.updateDoc(F.doc(db,"users",uid),{status:"pending",certUploaded:true,certUploadedAt:F.serverTimestamp()});
+    const cur=(await F.getDoc(F.doc(db,"users",uid))).data()?.status;
+    await F.updateDoc(F.doc(db,"users",uid),{...(cur==="rejected"?{status:"pending"}:{}),certUploaded:true,certUploadedAt:F.serverTimestamp()});
   }
   const seatRef = n => F.doc(db,"seats",String(n));
   const holderRef = uid => F.doc(db,"seatHolders",uid);
   return {
     mode:"firebase",
-    onAuth(cb){authCb=cb;A.onAuthStateChanged(auth,async u=>cb(u?await loadMe(u):null))},
+    onAuth(cb){authCb=cb;let unMe=null;A.onAuthStateChanged(auth,async u=>{unMe&&unMe();unMe=null;cb(u?await loadMe(u):null);if(u){let first=true;unMe=F.onSnapshot(F.doc(db,"users",u.uid),async()=>{if(first){first=false;return}if(auth.currentUser?.uid===u.uid)authCb(await loadMe(u))},e=>console.error(e))}})},
     async refreshMe(){ if(auth.currentUser) authCb(await loadMe(auth.currentUser)) },
     async signUp({email,password,studentId,name,dept},file){
       checkCert(file);
       const cred = await A.createUserWithEmailAndPassword(auth,email,password);
-      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"pending",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
+      auth.languageCode="ko"; A.sendEmailVerification(cred.user).catch(e=>console.error(e));
+      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"provisional",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
       try{ await uploadCert(cred.user.uid,file) }catch(e){ console.error(e); toast("재학증명서 업로드에 실패했습니다. 다시 제출해 주십시오.") }
       const me = await loadMe(cred.user); authCb(me); return me;
     },
@@ -854,6 +867,8 @@ async function firebaseBackend(){
     signIn:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
     signOut:()=>A.signOut(auth),
     resetPassword:e=>A.sendPasswordResetEmail(auth,e),
+    async resendVerification(){ auth.languageCode="ko"; await A.sendEmailVerification(auth.currentUser) },
+    async checkVerified(){ await auth.currentUser.reload(); await auth.currentUser.getIdToken(true); await this.refreshMe(); return auth.currentUser.emailVerified },
 
     /* ----- 좌석 ----- */
     watchSeats(cb){
@@ -883,6 +898,15 @@ async function firebaseBackend(){
       const b = F.writeBatch(db);
       b.delete(seatRef(n)); b.delete(holderRef(auth.currentUser.uid));
       await b.commit();
+    },
+    async markAway(n){
+      const s=(await F.getDoc(seatRef(n))).data(); if(!s||toMs(s.until)<=Date.now()) throw {code:"seat-gone"}; if(s.awayAt) throw {code:"already-away"};
+      const until=TS(Math.min(toMs(s.until),Date.now()+CONFIG.awayLimitMin*60000));
+      const b=F.writeBatch(db); b.update(seatRef(n),{until,awayAt:F.serverTimestamp(),prevUntil:s.until}); b.update(holderRef(s.uid),{until}); await b.commit();
+    },
+    async clearAway(n){
+      const s=(await F.getDoc(seatRef(n))).data(); if(!s||toMs(s.until)<=Date.now()) throw {code:"seat-gone"}; if(!s.awayAt) return;
+      const b=F.writeBatch(db); b.update(seatRef(n),{until:s.prevUntil,awayAt:F.deleteField(),prevUntil:F.deleteField()}); b.update(holderRef(s.uid),{until:s.prevUntil}); await b.commit();
     },
     async forceLeave(n,uid){
       const b = F.writeBatch(db);
@@ -955,7 +979,7 @@ function demoBackend(){
       admin:{email:"admin@demo.kr",pw:"admin123",studentId:"202011111",name:"홍보국장",dept:"사학과",status:"approved",createdAt:now-30*day},
       desk:{email:"desk@demo.kr",pw:"desk123",studentId:"202000000",name:"학생회실 민원 데스크",dept:"국어국문학과",status:"approved",createdAt:now-30*day},
       s1:{email:"kim@demo.kr",pw:"kim123",studentId:"202412345",name:"김인문",dept:"국어국문학과",status:"approved",createdAt:now-9*day},
-      p1:{email:"park@demo.kr",pw:"x",studentId:"202522222",name:"박문헌",dept:"문헌정보학과",status:"pending",certUploaded:true,createdAt:now-2*day},
+      p1:{email:"park@demo.kr",pw:"x",studentId:"202522222",name:"박문헌",dept:"문헌정보학과",status:"pending",certUploaded:true,createdAt:now-2*day,status:"provisional"},
       p2:{email:"choi@demo.kr",pw:"x",studentId:"202433333",name:"최사학",dept:"사학과",status:"pending",certUploaded:true,createdAt:now-day},
       r1:{email:"jung@demo.kr",pw:"x",studentId:"202244444",name:"정고고",dept:"고고문화인류학과",status:"rejected",rejectReason:"발급일이 3개월을 초과했습니다.",createdAt:now-5*day}
     }};
@@ -978,7 +1002,8 @@ function demoBackend(){
   save();
   let authCb=()=>{}; const subs={seats:new Set(),mine:new Set(),desk:new Set()};
   const sess = () => { const s=SS.getItem(KS); return s&&st.users[s]?s:null };
-  const me = () => { const s=sess(); return s ? {uid:s,...st.users[s],pw:undefined,isAdmin:st.admins.includes(s),isStaff:st.staff.includes(s)} : null };
+  const DEMO_SESSION = () => sess();
+  const me = () => { const s=sess(); return s ? {uid:s,...st.users[s],pw:undefined,isAdmin:st.admins.includes(s),isStaff:st.staff.includes(s),emailVerified:st.users[s].emailVerified!==false} : null };
   const emit = () => {
     const seats=Object.values(st.seats), cs=Object.values(st.complaints), s=sess();
     subs.seats.forEach(cb=>cb(seats));
@@ -986,13 +1011,13 @@ function demoBackend(){
     subs.desk.forEach(cb=>cb(cs.filter(c=>c.createdAt>=startOfToday())));
   };
   const commit = () => { save(); emit() };
-  addEventListener("storage",e=>{ if(e.key===K&&e.newValue){ try{st=JSON.parse(e.newValue);emit()}catch{} } });
+  addEventListener("storage",e=>{ if(e.key===K&&e.newValue){ try{st=JSON.parse(e.newValue);emit();authCb&&authCb(me())}catch{} } });
   const wait = ms => new Promise(r=>setTimeout(r,ms));
   const watch = (kind,cb) => { subs[kind].add(cb); emit(); return ()=>subs[kind].delete(cb) };
   async function putCert(uid,file){
     checkCert(file,2);
     st.certs[uid]={name:file.name,type:file.type,url:await readDataURL(file)};
-    Object.assign(st.users[uid],{status:"pending",certUploaded:true,certUploadedAt:Date.now()});
+    Object.assign(st.users[uid],{...(st.users[uid].status==="rejected"?{status:"pending"}:{}),certUploaded:true,certUploadedAt:Date.now()});
     if(!save()){ delete st.certs[uid]; st.users[uid].certUploaded=false; save(); throw {code:"storage-full"} }
   }
   const login = uid => { SS.setItem(KS,uid); authCb(me()); emit() };
@@ -1003,7 +1028,7 @@ function demoBackend(){
     async signUp(f,file){await wait(300);
       checkCert(file,2);
       if(Object.values(st.users).some(u=>u.email===f.email)) throw {code:"auth/email-already-in-use"};
-      const uid="u"+Date.now(); st.users[uid]={email:f.email,pw:f.password,studentId:f.studentId,name:f.name,dept:f.dept,status:"pending",certUploaded:false,createdAt:Date.now()};
+      const uid="u"+Date.now(); st.users[uid]={email:f.email,pw:f.password,studentId:f.studentId,name:f.name,dept:f.dept,status:"provisional",emailVerified:false,certUploaded:false,createdAt:Date.now()};
       save(); SS.setItem(KS,uid);
       try{ await putCert(uid,file) }catch(e){ toast(errMsg(e)) }
       authCb(me()); return me();},
@@ -1013,17 +1038,21 @@ function demoBackend(){
       if(!hit) throw {code:"auth/invalid-credential"}; login(hit[0]);},
     async signOut(){SS.removeItem(KS);authCb(null);emit()},
     async resetPassword(){await wait(300)},
+    async resendVerification(){await wait(300)},
+    async checkVerified(){await wait(300); const id=DEMO_SESSION(); if(id){st.users[id].emailVerified=true; save()} this.refreshMe(); return true},
     watchSeats:cb=>watch("seats",cb),
     async takeSeat(n){await wait(250);
-      const uid=sess(); if(st.users[uid]?.status!=="approved") throw {code:"not-approved"};
+      const uid=sess(); {const _u=st.users[uid]; if(!(_u?.status==="approved"||(_u?.status==="provisional"&&_u.emailVerified!==false))) throw {code:"not-approved"};}
       const s=st.seats[n]; if(s&&s.uid!==uid&&s.until>Date.now()) throw {code:"seat-taken"};
       const old=st.holders[uid]; if(old&&old.seat!==n&&st.seats[old.seat]?.uid===uid) delete st.seats[old.seat];
       const until=calcUntil(); st.seats[n]={uid,seat:n,since:Date.now(),until}; st.holders[uid]={seat:n,until}; commit();},
     async extend(n){await wait(200); const uid=sess(), until=calcUntil(); if(st.seats[n]?.uid!==uid) throw {code:"permission-denied"}; st.seats[n].until=until; st.holders[uid]={seat:n,until}; commit()},
     async leave(n){await wait(200); const uid=sess(); if(st.seats[n]?.uid===uid) delete st.seats[n]; delete st.holders[uid]; commit()},
     async forceLeave(n,uid){await wait(200); delete st.seats[n]; if(uid) delete st.holders[uid]; commit()},
+    async markAway(n){await wait(200); const s=st.seats[n]; if(!s||s.until<=Date.now()) throw {code:"seat-gone"}; if(s.awayAt) throw {code:"already-away"}; const until=Math.min(s.until,Date.now()+CONFIG.awayLimitMin*60000); Object.assign(s,{prevUntil:s.until,awayAt:Date.now(),until}); if(st.holders[s.uid]) st.holders[s.uid].until=until; commit()},
+    async clearAway(n){await wait(200); const s=st.seats[n]; if(!s||s.until<=Date.now()) throw {code:"seat-gone"}; if(!s.awayAt) return; s.until=s.prevUntil; delete s.awayAt; delete s.prevUntil; if(st.holders[s.uid]) st.holders[s.uid].until=s.until; commit()},
     async submitComplaint({category,seat,message}){await wait(250);
-      const uid=sess(); if(st.users[uid]?.status!=="approved") throw {code:"not-approved"};
+      const uid=sess(); {const _u=st.users[uid]; if(!(_u?.status==="approved"||(_u?.status==="provisional"&&_u.emailVerified!==false))) throw {code:"not-approved"};}
       if(st.gate[uid] && Date.now()-st.gate[uid] < CONFIG.complaintCooldownSec*1000) throw {code:"cooldown"};
       st.gate[uid]=Date.now(); const id="c"+Date.now();
       st.complaints[id]={id,uid,category,seat,message,status:"new",createdAt:Date.now()}; commit();},
@@ -1044,35 +1073,37 @@ function demoBackend(){
 /* ================= state ================= */
 let backend, user=null, seats={}, openSeat=null, myComplaints=[], deskItems=[], catSel=null;
 let unsubMine=null, unsubDesk=null, deskSeen=null;
-const approved = () => user?.status==="approved";
+const approved = () => user?.status==="approved" || (user?.status==="provisional" && !!user.emailVerified);
+const provisional = () => user?.status==="provisional";
+const lockLabel = verb => user?.status==="rejected" ? "이용할 수 없습니다" : user?.status==="pending" ? "재검토 대기 중" : (provisional() && !user.emailVerified) ? "메일 인증 후 "+verb : "승인 대기 중";
 const isStaff = () => !!(user && (user.isAdmin || user.isStaff));
 const live = s => s && toMs(s.until) > Date.now();
 const seatOf = n => live(seats[n]) ? seats[n] : null;
+const isAway = s => !!(s && s.awayAt);
+const awayLeft = s => toMs(s.until)-Date.now();
+const awayExpired = () => Object.values(seats).filter(s=>s.awayAt && !live(s)).sort((a,b)=>toMs(a.until)-toMs(b.until));
 const mySeat = () => user ? Object.values(seats).find(s=>live(s)&&s.uid===user.uid)||null : null;
 const people = () => Object.fromEntries([...adminCache.approved, ...(user?[user]:[])].map(u=>[u.uid,u]));
 
 /* ================= seat map ================= */
 function renderMap(){
   const box=$("#map"), mine=mySeat(), P=user?.isAdmin?people():{};
-  box.style.setProperty("--cols",COLS);
+  if(!box.dataset.drawn){ box.innerHTML=planSvg()+`<div class="seat-layer" id="seatLayer"></div>`; box.dataset.drawn="1" }
   let html="";
-  GRID.forEach(row=>{
-    if(row.every(t=>t===".")){ html+=`<div class="aisle"></div>`; return }
-    for(let i=0;i<COLS;i++){
-      const t=row[i]??".";
-      if(t==="#"){ html+=`<div class="desk"></div>`; continue }
-      if(!/^\d+$/.test(t)){ html+=`<div></div>`; continue }
-      const n=+t, s=seatOf(n), isMine=mine&&mine.seat===n, act=openSeat===n?" active":"";
-      if(isMine) html+=`<button class="seat mine${act}" data-seat="${n}" aria-label="${n}번 좌석, 내 자리"><b>${n}</b><small>내 자리</small></button>`;
+  for(const [n,x,y] of PL.seats){
+      const pos=`style="left:${(x/PL.w*100).toFixed(2)}%;top:${(y/PL.h*100).toFixed(2)}%"`;
+      const s=seatOf(n), isMine=mine&&mine.seat===n, act=openSeat===n?" active":"";
+      const aw=isAway(s), awT=aw?`<small class="aw">${hm(toMs(s.until))} 해제</small>`:"";
+      if(isMine) html+=`<button ${pos} class="seat mine${aw?" away":""}${act}" data-seat="${n}" aria-label="${n}번 좌석, 내 자리"><b>${n}</b><small>${aw?"자리 비움":"내 자리"}</small>${awT}</button>`;
       else if(s && user?.isAdmin){
         const u=P[s.uid], soon=toMs(s.until)-Date.now()<CONFIG.extendWindowMin*60000;
-        html+=`<button class="seat busy adm${soon?" soon":""}${act}" data-seat="${n}" aria-label="${n}번 좌석, ${esc(u?.name||"이용자")} 사용 중"><b>${n}</b><small>${u?esc(deptShort(u.dept)+" "+u.name):"정보 없음"}</small><small>${hm(toMs(s.since))}~</small></button>`;
+        html+=`<button ${pos} class="seat busy adm${soon?" soon":""}${aw?" away":""}${act}" data-seat="${n}" aria-label="${n}번 좌석, ${esc(u?.name||"이용자")} 사용 중" title="${n}번 · ${u?esc(u.dept+" "+u.name):"정보 없음"} · ${hm(toMs(s.since))}부터"><b>${n}</b><small>${u?esc(deptShort(u.dept)+" "+u.name):"정보 없음"}</small>${aw?awT:`<small>${hm(toMs(s.since))}~</small>`}</button>`;
       }
-      else if(s) html+=`<button class="seat busy" data-seat="${n}" disabled aria-label="${n}번 좌석, 사용 중"><b>${n}</b><small>사용 중</small></button>`;
-      else html+=`<button class="seat${act}" data-seat="${n}" aria-label="${n}번 좌석, 이용 가능"><b>${n}</b><small>이용 가능</small></button>`;
-    }
-  });
-  box.innerHTML=html;
+      else if(s && isStaff()) html+=`<button ${pos} class="seat busy staff${aw?" away":""}${act}" data-seat="${n}" aria-label="${n}번 좌석, ${aw?"자리 비움":"사용 중"}"><b>${n}</b><small>${aw?"자리 비움":"사용 중"}</small>${awT}</button>`;
+      else if(s) html+=`<button ${pos} class="seat busy${aw?" away":""}" data-seat="${n}" disabled aria-label="${n}번 좌석, ${aw?"자리 비움, "+hm(toMs(s.until))+" 해제 예정":"사용 중"}"><b>${n}</b><small>${aw?"자리 비움":"사용 중"}</small>${awT}</button>`;
+      else html+=`<button ${pos} class="seat${act}" data-seat="${n}" aria-label="${n}번 좌석, 이용 가능"><b>${n}</b><small>이용 가능</small></button>`;
+  }
+  $("#seatLayer").innerHTML=html;
   const used=SEAT_NUMS.filter(n=>seatOf(n)).length, left=SEAT_NUMS.length-used;
   $("#metaLeft").textContent=`${left}석`;
   $("#liveText").textContent=`실시간 · 잔여 ${left}석 / 전체 ${SEAT_NUMS.length}석`;
@@ -1082,11 +1113,14 @@ function renderMap(){
 /* ================= status banner ================= */
 function renderBanner(){
   const b=$("#statusBanner");
-  if(!user||approved()){b.hidden=true;return}
+  if(!user||user.status==="approved"){b.hidden=true;return}
   b.hidden=false; b.classList.toggle("warn",user.status==="rejected");
-  if(user.status==="rejected") b.innerHTML=`<div><b>가입 승인이 반려되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출해 주십시오.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
-  else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 운영자 확인 후 이용할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
-  else b.innerHTML=`<div><b>승인 대기 중입니다</b><p>운영자가 재학증명서와 가입 정보를 확인한 뒤 승인하면 이용할 수 있습니다. 승인까지 1시간 내외가 소요됩니다.</p></div>`;
+  if(provisional() && !user.emailVerified) b.innerHTML=`<div><b>메일 인증 후 바로 이용할 수 있습니다</b><p>${esc(user.email)}로 보낸 인증 메일의 링크를 누른 뒤 '인증 완료 확인'을 눌러 주십시오. 메일이 보이지 않으면 스팸함을 확인해 주십시오.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sec" data-resend>메일 다시 보내기</button><button class="btn btn-pri" data-checkverify>인증 완료 확인</button></div>`;
+  else if(provisional() && !user.certUploaded) b.innerHTML=`<div><b>재학증명서를 제출해 주십시오</b><p>지금 바로 이용할 수 있지만, 학생회실에서 재학증명서를 확인하지 못하면 이용이 중지됩니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
+  else if(provisional()) { b.innerHTML=`<div><b>바로 이용할 수 있습니다</b><p>학생회실에서 재학증명서를 확인하는 중입니다. 확인 결과 인문대학 재학생이 아니면 이용이 중지됩니다.</p></div>`; }
+  else if(user.status==="rejected") b.innerHTML=`<div><b>가입이 반려되어 이용이 중지되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출하시면 확인 후 이용할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
+  else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 확인 후 이용할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
+  else b.innerHTML=`<div><b>확인 대기 중입니다</b><p>다시 제출하신 재학증명서를 학생회에서 확인한 뒤 이용할 수 있습니다.</p></div>`;
 }
 
 /* ================= seat sheet ================= */
@@ -1105,12 +1139,27 @@ function renderSheet(){
     $("#sheetSub").textContent="사용 중 · 운영자에게만 표시됩니다";
     area.innerHTML=`<dl class="sinfo"><dt>이름</dt><dd>${esc(u?.name||"정보 없음")}</dd><dt>학과</dt><dd>${esc(u?.dept||"-")}</dd><dt>학번</dt><dd>${esc(u?.studentId||"-")}</dd><dt>이용 시작</dt><dd>${hm(toMs(s.since))}</dd><dt>종료 예정</dt><dd>${hm(toMs(s.until))} (${dur(left)} 남음)</dd></dl><p class="snote">장시간 자리를 비우거나 규칙을 위반한 경우 강제 퇴실할 수 있습니다.</p>`;
     $("#sum").innerHTML=`<b>사용 중</b>${hm(toMs(s.since))}부터 이용`;
-    foot.innerHTML=`<button class="btn btn-danger" data-force="${n}" data-uid="${esc(s.uid)}">강제 퇴실</button>`;
+    if(isAway(s)) area.innerHTML+=awayNote(s);
+    foot.innerHTML=awayBtns(s)+`<button class="btn btn-danger" data-force="${n}" data-uid="${esc(s.uid)}">강제 퇴실</button>`;
+    return;
+  }
+  if(s && !isMine && isStaff()){
+    $("#sheetSub").textContent=isAway(s)?"자리 비움 확인됨":"사용 중 · 담당자 화면";
+    area.innerHTML=`<dl class="sinfo"><dt>이용 시작</dt><dd>${hm(toMs(s.since))}</dd><dt>종료 예정</dt><dd>${hm(toMs(s.until))}</dd></dl>`+(isAway(s)?awayNote(s):`<p class="snote">이용자가 자리에 없으면 '자리 비움 확인'을 눌러 주십시오. ${CONFIG.awayLimitMin}분 안에 돌아오지 않으면 이용이 자동 종료됩니다.</p>`);
+    $("#sum").innerHTML=isAway(s)?`<b>${hm(toMs(s.until))} 자동 종료</b>${dur(awayLeft(s))} 남음`:`<b>사용 중</b>${hm(toMs(s.since))}부터 이용`;
+    foot.innerHTML=awayBtns(s)+`<button class="btn btn-ghost" data-force="${n}" data-uid="${esc(s.uid)}" style="padding:15px 20px;font-size:16px;border-radius:14px">퇴실 처리</button>`;
     return;
   }
   if(s && !isMine){ $("#sheetSub").textContent="사용 중인 좌석입니다"; area.innerHTML=`<p class="snote">다른 좌석을 선택해 주십시오.</p>`; $("#sum").innerHTML=`<b>사용 중</b>`; foot.innerHTML=""; return }
   if(isMine){
     const left=toMs(s.until)-Date.now(), canExt=left<=CONFIG.extendWindowMin*60000;
+    if(isAway(s)){
+      $("#sheetSub").textContent="학생회실에서 자리 비움을 확인했습니다";
+      area.innerHTML=awayNote(s,true);
+      $("#sum").innerHTML=`<b>${hm(toMs(s.until))} 자동 종료</b>${dur(awayLeft(s))} 남음`;
+      foot.innerHTML=`<button class="btn btn-ghost" data-leave="${n}" style="padding:15px 20px;font-size:16px;border-radius:14px">퇴실하기</button><button class="btn btn-pri" data-back="${n}">돌아왔습니다</button>`;
+      return;
+    }
     $("#sheetSub").textContent="현재 이용 중인 내 자리입니다";
     area.innerHTML=`<dl class="sinfo"><dt>이용 시작</dt><dd>${hm(toMs(s.since))}</dd><dt>종료 예정</dt><dd>${hm(toMs(s.until))}</dd><dt>남은 시간</dt><dd>${dur(left)}</dd></dl><p class="snote">${canExt?"지금 연장하면 연장 시점부터 다시 최대 "+CONFIG.sessionHours+"시간 이용할 수 있습니다.":`종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`}</p>`;
     $("#sum").innerHTML=`<b>${hm(toMs(s.until))} 종료 예정</b>${dur(left)} 남음`;
@@ -1121,14 +1170,18 @@ function renderSheet(){
   $("#sheetSub").textContent=`이용 가능 · 1회 최대 ${CONFIG.sessionHours}시간`;
   area.innerHTML=`<dl class="sinfo"><dt>이용 시간</dt><dd>지금 – ${hm(until)}</dd><dt>위치</dt><dd>${seatPos(n)}</dd></dl>`
     + (mine?`<p class="snote warn">현재 ${mine.seat}번 좌석을 이용 중입니다. 이 좌석으로 옮기면 ${mine.seat}번 좌석은 자동으로 반납됩니다.</p>`:"")
-    + (!open?`<p class="snote warn">${ERR_KO.closed}</p>`:`<p class="snote">${backend.mode==="demo"?"":`운영 종료(${pad(CONFIG.closeHour)}:00) 시 모든 이용이 자동 종료됩니다. `}자리를 비울 때는 퇴실 처리해 주십시오.</p>`);
-  const label = !user ? "로그인 후 이용" : !approved() ? "승인 대기 중" : !open ? "운영 시간이 아닙니다" : mine ? "이 좌석으로 옮기기" : "이용 시작";
-  $("#sum").innerHTML=`<b>${n}번 좌석</b>${!user?"이용하려면 로그인이 필요합니다":!approved()?"운영자 승인 후 이용할 수 있습니다":`${hm(until)}까지 이용`}`;
+    + (!open?`<p class="snote warn">${ERR_KO.closed}</p>`:`<p class="snote">${backend.mode==="demo"?"":`운영 종료(${pad(CONFIG.closeHour)}:00) 시 모든 이용이 자동 종료됩니다. `}자리를 1시간 이상 비우면 이용이 강제 종료되고 짐은 스터디카페 앞으로 옮깁니다.</p>`);
+  const label = !user ? "로그인 후 이용" : !approved() ? lockLabel("이용") : !open ? "운영 시간이 아닙니다" : mine ? "이 좌석으로 옮기기" : "이용 시작";
+  $("#sum").innerHTML=`<b>${n}번 좌석</b>${!user?"이용하려면 로그인이 필요합니다":!approved()?"메일 인증 후 이용할 수 있습니다":`${hm(until)}까지 이용`}`;
   foot.innerHTML=`<button class="btn btn-pri" id="takeBtn" ${user&&(!approved()||!open)?"disabled":""}>${label}</button>`;
 }
-function seatPos(n){
-  for(let r=0;r<GRID.length;r++){ const c=GRID[r].indexOf(String(n)); if(c>=0){ const mid=Math.floor(COLS/2); return `${c<mid?"왼쪽":c>mid?"오른쪽":"가운데"} 구역 · ${r<GRID.length/3?CONFIG.wallTop+" 쪽":r>GRID.length*2/3?"출입문 쪽":"중앙"}` } }
-  return "-";
+function awayNote(s,mine){ return `<p class="snote warn">${hm(toMs(s.awayAt))}에 자리 비움이 확인되었습니다. ${hm(toMs(s.until))}(${dur(awayLeft(s))} 남음)까지 ${mine?"돌아와 '돌아왔습니다'를 누르지 않으면":"이용자가 돌아오지 않으면"} 이용이 자동 종료되고, 남은 짐은 스터디카페 앞으로 옮깁니다.</p>` }
+function awayBtns(s){ return isAway(s) ? `<button class="btn btn-sec" data-back="${s.seat}">돌아옴 확인</button>` : `<button class="btn btn-pri" data-away="${s.seat}">자리 비움 확인</button>` }
+function seatPos(n){ const a=SEAT_AT[n]; return a ? PL.zones[a[3]] : "-" }
+function planSvg(){
+  const r=PL.rooms.map(m=>(m.open==="right"?`<rect class="pl-room-fill" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}"/><path class="pl-room-wall" d="M${m.x+m.w} ${m.y}H${m.x}V${m.y+m.h}H${m.x+m.w}"/>`:`<rect class="pl-room" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="10"/>`)+`<text class="pl-label" x="${m.x+m.w/2}" y="${m.y+m.h/2}">${esc(m.name)}</text>`).join("");
+  const d=PL.desks.map(k=>k.t==="r"?`<rect class="pl-desk" x="${k.x}" y="${k.y}" width="${k.w}" height="${k.h}" rx="6"/>`:`<path class="pl-desk" d="${k.d}"/>`).join("");
+  return `<svg viewBox="0 0 ${PL.w} ${PL.h}" aria-hidden="true"><rect class="pl-wall" x="2" y="2" width="${PL.w-4}" height="${PL.h-4}" rx="18"/>${r}${d}</svg>`;
 }
 
 /* ================= header + mine ================= */
@@ -1143,10 +1196,13 @@ function renderWho(){
 function renderMine(){
   if(!user) return;
   const s=mySeat(), box=$("#mineBox");
-  if(!s){ box.innerHTML=`<div class="empty">${approved()?"이용 중인 좌석이 없습니다. 좌석 현황에서 빈 좌석을 선택해 주십시오.":"승인이 완료되면 좌석을 이용할 수 있습니다."}</div>`; }
+  const ended = !s && user ? Object.values(seats).find(x=>x.uid===user.uid && x.awayAt && !live(x) && Date.now()-toMs(x.until)<12*3600000) : null;
+  if(!s && ended){ box.innerHTML=`<div class="now-card"><div class="now-num">${ended.seat}<small>번 좌석</small></div><div><h4>자리 비움으로 이용이 종료되었습니다</h4><p>${hm(toMs(ended.awayAt))}에 자리 비움이 확인된 뒤 ${CONFIG.awayLimitMin}분 안에 돌아오지 않아 ${hm(toMs(ended.until))}에 자동 종료되었습니다. 남겨 둔 짐은 스터디카페 앞에서 찾아가 주십시오.</p></div></div>`; }
+  else if(!s){ box.innerHTML=`<div class="empty">${approved()?"이용 중인 좌석이 없습니다. 좌석 현황에서 빈 좌석을 선택해 주십시오.":"승인이 완료되면 좌석을 이용할 수 있습니다."}</div>`; }
   else{
     const since=toMs(s.since), until=toMs(s.until), left=until-Date.now(), pct=Math.max(0,Math.min(100,Math.round(left/(until-since)*100))), canExt=left<=CONFIG.extendWindowMin*60000;
-    box.innerHTML=`<div class="now-card"><div class="now-num">${s.seat}<small>번 좌석</small></div><div><h4>이용 중입니다</h4><p>${hm(since)}부터 이용 · ${hm(until)} 종료 예정 · ${dur(left)} 남음</p><div class="now-bar"><i style="width:${pct}%"></i></div></div><div class="now-acts"><button class="btn btn-sec" data-extend="${s.seat}" ${canExt?"":"disabled"} title="${canExt?"":ERR_KO["too-early"]}">연장하기</button><button class="btn btn-ghost" data-leave="${s.seat}">퇴실하기</button></div></div>`;
+    if(isAway(s)) box.innerHTML=`<div class="now-card"><div class="now-num">${s.seat}<small>번 좌석</small></div><div><h4 style="color:#b26a00">자리 비움이 확인되었습니다</h4><p>${hm(toMs(s.until))}까지(${dur(awayLeft(s))} 남음) 돌아와 '돌아왔습니다'를 누르지 않으면 이용이 자동 종료되고 짐은 스터디카페 앞으로 옮깁니다.</p></div><div class="now-acts"><button class="btn btn-pri" data-back="${s.seat}">돌아왔습니다</button><button class="btn btn-ghost" data-leave="${s.seat}">퇴실하기</button></div></div>`;
+    else box.innerHTML=`<div class="now-card"><div class="now-num">${s.seat}<small>번 좌석</small></div><div><h4>이용 중입니다</h4><p>${hm(since)}부터 이용 · ${hm(until)} 종료 예정 · ${dur(left)} 남음</p><div class="now-bar"><i style="width:${pct}%"></i></div></div><div class="now-acts"><button class="btn btn-sec" data-extend="${s.seat}" ${canExt?"":"disabled"} title="${canExt?"":ERR_KO["too-early"]}">연장하기</button><button class="btn btn-ghost" data-leave="${s.seat}">퇴실하기</button></div></div>`;
   }
   const cs=[...myComplaints].sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt)).slice(0,5);
   $("#myComplaints").innerHTML = cs.length ? cs.map(c=>{const [lb,cl]=C_STATUS[c.status]||C_STATUS.new; const k=CAT[c.category]||CAT.etc;
@@ -1202,8 +1258,24 @@ function onDesk(list){
   }
   renderDesk(new Set(fresh.map(c=>c.id)));
 }
+async function loadReview(){
+  if(!isStaff()) return;
+  try{ const [a,b]=await Promise.all([backend.listUsers("provisional"),backend.listUsers("pending")]); adminCache.pending=[...a,...b].sort((x,y)=>(toMs(y.certUploadedAt||y.createdAt)||0)-(toMs(x.certUploadedAt||x.createdAt)||0)); }
+  catch(e){ console.error(e) }
+  renderDesk(); if(user?.isAdmin){ $("#cntPending").textContent=adminCache.pending.length; if(atab==="pending") renderAdmin() }
+}
 function renderDesk(freshIds=new Set()){
   if(!isStaff()){ document.title=BASE_TITLE; return }
+  $("#cntReview").textContent=adminCache.pending.length;
+  const awayLive=Object.values(seats).filter(s=>live(s)&&isAway(s)).sort((a,b)=>toMs(a.until)-toMs(b.until)), awayDone=awayExpired();
+  $("#cntAway").textContent=awayLive.length+awayDone.length;
+  if(dtab==="away"){ const box=$("#deskList");
+    const row=(s,done)=>`<div class="arow"><div><b>${s.seat}번 좌석</b> <span class="pill-s ${done?"":"wait"}">${done?"짐 옮김 필요":"돌아오기 대기"}</span></div><div class="m">${hm(toMs(s.awayAt))} 자리 비움 확인<br>${done?`${hm(toMs(s.until))} 자동 종료됨`:`${hm(toMs(s.until))} 자동 종료 (${dur(awayLeft(s))} 남음)`}</div><div class="acts">${done?`<button class="btn btn-pri" data-bagdone="${s.seat}" data-uid="${esc(s.uid)}">짐 옮김 완료</button>`:`<button class="btn btn-sec" data-back="${s.seat}">돌아옴 확인</button>`}</div></div>`;
+    box.innerHTML = (awayDone.length||awayLive.length) ? awayDone.map(s=>row(s,true)).join("")+awayLive.map(s=>row(s,false)).join("")+`<p class="admin-note">좌석 현황에서 사용 중인 좌석을 누르고 '자리 비움 확인'을 누르면 ${CONFIG.awayLimitMin}분 뒤 자동 종료됩니다. 종료된 좌석의 짐을 스터디카페 앞으로 옮긴 뒤 '짐 옮김 완료'를 눌러 주십시오.</p>` : `<div class="empty">자리 비움으로 확인된 좌석이 없습니다. 좌석 현황에서 사용 중인 좌석을 눌러 '자리 비움 확인'을 할 수 있습니다.</div>`;
+    const by=s=>deskItems.filter(c=>c.status===s); $("#cntNew").textContent=by("new").length; $("#cntChecking").textContent=by("checking").length; return }
+  if(dtab==="review"){ const box=$("#deskList"), list=adminCache.pending;
+    box.innerHTML = list.length ? list.map(reviewRow).join("")+`<p class="admin-note">메일 인증을 마친 학생은 확인 전에도 바로 이용할 수 있습니다. 증명서가 인문대학 재학생과 맞지 않으면 반려해 주십시오. 반려하면 좌석에서 바로 퇴실 처리되고 이용이 중지됩니다.</p>` : `<div class="empty">검토할 회원이 없습니다.</div>`;
+    const by=s=>deskItems.filter(c=>c.status===s); $("#cntNew").textContent=by("new").length; $("#cntChecking").textContent=by("checking").length; return }
   const by=s=>deskItems.filter(c=>c.status===s);
   const nNew=by("new").length;
   $("#cntNew").textContent=nNew; $("#cntChecking").textContent=by("checking").length;
@@ -1220,6 +1292,7 @@ function renderDesk(freshIds=new Set()){
       ? `<span class="m">${hm(toMs(c.handledAt))} 처리</span>`
       : `<input data-reply-for="${esc(c.id)}" maxlength="100" placeholder="이용자에게 남길 답변 (선택)">`
         + (c.status==="new"?`<button class="btn btn-sec" data-cstatus="checking" data-cid="${esc(c.id)}">확인 중으로 표시</button>`:"")
+        + (c.category==="away"&&c.seat&&seatOf(c.seat)&&!isAway(seatOf(c.seat))?`<button class="btn btn-sec" data-away="${c.seat}">${c.seat}번 자리 비움 확인</button>`:"")
         + `<button class="btn btn-pri" data-cstatus="done" data-cid="${esc(c.id)}">처리 완료</button>`;
     return `<div class="citem${c.status==="new"?" new":""}${freshIds.has(c.id)?" fresh":""}"><div class="ci">${icon(c.category)}</div>
       <div><div class="ctop"><b>${esc(k.label)}</b><span class="pill-s ${cl}">${lb}</span></div>
@@ -1236,7 +1309,7 @@ let atab="seats", adminCache={pending:[],rejected:[],approved:[]}, staffList=[],
 async function loadAdmin(){
   if(adminBusy) return; adminBusy=true;
   try{
-    const [p,r,a,s]=await Promise.all([...["pending","rejected","approved"].map(st=>backend.listUsers(st)),backend.listStaff().catch(()=>[])]);
+    const [p0,p1,r,a,s]=await Promise.all([...["provisional","pending","rejected","approved"].map(st=>backend.listUsers(st)),backend.listStaff().catch(()=>[])]); const p=[...p0,...p1];
     const byTime=(x,y)=>(toMs(y.certUploadedAt||y.createdAt)||0)-(toMs(x.certUploadedAt||x.createdAt)||0);
     adminCache={pending:p.sort(byTime),rejected:r.sort(byTime),approved:a.sort((x,y)=>(x.name||"").localeCompare(y.name||"","ko"))};
     staffList=s;
@@ -1245,6 +1318,10 @@ async function loadAdmin(){
   }catch(e){console.error(e);$("#adminList").innerHTML=`<div class="empty">회원 목록을 불러오지 못했습니다. 운영자 권한을 확인해 주십시오.</div>`}
   finally{adminBusy=false}
 }
+function reviewRow(u){
+  const tag = u.status==="provisional" ? (u.emailVerified===false?`<span class="pill-s">메일 미인증</span>`:`<span class="pill-s wait">임시 이용 중</span>`) : `<span class="pill-s">재제출</span>`;
+  return `<div class="arow">${userLine(u)}<div class="m">${tag} ${u.certUploaded?`<span class="pill-s">증명서 제출</span>`:`<span class="pill-s no">증명서 미제출</span>`}<br>가입 ${fmtDate(toMs(u.createdAt))}</div><div class="acts">${u.certUploaded?"":`<button class="btn btn-ghost" data-review-nocert="${esc(u.uid)}">미제출 반려</button>`}<button class="btn btn-pri" data-review="${esc(u.uid)}" ${u.certUploaded?"":"disabled"}>확인하기</button></div></div>`;
+}
 function userLine(u){return `<div><b>${esc(u.name)}</b> <span class="m">${esc(u.studentId)} · ${esc(u.dept)}</span><div class="m">${esc(u.email)}</div></div>`}
 function renderAdmin(){
   if(!user?.isAdmin) return;
@@ -1252,9 +1329,9 @@ function renderAdmin(){
   if(atab==="seats") return renderSeatRoster();
   if(atab==="staff") return renderStaff();
   const list=adminCache[atab];
-  if(!list.length){box.innerHTML=`<div class="empty">${{pending:"승인 대기 중인 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
+  if(!list.length){box.innerHTML=`<div class="empty">${{pending:"검토할 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
   box.innerHTML=list.map(u=>{
-    if(atab==="pending") return `<div class="arow">${userLine(u)}<div class="m">${u.certUploaded?`<span class="pill-s">증명서 제출</span>`:`<span class="pill-s no">증명서 미제출</span>`}<br>가입 ${fmtDate(toMs(u.createdAt))}</div><div class="acts"><button class="btn btn-pri" data-review="${esc(u.uid)}" ${u.certUploaded?"":"disabled"}>확인 및 승인</button></div></div>`;
+    if(atab==="pending") return reviewRow(u);
     if(atab==="rejected") return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s no">반려</span><br>${esc(u.rejectReason||"")}</div><div class="acts"><span class="m">재제출 시 승인 대기로 이동</span></div></div>`;
     return `<div class="arow">${userLine(u)}<div class="m"><span class="pill-s ok">승인</span><br>${u.reviewedAt?`승인 ${fmtDate(toMs(u.reviewedAt))}`:""}</div><div class="acts"></div></div>`;
   }).join("");
@@ -1306,10 +1383,14 @@ function syncReview(){
 document.querySelectorAll(".vc").forEach(c=>c.addEventListener("change",syncReview));
 $("#vReason").addEventListener("change",()=>{$("#vReasonEtc").hidden=$("#vReason").value!=="etc";syncReview()});
 $("#vReasonEtc").addEventListener("input",syncReview);
+async function afterReject(uid){
+  const s=Object.values(seats).find(x=>live(x)&&x.uid===uid); if(s){ try{ await backend.forceLeave(s.seat,uid) }catch(e){console.error(e)} }
+}
+async function refreshReview(){ if(user?.isAdmin) await loadAdmin(); else if(typeof loadReview==="function") await loadReview(); }
 async function decide(ok){
   if(!reviewing) return; const u=reviewing, btn=ok?$("#vApprove"):$("#vReject"); btn.disabled=true;
   try{ ok ? await backend.approve(u.uid) : await backend.reject(u.uid,reasonText());
-    toast(ok?`${u.name}님의 가입을 승인했습니다.`:`${u.name}님의 가입을 반려했습니다.`); closeReview(); await loadAdmin(); }
+    if(!ok) await afterReject(u.uid); toast(ok?`${u.name}님을 승인했습니다.`:`${u.name}님을 반려하고 이용을 중지했습니다.`); closeReview(); await refreshReview(); }
   catch(e){toast(errMsg(e)); btn.disabled=false}
 }
 
@@ -1357,7 +1438,7 @@ function showPw(email,pw){
 }
 $("#pwSaved").addEventListener("change",e=>{$("#pwDone").disabled=!e.target.checked});
 $("#pwCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#pwText").textContent);toast("비밀번호를 복사했습니다.")}catch{toast("복사하지 못했습니다. 직접 적어 두십시오.")}});
-$("#pwDone").addEventListener("click",()=>{$("#pwScrim").classList.remove("open");$("#pwModal").classList.remove("open");$("#pwText").textContent="";toast("운영자 승인 후 이용할 수 있습니다.")});
+$("#pwDone").addEventListener("click",()=>{$("#pwScrim").classList.remove("open");$("#pwModal").classList.remove("open");$("#pwText").textContent="";toast("메일함의 인증 링크를 누르면 바로 이용할 수 있습니다.")});
 
 /* ================= events ================= */
 async function act(btn,fn,okMsg){ btn.disabled=true; try{ await fn(); if(okMsg) toast(okMsg) }catch(x){ toast(errMsg(x)); btn.disabled=false } }
@@ -1366,6 +1447,8 @@ document.addEventListener("click",async e=>{
   if(t.matches(".seat")&&!t.disabled) return openSheet(+t.dataset.seat);
   if(t.dataset.go) return showView(t.dataset.go);
   if(t.hasAttribute("data-cert")) return openAuth("cert");
+  if(t.hasAttribute("data-resend")){t.disabled=true;try{await backend.resendVerification();toast("인증 메일을 다시 보냈습니다.")}catch(x){toast(errMsg(x))}setTimeout(()=>t.disabled=false,30000);return}
+  if(t.hasAttribute("data-checkverify")){t.disabled=true;try{const ok=await backend.checkVerified();toast(ok?"메일 인증이 완료되었습니다. 바로 이용할 수 있습니다.":"아직 인증되지 않았습니다. 메일의 링크를 먼저 눌러 주십시오.")}catch(x){toast(errMsg(x))}t.disabled=false;return}
   if(t.id==="loginTop") return openAuth("login");
   if(t.dataset.demo){ backend.demoLogin(t.dataset.demo); const m={admin:["운영자 계정으로 로그인했습니다.","#admin"],desk:["민원 데스크 계정으로 로그인했습니다.","#desk"],s1:["학생(김인문) 계정으로 로그인했습니다.","#seats"]}[t.dataset.demo]; toast(m[0]); setTimeout(()=>$(m[1]).scrollIntoView({behavior:"smooth"}),100); return }
   if(t.id==="heroAuth"){ if(user) $("#mine").scrollIntoView({behavior:"smooth"}); else openAuth("login"); return }
@@ -1378,6 +1461,7 @@ document.addEventListener("click",async e=>{
   if(t.dataset.atab){atab=t.dataset.atab;document.querySelectorAll("#adminTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderAdmin()}
   if(t.dataset.dtab){dtab=t.dataset.dtab;document.querySelectorAll("#deskTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderDesk()}
   if(t.dataset.review) return openReview(t.dataset.review);
+  if(t.dataset.reviewNocert){ const uid=t.dataset.reviewNocert; t.disabled=true; try{ await backend.reject(uid,"재학증명서를 제출하지 않았습니다."); await afterReject(uid); toast("반려하고 이용을 중지했습니다."); await refreshReview() }catch(x){ toast(errMsg(x)); t.disabled=false } return }
   if(t.dataset.cat){catSel=catSel===t.dataset.cat?null:t.dataset.cat;renderReport();if(catSel)$("#rpMsg").focus({preventScroll:true});return}
   if(t.id==="takeBtn"){
     if(!user) return openAuth("login");
@@ -1390,6 +1474,9 @@ document.addEventListener("click",async e=>{
     return }
   if(t.dataset.extend){ const s=mySeat(); if(!s) return; if(toMs(s.until)-Date.now()>CONFIG.extendWindowMin*60000) return toast(errMsg({code:"too-early"})); return act(t,()=>backend.extend(+t.dataset.extend),`${hm(calcUntil())}까지 연장되었습니다.`) }
   if(t.dataset.leave) return act(t,async()=>{await backend.leave(+t.dataset.leave);closeSheet()},"퇴실 처리되었습니다. 이용해 주셔서 감사합니다.");
+  if(t.dataset.away) return act(t,()=>backend.markAway(+t.dataset.away),`${t.dataset.away}번 좌석을 자리 비움으로 표시했습니다. ${CONFIG.awayLimitMin}분 안에 돌아오지 않으면 자동 종료됩니다.`);
+  if(t.dataset.back) return act(t,()=>backend.clearAway(+t.dataset.back),"자리 비움 표시를 해제했습니다.");
+  if(t.dataset.bagdone) return act(t,()=>backend.forceLeave(+t.dataset.bagdone,t.dataset.uid),`${t.dataset.bagdone}번 좌석 정리를 완료했습니다.`);
   if(t.dataset.force) return act(t,async()=>{await backend.forceLeave(+t.dataset.force,t.dataset.uid);closeSheet()},`${t.dataset.force}번 좌석을 강제 퇴실 처리했습니다.`);
   if(t.dataset.cstatus){ const id=t.dataset.cid, reply=document.querySelector(`[data-reply-for="${CSS.escape(id)}"]`)?.value.trim().slice(0,100)||""; return act(t,()=>backend.updateComplaint(id,{status:t.dataset.cstatus,reply}),t.dataset.cstatus==="done"?"처리 완료로 표시했습니다.":"확인 중으로 표시했습니다.") }
   if(t.id==="notifyBtn"){
@@ -1410,12 +1497,12 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 /* ================= boot ================= */
 $("#metaTotal").textContent=`${SEAT_NUMS.length}석`;
 $("#metaHours").textContent=`${pad(CONFIG.openHour)}-${CONFIG.closeHour}시`;
-$("#wallTop").textContent=CONFIG.wallTop; $("#wallBottom").textContent=CONFIG.wallBottom;
+document.documentElement.style.setProperty("--chip",(PL.chip/PL.w*100)+"%"); $("#map").style.aspectRatio=`${PL.w}/${PL.h}`;
 $("#ruleLimit").textContent=`1회 최대 ${CONFIG.sessionHours}시간 이용할 수 있으며, 종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`;
 function resubscribe(){
   unsubMine?.(); unsubDesk?.(); unsubMine=unsubDesk=null; myComplaints=[]; deskItems=[]; deskSeen=null;
   if(user) unsubMine=backend.watchMyComplaints(list=>{myComplaints=list;renderMine()});
-  if(isStaff()) unsubDesk=backend.watchDesk(onDesk);
+  if(isStaff()){ unsubDesk=backend.watchDesk(onDesk); loadReview(); }
 }
 (async()=>{
   try{ backend = firebaseConfig.apiKey ? await firebaseBackend() : demoBackend(); }
@@ -1425,7 +1512,7 @@ function resubscribe(){
   backend.onAuth(u=>{ user=u; const key=u?`${u.uid}|${u.isAdmin}|${u.isStaff}`:""; if(key!==lastKey){ lastKey=key; resubscribe() } renderAll() });
   backend.watchSeats(list=>{ seats=Object.fromEntries(list.map(s=>[s.seat??+s.id,s])); renderMap(); renderSheet(); renderMine(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() });
   renderAll();
-  setInterval(()=>{ renderMap(); renderSheet(); renderMine(); if(isStaff()) renderDesk(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() },30_000);
+  setInterval(()=>{ renderMap(); renderSheet(); renderMine(); if(isStaff()&&dtab==="away") renderDesk(); if(isStaff()) loadReview(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() },30_000);
 })();
 
 </script>
