@@ -292,6 +292,8 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01ms!important}
   .day{opacity:1;transform:none}
+  .plan .seat{opacity:1;translate:none}
+  .plan .pl-svg-in{opacity:1}
 }
 
 /* =================== 스터디카페 전용 =================== */
@@ -317,7 +319,11 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
 .seat-layer{position:absolute;inset:0}
 .swipe-hint{display:none;margin:0 0 10px;font-size:12.5px;color:var(--t3);letter-spacing:-.5px}
 @media (max-width:700px){.swipe-hint{display:block;position:sticky;left:0}}
-.plan .seat{position:absolute;transform:translate(-50%,-50%);width:var(--chip,4.4%);height:auto;aspect-ratio:1;margin:0;padding:0;border-radius:50%;gap:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.plan .seat{position:absolute;transform:translate(-50%,-50%);width:var(--chip,4.4%);height:auto;aspect-ratio:1;margin:0;padding:0;border-radius:50%;gap:0;box-shadow:0 1px 2px rgba(0,0,0,.06);opacity:0;translate:0 18px;transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1),scale .15s,background .12s,box-shadow .12s,outline-color .15s}
+.plan .seat.in{opacity:1;translate:0 0}
+.plan .seat:hover:not(:disabled){scale:1.08;outline-color:color-mix(in srgb,var(--primary) 45%,transparent);z-index:2}
+.plan .pl-svg-in{opacity:0;transition:opacity .7s ease}
+.plan.seen .pl-svg-in{opacity:1}
 .plan .seat b{font-size:clamp(10px,1.1vw,13px);letter-spacing:-.5px}
 .plan .seat small{display:none}
 .plan .seat:active:not(:disabled){transform:translate(-50%,-50%) scale(.94)}
@@ -431,6 +437,63 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
 .pwlabel{font-size:13px;color:var(--t3);letter-spacing:-.5px}
 .pwbox b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .pwbox code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--primary);user-select:all}
+
+/* 순찰·인계 */
+.pt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--bg-2);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.pt-bar label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.pt-bar input{border:1px solid var(--line);background:var(--card);color:var(--t1);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;width:150px}
+.pt-bar .m{flex:1;min-width:200px}.pt-now{color:#b26a00}
+.pt-bar .btn,.pt-acts .btn,.pt-row .btn,.st-dl .btn{padding:10px 16px;font-size:15px;border-radius:10px}
+.pt-form{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+.pt-form h4{margin:0 0 10px;font-size:16px}
+.pt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pt-chip{min-width:46px;border:1px solid var(--line);background:var(--fill);color:var(--t1);border-radius:10px;padding:8px 6px;font:inherit;font-weight:700;font-size:15px;line-height:1.1;cursor:pointer}
+.pt-chip small{display:block;font-size:10px;font-weight:600;color:#b26a00}
+.pt-chip.aw{box-shadow:inset 0 0 0 2px #f5a524}
+.pt-chip.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.pt-chip.on small{color:inherit}
+.pt-l{display:block;margin-top:12px;font-weight:600;font-size:14px}
+.pt-l textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--bg);color:var(--t1);border-radius:10px;padding:10px;font:inherit;font-size:15px;resize:vertical}
+.pt-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.pt-h{margin:18px 0 8px;font-size:15px}
+.pt-card{background:var(--card);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:10px}
+.pt-card.open{box-shadow:inset 3px 0 0 #f5a524,var(--shadow)}
+.pt-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pt-note{margin:6px 0 4px;padding:8px 12px;background:var(--bg-2);border-radius:10px;font-size:15px;white-space:pre-wrap}
+.pt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.pt-row:first-of-type{border-top:0}.pt-row>b{min-width:46px}.pt-row .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pt-done{margin-top:12px}.pt-done summary{cursor:pointer;color:var(--t2);font-weight:600;margin-bottom:8px}
+/* 이용 통계 */
+.stats-wrap{display:block}
+.st-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.st-dl{margin-left:auto;display:flex;gap:6px}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--fill);border-radius:12px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--t3);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.st-pol{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.st-pol>div:first-child{flex:1;min-width:240px}.st-pol h4{margin:0 0 4px}
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:10px;margin-bottom:12px}
+.st-tile{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.st-tile span{display:block;font-size:13px;color:var(--t3);font-weight:600}
+.st-tile b{display:block;font-size:26px;font-weight:700;letter-spacing:-1px;margin-top:2px;font-variant-numeric:tabular-nums}
+.st-tile small{color:var(--t3);font-size:12.5px}
+.st-card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+.st-card h4{margin:0 0 12px;font-size:15px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}.st-grid .st-card{margin:0}
+.st-grid+.st-card{margin-top:12px}
+.st-ins{margin:0;padding-left:18px}.st-ins li{margin:2px 0}
+.vcols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;height:190px;align-items:stretch}
+.vc{display:flex;flex-direction:column;align-items:center;min-width:0}
+.vc-v{font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums;height:18px}
+.vc-t{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.vc-t i{display:block;width:min(34px,80%);background:var(--primary);opacity:.55;border-radius:4px 4px 0 0}
+.vc-t i.pk,.vc:hover .vc-t i{opacity:1}
+.vc-l{font-size:12px;color:var(--t3);margin-top:4px}
+.hb{display:grid;gap:7px}
+.hb-row{display:grid;grid-template-columns:minmax(96px,1fr) 2fr auto;gap:10px;align-items:center;font-size:14px}
+.hb-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t2)}
+.hb-t{height:12px;background:var(--fill);border-radius:0 4px 4px 0;overflow:hidden}
+.hb-t i{display:block;height:100%;background:var(--primary);border-radius:0 4px 4px 0}
+.hb-row:hover .hb-l{color:var(--t1)}
+.hb-v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}.hb-v small{color:var(--t3);font-weight:500;margin-left:5px}
 </style>
 </head>
 <body>
@@ -522,7 +585,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
           <button role="tab" data-dtab="new" aria-selected="true">새 민원<span class="cnt" id="cntNew">0</span></button>
           <button role="tab" data-dtab="checking" aria-selected="false">확인 중<span class="cnt" id="cntChecking">0</span></button>
           <button role="tab" data-dtab="done" aria-selected="false">처리 완료</button>
-          <button role="tab" data-dtab="away" aria-selected="false">자리 비움<span class="cnt" id="cntAway">0</span></button>
+          <button role="tab" data-dtab="away" aria-selected="false">순찰·인계<span class="cnt" id="cntAway">0</span></button>
           <button role="tab" data-dtab="review" aria-selected="false">가입 검토<span class="cnt" id="cntReview">0</span></button>
         </div>
         <span class="live"><i></i>오늘 접수된 민원</span>
@@ -540,6 +603,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
         <button role="tab" data-atab="rejected" aria-selected="false">반려</button>
         <button role="tab" data-atab="approved" aria-selected="false">승인 완료</button>
         <button role="tab" data-atab="staff" aria-selected="false">민원 담당자</button>
+        <button role="tab" data-atab="stats" aria-selected="false">이용 통계</button>
       </div>
       <div class="alist" id="adminList"></div>
     </div>
@@ -557,7 +621,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <h4>이용 규칙</h4>
-          <ul><li id="ruleLimit">1회 최대 4시간 이용할 수 있으며, 종료 30분 전부터 연장할 수 있습니다.</li><li>1인 1좌석만 이용할 수 있습니다. 자리를 옮기면 이전 좌석은 자동으로 반납됩니다.</li><li>자리를 1시간 이상 비우면 좌석 이용이 강제 종료됩니다. 학생회실에서 빈자리를 확인하면 그때부터 1시간 안에 돌아와 '돌아왔습니다'를 눌러 주십시오.</li><li>짐만 남겨 두고 1시간 이상 비운 경우 짐은 스터디카페 앞으로 옮깁니다.</li></ul>
+          <ul><li id="ruleLimit">1회 최대 4시간 이용할 수 있으며, 종료 30분 전부터 연장할 수 있습니다.</li><li>1인 1좌석만 이용할 수 있습니다. 자리를 옮기면 이전 좌석은 자동으로 반납됩니다.</li><li>자리를 1시간 이상 비우면 좌석 이용이 강제 종료됩니다. 학생회실에서 빈자리를 확인하면 그때부터 1시간 안에 돌아와 '돌아왔습니다'를 눌러 주십시오.</li><li>짐만 남겨 두고 1시간 이상 비운 경우 짐은 스터디카페 앞으로 옮기고 노쇼로 기록합니다. 학생회실 담당자가 매시간 교대할 때 빈자리를 확인합니다.</li></ul>
         </div>
         <div class="info">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
@@ -570,8 +634,8 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
         <div>
           <h4>개인정보는 좌석 이용 관리 목적으로만 이용하며, 절대 재사용하지 않습니다</h4>
           <dl>
-            <dt>수집 항목</dt><dd>이메일, 학번, 이름, 학과, 재학증명서(최근 3개월 이내 발급), 좌석 이용 시각, 접수한 민원 내용</dd>
-            <dt>이용 목적</dt><dd>재학생 본인 확인, 좌석 이용 관리, 민원 처리, 분쟁 발생 시 연락. 이 외의 목적(홍보, 마케팅, 다른 행사 명단 등)으로 재사용하지 않으며 제3자에게 제공하지 않습니다.</dd>
+            <dt>수집 항목</dt><dd>이메일, 학번, 이름, 학과, 재학증명서(최근 3개월 이내 발급), 좌석 이용 기록(좌석 번호, 시작·종료 시각, 자리 비움·노쇼 처리 여부), 접수한 민원 내용</dd>
+            <dt>이용 목적</dt><dd>재학생 본인 확인, 좌석 이용 관리, 민원 처리, 분쟁 발생 시 연락, 운영 개선을 위한 이용 통계(시간대별 이용률 등, 개인을 알아볼 수 없는 형태로만 활용). 이 외의 목적(홍보, 마케팅, 다른 행사 명단 등)으로 재사용하지 않으며 제3자에게 제공하지 않습니다.</dd>
             <dt>보관 기간</dt><dd>재학증명서는 운영자의 승인 또는 반려 처리 즉시 삭제합니다. 그 밖의 정보는 제59대 학생회 임기 종료(2027년 11월) 시 일괄 파기합니다. 탈퇴를 요청하시면 즉시 삭제합니다.</dd>
             <dt>공개 범위</dt><dd>다른 이용자에게는 좌석의 사용 여부만 표시됩니다. 좌석별 이름·학과·이용 시각은 운영자만 볼 수 있습니다. 가입 확인을 위해 학생회실 민원 담당자(학생회 집행부)가 이름·학번·학과·재학증명서를 열람하며, 민원 신고자 정보는 담당자에게 공개되지 않습니다.</dd>
           </dl>
@@ -622,7 +686,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     </div>
     <label class="field"><span>학과</span><select name="dept" required id="deptSelect"><option value="">학과를 선택해 주십시오</option></select></label>
     <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
-      <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+      <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
       <p class="hint">가입 후 메일 인증을 마치면 바로 이용할 수 있습니다. 학생회실 민원 담당자가 증명서의 이름·학번·학과와 발급일을 사후 확인하며, 인문대학 재학생이 아니면 이용이 중지됩니다.</p>
     </div>
     <div class="privacy-box">
@@ -643,7 +707,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     <h3>재학증명서 제출</h3>
     <p class="sub">최근 3개월 이내 발급된 재학증명서를 첨부해 주십시오.</p>
     <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
-      <label class="file" id="ceCertBox"><input id="ceCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+      <label class="file" id="ceCertBox"><input id="ceCert" type="file" name="cert" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
     </div>
     <div class="err" data-err></div>
     <button class="btn btn-pri w100" type="submit">제출하기</button>
@@ -757,6 +821,7 @@ const C_STATUS = {new:["새 민원","alert"],checking:["확인 중","wait"],done
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,"0");
+const CERT_TYPES=["application/pdf","image/jpeg","image/png","image/webp","image/gif"];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toMs = v => v?.toMillis ? v.toMillis() : (typeof v==="number" ? v : null);
 const hm = ms => { if(!ms) return "-"; const d=new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}` };
@@ -777,6 +842,17 @@ const HOUR = 3600000;
 const closeMsToday = () => { const d=new Date(); d.setHours(CONFIG.closeHour,0,0,0); return d.getTime() };
 const inHours = () => { if(backend?.mode==="demo") return true; const d=new Date(); return !CONFIG.closedWeekdays.includes(d.getDay()) && d.getHours()>=CONFIG.openHour && d.getTime()<closeMsToday() };
 const calcUntil = () => backend?.mode==="demo" ? Date.now()+CONFIG.sessionHours*HOUR : Math.min(Date.now()+CONFIG.sessionHours*HOUR, closeMsToday());
+/* 학기: 3~8월 = 1학기, 9~2월 = 2학기(1·2월은 전년도 2학기). 노쇼 횟수는 학기마다 새로 셉니다. */
+const termOf = ms => { const d=new Date(ms), y=d.getFullYear(), m=d.getMonth()+1; return m>=3&&m<=8?`${y}-1`:m>=9?`${y}-2`:`${y-1}-2` };
+const termLabel = t => { const [y,n]=String(t).split("-"); return `${y}년 ${n}학기` };
+const POLICY_DEFAULT = {sanction:false, threshold:3, blockDays:3};
+/* 노쇼 처리 후 새 누적 기록 */
+function nextPenalty(pen,policy,now=Date.now()){
+  const term=termOf(now), count=(pen&&pen.term===term?pen.count||0:0)+1, p={...POLICY_DEFAULT,...(policy||{})};
+  const prevBlock=pen&&toMs(pen.blockedUntil)>now?toMs(pen.blockedUntil):0;
+  const block=p.sanction&&count>=p.threshold?Math.max(prevBlock,now+p.blockDays*86400000):prevBlock;
+  return {count,term,block};
+}
 const startOfToday = () => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime() };
 
 const ERR_KO = {
@@ -788,6 +864,7 @@ const ERR_KO = {
   "auth/user-not-found":"가입되지 않은 이메일입니다.",
   "auth/too-many-requests":"시도 횟수가 많습니다. 잠시 후 다시 시도해 주십시오.",
   "seat-gone":"이미 이용이 끝난 좌석입니다.",
+  "blocked":"노쇼 누적으로 이용이 제한된 기간입니다. 화면 위 안내를 확인해 주십시오.",
   "already-away":"이미 자리 비움으로 표시된 좌석입니다.",
   "seat-taken":"방금 다른 분이 이용을 시작한 좌석입니다. 다른 좌석을 선택해 주십시오.",
   "closed":`운영 시간(${pad(CONFIG.openHour)}:00–${pad(CONFIG.closeHour)}:00)에만 이용할 수 있습니다.`,
@@ -802,7 +879,7 @@ const ERR_KO = {
 const errMsg = e => ERR_KO[e?.code] || ERR_KO[e?.message] || e?.message || "오류가 발생했습니다. 다시 시도해 주십시오.";
 function checkCert(file,maxMB=CONFIG.maxCertMB){
   if(!file) throw {code:"cert-type"};
-  if(!(file.type.startsWith("image/")||file.type==="application/pdf")) throw {code:"cert-type"};
+  if(!CERT_TYPES.includes(file.type)) throw {code:"cert-type"};
   if(file.size>maxMB*1024*1024) throw {code:"cert-size", message:`재학증명서는 ${maxMB}MB 이하로 첨부해 주십시오.`};
 }
 
@@ -815,6 +892,8 @@ function checkCert(file,maxMB=CONFIG.maxCertMB){
    complaints/{자동ID}  : uid, category, seat, message, status(new|checking|done), reply, createdAt …
    complaintGate/{uid} : last                      → 민원 연속 접수 제한
    staff/{uid}         : name, addedAt             → 민원 담당자(운영자가 사이트에서 지정)
+   cafeLogs/{자동ID}    : uid, seat, dept, start, until, end, endType, aways, backs → 이용 기록(운영자만, 통계용)
+   patrols/{자동ID}     : by, name, at, items[{seat,uid}], note, results{좌석:결과} → 교대 순찰·인계 기록
 */
 async function firebaseBackend(){
   const V="10.12.2", base=`https://www.gstatic.com/firebasejs/${V}`;
@@ -851,6 +930,19 @@ async function firebaseBackend(){
   }
   const seatRef = n => F.doc(db,"seats",String(n));
   const holderRef = uid => F.doc(db,"seatHolders",uid);
+  const logRef = id => F.doc(db,"cafeLogs",id);
+  /* 자리 비움 표시를 batch에 담습니다(순찰 기록과 한 번에 저장하기 위해 분리) */
+  function awayOps(b,s){
+    const until=TS(Math.min(toMs(s.until),Date.now()+CONFIG.awayLimitMin*60000));
+    b.update(seatRef(s.seat),{until,awayAt:F.serverTimestamp(),prevUntil:s.until}); b.update(holderRef(s.uid),{until});
+    if(s.log) b.update(logRef(s.log),{until,aways:F.increment(1)});
+  }
+  async function endSeat(n,uid,type){
+    const snap=await F.getDoc(seatRef(n)), s=snap.data(), b=F.writeBatch(db);
+    if(snap.exists()) b.delete(seatRef(n)); if(uid) b.delete(holderRef(uid));
+    if(s?.log && s.uid===uid) b.update(logRef(s.log),{end:toMs(s.until)>Date.now()?F.serverTimestamp():s.until,endType:type,by:auth.currentUser.uid});
+    await b.commit();
+  }
   return {
     mode:"firebase",
     onAuth(cb){authCb=cb;let unMe=null;A.onAuthStateChanged(auth,async u=>{unMe&&unMe();unMe=null;cb(u?await loadMe(u):null);if(u){let first=true;unMe=F.onSnapshot(F.doc(db,"users",u.uid),async()=>{if(first){first=false;return}if(auth.currentUser?.uid===u.uid)authCb(await loadMe(u))},e=>console.error(e))}})},
@@ -859,7 +951,7 @@ async function firebaseBackend(){
       checkCert(file);
       const cred = await A.createUserWithEmailAndPassword(auth,email,password);
       auth.languageCode="ko"; A.sendEmailVerification(cred.user).catch(e=>console.error(e));
-      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"provisional",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
+      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email:cred.user.email,status:"provisional",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
       try{ await uploadCert(cred.user.uid,file) }catch(e){ console.error(e); toast("재학증명서 업로드에 실패했습니다. 다시 제출해 주십시오.") }
       const me = await loadMe(cred.user); authCb(me); return me;
     },
@@ -883,8 +975,10 @@ async function firebaseBackend(){
         const old = hs.exists() ? hs.data().seat : null;
         let oldSnap = null;
         if(old!=null && old!==n) oldSnap = await tx.get(seatRef(old));
-        if(oldSnap?.exists() && oldSnap.data().uid===uid) tx.delete(seatRef(old));
-        tx.set(seatRef(n),{uid,seat:n,since:F.serverTimestamp(),until});
+        if(oldSnap?.exists() && oldSnap.data().uid===uid){ tx.delete(seatRef(old)); const ol=oldSnap.data().log; if(ol && toMs(oldSnap.data().until)>Date.now()) tx.update(logRef(ol),{end:F.serverTimestamp(),endType:"move"}); }
+        const lr = F.doc(F.collection(db,"cafeLogs"));
+        tx.set(lr,{uid,seat:n,dept:user?.dept||"",start:F.serverTimestamp(),until});
+        tx.set(seatRef(n),{uid,seat:n,since:F.serverTimestamp(),until,log:lr.id});
         tx.set(holderRef(uid),{seat:n,until});
       });
     },
@@ -892,26 +986,74 @@ async function firebaseBackend(){
       const uid = auth.currentUser.uid, until = TS(calcUntil());
       const b = F.writeBatch(db);
       b.update(seatRef(n),{until}); b.update(holderRef(uid),{until});
+      const lg=seats[n]?.log; if(lg) b.update(logRef(lg),{until});
       await b.commit();
     },
     async leave(n){
       const b = F.writeBatch(db);
       b.delete(seatRef(n)); b.delete(holderRef(auth.currentUser.uid));
+      const lg=seats[n]?.log; if(lg) b.update(logRef(lg),{end:F.serverTimestamp(),endType:"leave"});
       await b.commit();
     },
     async markAway(n){
       const s=(await F.getDoc(seatRef(n))).data(); if(!s||toMs(s.until)<=Date.now()) throw {code:"seat-gone"}; if(s.awayAt) throw {code:"already-away"};
-      const until=TS(Math.min(toMs(s.until),Date.now()+CONFIG.awayLimitMin*60000));
-      const b=F.writeBatch(db); b.update(seatRef(n),{until,awayAt:F.serverTimestamp(),prevUntil:s.until}); b.update(holderRef(s.uid),{until}); await b.commit();
+      const b=F.writeBatch(db); awayOps(b,{...s,seat:n}); await b.commit();
     },
     async clearAway(n){
       const s=(await F.getDoc(seatRef(n))).data(); if(!s||toMs(s.until)<=Date.now()) throw {code:"seat-gone"}; if(!s.awayAt) return;
-      const b=F.writeBatch(db); b.update(seatRef(n),{until:s.prevUntil,awayAt:F.deleteField(),prevUntil:F.deleteField()}); b.update(holderRef(s.uid),{until:s.prevUntil}); await b.commit();
+      const b=F.writeBatch(db); b.update(seatRef(n),{until:s.prevUntil,awayAt:F.deleteField(),prevUntil:F.deleteField()}); b.update(holderRef(s.uid),{until:s.prevUntil});
+      if(s.log) b.update(logRef(s.log),{until:s.prevUntil,backs:F.increment(1)}); await b.commit();
     },
-    async forceLeave(n,uid){
-      const b = F.writeBatch(db);
-      b.delete(seatRef(n)); if(uid) b.delete(holderRef(uid));
-      await b.commit();
+    forceLeave:(n,uid)=>endSeat(n,uid,"force"),
+    /* 노쇼: 좌석 정리 + 이용 기록 + 이번 학기 노쇼 횟수(제재 적용 중이면 이용 제한)를 한 번에 저장 */
+    async noShow(n,uid){
+      const penRef=F.doc(db,"penalties",uid), polRef=F.doc(db,"cafePolicy","main");
+      await F.runTransaction(db,async tx=>{
+        const [ss,ps,pol]=[await tx.get(seatRef(n)),await tx.get(penRef),await tx.get(polRef)];
+        const s=ss.data(); if(ss.exists()) tx.delete(seatRef(n)); tx.delete(holderRef(uid));
+        if(s?.log && s.uid===uid) tx.update(logRef(s.log),{end:toMs(s.until)>Date.now()?F.serverTimestamp():s.until,endType:"noshow",by:auth.currentUser.uid});
+        const pen=ps.exists()?ps.data():null, nx=nextPenalty(pen&&{...pen,blockedUntil:toMs(pen.blockedUntil)},pol.data());
+        tx.set(penRef,{count:nx.count,term:nx.term,last:F.serverTimestamp(),...(nx.block?{blockedUntil:TS(nx.block)}:{})},{merge:true});
+      });
+    },
+    watchMyPenalty(cb){ return F.onSnapshot(F.doc(db,"penalties",auth.currentUser.uid),d=>cb(d.exists()?d.data():null),e=>console.error(e)) },
+    watchPolicy(cb){ return F.onSnapshot(F.doc(db,"cafePolicy","main"),d=>cb(d.exists()?d.data():null),e=>console.error(e)) },
+    async setPolicy(sanction,cur){
+      await F.setDoc(F.doc(db,"cafePolicy","main"),{sanction,threshold:cur.threshold,blockDays:cur.blockDays,
+        ...(sanction?{sanctionSince:F.serverTimestamp()}:cur.sanctionSince?{sanctionSince:cur.sanctionSince}:{}),updatedAt:F.serverTimestamp()});
+    },
+    /* 이의 신청: 노쇼 기록을 무효로 하고, 그 학기 횟수를 1 줄이며 기준 미만이면 제한을 풉니다 */
+    async voidNoShow(log,policy){
+      const penRef=F.doc(db,"penalties",log.uid), p={...POLICY_DEFAULT,...(policy||{})};
+      await F.runTransaction(db,async tx=>{
+        const ps=await tx.get(penRef);
+        tx.update(logRef(log.id),{voided:true,voidedBy:auth.currentUser.uid});
+        const pen=ps.data(); if(pen && pen.term===termOf(toMs(log.start)) && pen.count>0){ const c=pen.count-1; tx.update(penRef,{count:c,...(c<p.threshold?{blockedUntil:F.deleteField()}:{})}) }
+      });
+    },
+
+    /* ----- 순찰·인계 ----- */
+    async createPatrol({nums,name,note}){
+      const b=F.writeBatch(db), items=[];
+      for(const n of nums){ const s=(await F.getDoc(seatRef(n))).data(); if(!s||toMs(s.until)<=Date.now()) continue; items.push({seat:n,uid:s.uid}); if(!s.awayAt) awayOps(b,{...s,seat:n}); }
+      b.set(F.doc(F.collection(db,"patrols")),{by:auth.currentUser.uid,name,at:F.serverTimestamp(),items,note,results:{}});
+      await b.commit(); return items.length;
+    },
+    async setPatrolResult(id,seat,result,name){
+      await F.updateDoc(F.doc(db,"patrols",id),{[`results.${seat}`]:result,checkedName:name,checkedAt:F.serverTimestamp()});
+    },
+    watchPatrols(cb){
+      const q=F.query(F.collection(db,"patrols"),F.where("at",">=",TS(startOfToday())));
+      return F.onSnapshot(q,s=>cb(s.docs.map(data)),e=>console.error(e));
+    },
+
+    /* ----- 이용 통계(운영자) ----- */
+    async loadStats(from){
+      const [l,c,p]=await Promise.all([
+        F.getDocs(F.query(F.collection(db,"cafeLogs"),F.where("start",">=",TS(from)))),
+        F.getDocs(F.query(F.collection(db,"complaints"),F.where("createdAt",">=",TS(from)))),
+        F.getDocs(F.query(F.collection(db,"patrols"),F.where("at",">=",TS(from))))]);
+      return {logs:l.docs.map(data),complaints:c.docs.map(data),patrols:p.docs.map(data)};
     },
 
     /* ----- 민원 ----- */
@@ -947,7 +1089,7 @@ async function firebaseBackend(){
       const m = meta.data(); let b64="";
       for(let i=0;i<m.chunks;i++){ const c=await F.getDoc(F.doc(db,"certificates",uid,"chunks",String(i))); b64+=c.data().data; }
       const bin = atob(b64), arr = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-      return {name:m.name,type:m.type,url:URL.createObjectURL(new Blob([arr],{type:m.type}))};
+      return {name:m.name,type:m.type,url:URL.createObjectURL(new Blob([arr],{type:CERT_TYPES.includes(m.type)?m.type:"application/octet-stream"}))};
     },
     async approve(uid){
       await F.updateDoc(F.doc(db,"users",uid),{status:"approved",certUploaded:false,rejectReason:F.deleteField(),reviewedAt:F.serverTimestamp(),reviewedBy:auth.currentUser.uid});
@@ -970,8 +1112,32 @@ function sampleCert(name,sid,dept,issued){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842"><rect width="595" height="842" fill="#fff"/><rect x="24" y="24" width="547" height="794" fill="none" stroke="#d0d6d4" stroke-width="2" stroke-dasharray="8 6"/><text x="297" y="70" font-family="sans-serif" font-size="16" fill="#c0392b" text-anchor="middle">미리보기용 샘플 · 실제 증명서 아님</text><text x="297" y="150" font-family="sans-serif" font-size="34" font-weight="700" fill="#222" text-anchor="middle">재 학 증 명 서 (샘플)</text><g font-family="sans-serif" font-size="20" fill="#333"><text x="80" y="250">성명 : ${name}</text><text x="80" y="300">학번 : ${sid}</text><text x="80" y="350">소속 : 인문대학 ${dept}</text><text x="80" y="400">학적상태 : 재학</text><text x="80" y="450">발급일 : ${issued}</text></g><text x="297" y="640" font-family="sans-serif" font-size="18" fill="#666" text-anchor="middle">위 사람은 본교에 재학 중임을 증명합니다. (샘플)</text></svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
+/* 미리보기용 가상 이용 기록 4주치(통계 화면 체험용, 실제 데이터 아님) */
+function demoHistory(st,now){
+  let seed=7; const rnd=()=>((seed=(seed*9301+49297)%233280)/233280), min=60000;
+  const uids=Object.keys(st.users).filter(u=>st.users[u].status==="approved"&&!["admin","desk"].includes(u));
+  for(let i=1;i<=56;i++){ const h="h"+i; st.users[h]={email:`${h}@demo.kr`,pw:"x",studentId:String(202000000+i*7919),name:"가상이용자"+i,dept:DEPARTMENTS[Math.floor(rnd()*DEPARTMENTS.length)],status:"approved",createdAt:now-60*86400000}; uids.push(h) }
+  const shape=[.35,.6,.8,.7,.85,.95,.9,.7,.45];       // 09~17시 붐비는 정도(가상)
+  const cats=["cold","hot","noise","noise","outsider","away","away","facility","etc"]; let k=0;
+  for(let d=28; d>=1; d--){
+    const day=new Date(now-d*86400000); day.setHours(0,0,0,0); const wd=day.getDay(); if(wd===0) continue;
+    const scale=(wd===6?.3:wd===5?.7:1)*(d<10?1.15:1);   // 토요일 한산, 시험 기간(최근) 붐빔
+    for(let h=CONFIG.openHour; h<CONFIG.closeHour; h++){
+      const n=Math.round(shape[h-CONFIG.openHour]*scale*26*(0.7+rnd()*0.6));
+      for(let j=0;j<n;j++){
+        const uid=uids[Math.floor(rnd()*uids.length)], seat=SEAT_NUMS[Math.floor(rnd()*SEAT_NUMS.length)];
+        const start=day.getTime()+h*HOUR+Math.floor(rnd()*60)*min, len=Math.min((40+Math.floor(rnd()*200))*min, day.getTime()+CONFIG.closeHour*HOUR-start);
+        const id="H"+(k++), r=rnd(), l={id,uid,seat,dept:st.users[uid].dept,start,until:start+len};
+        if(r<.06){ l.aways=1; if(rnd()<.55){ l.backs=1; l.end=start+len; l.endType="leave" } else { l.until=start+Math.min(len,90*min); l.end=l.until; l.endType="noshow" } }
+        else if(r<.85){ l.end=start+len; l.endType=rnd()<.06?"move":"leave" }
+        st.logs[id]=l;
+      }
+      if(rnd()<.22*scale){ const id="hc"+k; st.complaints[id]={id,uid:"h1",category:cats[Math.floor(rnd()*cats.length)],seat:0,message:"",status:"done",createdAt:day.getTime()+h*HOUR+20*min,handledAt:day.getTime()+h*HOUR+(24+Math.floor(rnd()*20))*min} }
+    }
+  }
+}
 function demoBackend(){
-  const LS = safeStore("localStorage"), SS = safeStore("sessionStorage"), K = "cy_studycafe_demo_v1", KS = "cy_studycafe_session";
+  const LS = safeStore("localStorage"), SS = safeStore("sessionStorage"), K = "cy_studycafe_demo_v2", KS = "cy_studycafe_session";
   let st; try{st=JSON.parse(LS.getItem(K))}catch{}
   if(!st){
     const now=Date.now(), day=86400000, min=60000, iso=ms=>{const d=new Date(ms);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`};
@@ -997,10 +1163,27 @@ function demoBackend(){
     c("c1","d2","noise",30,"30번 근처에서 계속 통화 소리가 납니다.","new",3);
     c("c2","d5","cold",3,"창가 쪽 좌석이 많이 춥습니다. 난방 확인 부탁드립니다.","checking",14);
     c("c3","d7","hot",0,"","done",52,"히터 온도를 2도 낮췄습니다.");
+    st.logs={}; st.patrols={};
+    Object.values(st.seats).forEach((x,i)=>{ const id="L"+i; x.log=id; st.logs[id]={id,uid:x.uid,seat:x.seat,dept:st.users[x.uid].dept,start:x.since,until:x.until} });
+    demoHistory(st,now);
+    /* 직전 교대가 남긴 인계 기록: 1번째 좌석은 아직 비어 있음, 2번째는 돌아옴, 3번째는 퇴실 */
+    const ss=Object.values(st.seats).slice(0,3), pAt=now-52*min;
+    ss[0].prevUntil=ss[0].until; ss[0].awayAt=pAt; ss[0].until=pAt+CONFIG.awayLimitMin*min; st.holders[ss[0].uid].until=ss[0].until; st.logs[ss[0].log].aways=1; st.logs[ss[0].log].until=ss[0].until;
+    st.logs[ss[1].log].aways=1; st.logs[ss[1].log].backs=1;
+    st.logs[ss[2].log].aways=1; Object.assign(st.logs[ss[2].log],{end:now-20*min,endType:"leave"}); delete st.holders[ss[2].uid]; delete st.seats[ss[2].seat];
+    st.patrols.p1={id:"p1",by:"desk",name:"김청연",at:pAt,items:ss.map(x=>({seat:x.seat,uid:x.uid})),note:`${ss[0].seat}번은 노트북 두고 30분 넘게 안 보였어요. ${ss[1].seat}번은 외투만 있음.`,results:{}};
   }
+  if(!st.logs){ st.logs={}; st.patrols={}; demoHistory(st,Date.now()) }
+  if(!st.penalties){ st.penalties={}; st.policy={...POLICY_DEFAULT};
+    /* 학생(김인문) 체험용: 이번 학기 노쇼 2회 */
+    const t0=Date.now(); [9,3].forEach((dd,i)=>{ const id="NS"+i, start=t0-dd*86400000; st.logs[id]={id,uid:"s1",seat:SEAT_NUMS[10+i],dept:"국어국문학과",start,until:start+80*60000,aways:1,end:start+80*60000,endType:"noshow",by:"desk"} });
+    st.penalties.s1={count:2,term:termOf(t0),last:t0-3*86400000}; }
   const save = () => { try{LS.setItem(K,JSON.stringify(st));return true}catch{return false} };
   save();
-  let authCb=()=>{}; const subs={seats:new Set(),mine:new Set(),desk:new Set()};
+  let authCb=()=>{}; const subs={seats:new Set(),mine:new Set(),desk:new Set(),patrols:new Set(),pen:new Set(),policy:new Set()};
+  function endLog(id,type,end=Date.now()){ const l=st.logs[id]; if(l&&!l.end) Object.assign(l,{end,endType:type}) }
+  function endDemoSeat(n,uid,type){ const s=st.seats[n]; if(s?.log&&s.uid===uid) endLog(s.log,type,Math.min(Date.now(),s.until)); delete st.seats[n]; if(uid) delete st.holders[uid] }
+  function demoAway(s){ const until=Math.min(s.until,Date.now()+CONFIG.awayLimitMin*60000); Object.assign(s,{prevUntil:s.until,awayAt:Date.now(),until}); if(st.holders[s.uid]) st.holders[s.uid].until=until; const l=st.logs[s.log]; if(l){ l.until=until; l.aways=(l.aways||0)+1 } }
   const sess = () => { const s=SS.getItem(KS); return s&&st.users[s]?s:null };
   const DEMO_SESSION = () => sess();
   const me = () => { const s=sess(); return s ? {uid:s,...st.users[s],pw:undefined,isAdmin:st.admins.includes(s),isStaff:st.staff.includes(s),emailVerified:st.users[s].emailVerified!==false} : null };
@@ -1009,6 +1192,9 @@ function demoBackend(){
     subs.seats.forEach(cb=>cb(seats));
     subs.mine.forEach(cb=>cb(cs.filter(c=>c.uid===s)));
     subs.desk.forEach(cb=>cb(cs.filter(c=>c.createdAt>=startOfToday())));
+    subs.patrols.forEach(cb=>cb(Object.values(st.patrols||{}).filter(p=>p.at>=startOfToday())));
+    subs.pen.forEach(cb=>cb(st.penalties?.[s]||null));
+    subs.policy.forEach(cb=>cb(st.policy||null));
   };
   const commit = () => { save(); emit() };
   addEventListener("storage",e=>{ if(e.key===K&&e.newValue){ try{st=JSON.parse(e.newValue);emit();authCb&&authCb(me())}catch{} } });
@@ -1044,13 +1230,26 @@ function demoBackend(){
     async takeSeat(n){await wait(250);
       const uid=sess(); {const _u=st.users[uid]; if(!(_u?.status==="approved"||(_u?.status==="provisional"&&_u.emailVerified!==false))) throw {code:"not-approved"};}
       const s=st.seats[n]; if(s&&s.uid!==uid&&s.until>Date.now()) throw {code:"seat-taken"};
-      const old=st.holders[uid]; if(old&&old.seat!==n&&st.seats[old.seat]?.uid===uid) delete st.seats[old.seat];
-      const until=calcUntil(); st.seats[n]={uid,seat:n,since:Date.now(),until}; st.holders[uid]={seat:n,until}; commit();},
-    async extend(n){await wait(200); const uid=sess(), until=calcUntil(); if(st.seats[n]?.uid!==uid) throw {code:"permission-denied"}; st.seats[n].until=until; st.holders[uid]={seat:n,until}; commit()},
-    async leave(n){await wait(200); const uid=sess(); if(st.seats[n]?.uid===uid) delete st.seats[n]; delete st.holders[uid]; commit()},
-    async forceLeave(n,uid){await wait(200); delete st.seats[n]; if(uid) delete st.holders[uid]; commit()},
-    async markAway(n){await wait(200); const s=st.seats[n]; if(!s||s.until<=Date.now()) throw {code:"seat-gone"}; if(s.awayAt) throw {code:"already-away"}; const until=Math.min(s.until,Date.now()+CONFIG.awayLimitMin*60000); Object.assign(s,{prevUntil:s.until,awayAt:Date.now(),until}); if(st.holders[s.uid]) st.holders[s.uid].until=until; commit()},
-    async clearAway(n){await wait(200); const s=st.seats[n]; if(!s||s.until<=Date.now()) throw {code:"seat-gone"}; if(!s.awayAt) return; s.until=s.prevUntil; delete s.awayAt; delete s.prevUntil; if(st.holders[s.uid]) st.holders[s.uid].until=s.until; commit()},
+      const old=st.holders[uid]; if(old&&old.seat!==n&&st.seats[old.seat]?.uid===uid){ const o=st.seats[old.seat]; if(o.log&&o.until>Date.now()) endLog(o.log,"move"); delete st.seats[old.seat]; }
+      const until=calcUntil(), id="L"+Date.now(); st.logs[id]={id,uid,seat:n,dept:st.users[uid].dept,start:Date.now(),until};
+      st.seats[n]={uid,seat:n,since:Date.now(),until,log:id}; st.holders[uid]={seat:n,until}; commit();},
+    async extend(n){await wait(200); const uid=sess(), until=calcUntil(); if(st.seats[n]?.uid!==uid) throw {code:"permission-denied"}; st.seats[n].until=until; st.holders[uid]={seat:n,until}; const l=st.logs[st.seats[n].log]; if(l) l.until=until; commit()},
+    async leave(n){await wait(200); const uid=sess(); if(st.seats[n]?.uid===uid){ if(st.seats[n].log) endLog(st.seats[n].log,"leave"); delete st.seats[n]; } delete st.holders[uid]; commit()},
+    async forceLeave(n,uid){await wait(200); endDemoSeat(n,uid,"force"); commit()},
+    async noShow(n,uid){await wait(200); endDemoSeat(n,uid,"noshow"); const nx=nextPenalty(st.penalties[uid],st.policy); st.penalties[uid]={count:nx.count,term:nx.term,last:Date.now(),...(nx.block?{blockedUntil:nx.block}:{})}; commit()},
+    watchMyPenalty:cb=>watch("pen",cb),
+    watchPolicy:cb=>watch("policy",cb),
+    async setPolicy(sanction,cur){await wait(150); st.policy={...cur,sanction,...(sanction?{sanctionSince:Date.now()}:{})}; commit()},
+    async voidNoShow(log,policy){await wait(150); const l=st.logs[log.id]; if(l){ l.voided=true; l.voidedBy=sess() } const p={...POLICY_DEFAULT,...(policy||{})}, pen=st.penalties[log.uid];
+      if(pen&&pen.term===termOf(log.start)&&pen.count>0){ pen.count--; if(pen.count<p.threshold) delete pen.blockedUntil } commit()},
+    async markAway(n){await wait(200); const s=st.seats[n]; if(!s||s.until<=Date.now()) throw {code:"seat-gone"}; if(s.awayAt) throw {code:"already-away"}; demoAway(s); commit()},
+    async clearAway(n){await wait(200); const s=st.seats[n]; if(!s||s.until<=Date.now()) throw {code:"seat-gone"}; if(!s.awayAt) return; s.until=s.prevUntil; delete s.awayAt; delete s.prevUntil; if(st.holders[s.uid]) st.holders[s.uid].until=s.until; const l=st.logs[s.log]; if(l){ l.until=s.until; l.backs=(l.backs||0)+1 } commit()},
+    async createPatrol({nums,name,note}){await wait(250); const items=[];
+      nums.forEach(n=>{ const s=st.seats[n]; if(!s||s.until<=Date.now()) return; items.push({seat:n,uid:s.uid}); if(!s.awayAt) demoAway(s) });
+      const id="p"+Date.now(); st.patrols[id]={id,by:sess(),name,at:Date.now(),items,note,results:{}}; commit(); return items.length},
+    async setPatrolResult(id,seat,result,name){await wait(120); const p=st.patrols[id]; if(!p) return; p.results={...p.results,[seat]:result}; p.checkedName=name; p.checkedAt=Date.now(); commit()},
+    watchPatrols:cb=>watch("patrols",cb),
+    async loadStats(from){await wait(300); return {logs:Object.values(st.logs).filter(l=>l.start>=from),complaints:Object.values(st.complaints).filter(c=>c.createdAt>=from),patrols:Object.values(st.patrols).filter(p=>p.at>=from)}},
     async submitComplaint({category,seat,message}){await wait(250);
       const uid=sess(); {const _u=st.users[uid]; if(!(_u?.status==="approved"||(_u?.status==="provisional"&&_u.emailVerified!==false))) throw {code:"not-approved"};}
       if(st.gate[uid] && Date.now()-st.gate[uid] < CONFIG.complaintCooldownSec*1000) throw {code:"cooldown"};
@@ -1072,7 +1271,8 @@ function demoBackend(){
 
 /* ================= state ================= */
 let backend, user=null, seats={}, openSeat=null, myComplaints=[], deskItems=[], catSel=null;
-let unsubMine=null, unsubDesk=null, deskSeen=null;
+let unsubMine=null, unsubDesk=null, deskSeen=null, unsubPen=null, myPen=null, policy={...POLICY_DEFAULT};
+const penBlocked = () => !!(myPen && myPen.term===termOf(Date.now()) && toMs(myPen.blockedUntil)>Date.now());
 const approved = () => user?.status==="approved" || (user?.status==="provisional" && !!user.emailVerified);
 const provisional = () => user?.status==="provisional";
 const lockLabel = verb => user?.status==="rejected" ? "이용할 수 없습니다" : user?.status==="pending" ? "재검토 대기 중" : (provisional() && !user.emailVerified) ? "메일 인증 후 "+verb : "승인 대기 중";
@@ -1086,12 +1286,24 @@ const mySeat = () => user ? Object.values(seats).find(s=>live(s)&&s.uid===user.u
 const people = () => Object.fromEntries([...adminCache.approved, ...(user?[user]:[])].map(u=>[u.uid,u]));
 
 /* ================= seat map ================= */
+let mapSeen=false;
+function revealMap(box){
+  if(mapSeen) return; mapSeen=true; box.classList.add("seen");
+  box.querySelectorAll(".seat").forEach(b=>b.classList.add("in"));
+  // 등장 후에는 지연 시간을 지워 이후 갱신·호버가 바로 반응하게 함
+  setTimeout(()=>box.querySelectorAll(".seat").forEach(b=>b.style.transitionDelay=""),1400);
+}
+function watchMap(box){
+  if(!("IntersectionObserver" in window)) return revealMap(box);
+  const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); requestAnimationFrame(()=>revealMap(box)) } },{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+  io.observe(box);
+}
 function renderMap(){
   const box=$("#map"), mine=mySeat(), P=user?.isAdmin?people():{};
-  if(!box.dataset.drawn){ box.innerHTML=planSvg()+`<div class="seat-layer" id="seatLayer"></div>`; box.dataset.drawn="1" }
+  if(!box.dataset.drawn){ box.innerHTML=`<div class="pl-svg-in">${planSvg()}</div><div class="seat-layer" id="seatLayer"></div>`; box.dataset.drawn="1"; watchMap(box) }
   let html="";
   for(const [n,x,y] of PL.seats){
-      const pos=`style="left:${(x/PL.w*100).toFixed(2)}%;top:${(y/PL.h*100).toFixed(2)}%"`;
+      const pos=`style="left:${(x/PL.w*100).toFixed(2)}%;top:${(y/PL.h*100).toFixed(2)}%${mapSeen?"":`;transition-delay:${Math.round(150+x/PL.w*550)}ms`}"`;
       const s=seatOf(n), isMine=mine&&mine.seat===n, act=openSeat===n?" active":"";
       const aw=isAway(s), awT=aw?`<small class="aw">${hm(toMs(s.until))} 해제</small>`:"";
       if(isMine) html+=`<button ${pos} class="seat mine${aw?" away":""}${act}" data-seat="${n}" aria-label="${n}번 좌석, 내 자리"><b>${n}</b><small>${aw?"자리 비움":"내 자리"}</small>${awT}</button>`;
@@ -1103,7 +1315,7 @@ function renderMap(){
       else if(s) html+=`<button ${pos} class="seat busy${aw?" away":""}" data-seat="${n}" disabled aria-label="${n}번 좌석, ${aw?"자리 비움, "+hm(toMs(s.until))+" 해제 예정":"사용 중"}"><b>${n}</b><small>${aw?"자리 비움":"사용 중"}</small>${awT}</button>`;
       else html+=`<button ${pos} class="seat${act}" data-seat="${n}" aria-label="${n}번 좌석, 이용 가능"><b>${n}</b><small>이용 가능</small></button>`;
   }
-  $("#seatLayer").innerHTML=html;
+  $("#seatLayer").innerHTML=mapSeen?html.replace(/class="seat/g,'class="seat in'):html;
   const used=SEAT_NUMS.filter(n=>seatOf(n)).length, left=SEAT_NUMS.length-used;
   $("#metaLeft").textContent=`${left}석`;
   $("#liveText").textContent=`실시간 · 잔여 ${left}석 / 전체 ${SEAT_NUMS.length}석`;
@@ -1112,15 +1324,27 @@ function renderMap(){
 
 /* ================= status banner ================= */
 function renderBanner(){
-  const b=$("#statusBanner");
-  if(!user||user.status==="approved"){b.hidden=true;return}
-  b.hidden=false; b.classList.toggle("warn",user.status==="rejected");
+  const b=$("#statusBanner"), pen=penNotice();
+  if(!user||(user.status==="approved"&&!pen)){b.hidden=true;return}
+  b.hidden=false; b.classList.toggle("warn",user.status==="rejected"||penBlocked());
+  if(user.status==="approved"){ b.innerHTML=pen; return }
   if(provisional() && !user.emailVerified) b.innerHTML=`<div><b>메일 인증 후 바로 이용할 수 있습니다</b><p>${esc(user.email)}로 보낸 인증 메일의 링크를 누른 뒤 '인증 완료 확인'을 눌러 주십시오. 메일이 보이지 않으면 스팸함을 확인해 주십시오.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sec" data-resend>메일 다시 보내기</button><button class="btn btn-pri" data-checkverify>인증 완료 확인</button></div>`;
   else if(provisional() && !user.certUploaded) b.innerHTML=`<div><b>재학증명서를 제출해 주십시오</b><p>지금 바로 이용할 수 있지만, 학생회실에서 재학증명서를 확인하지 못하면 이용이 중지됩니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
   else if(provisional()) { b.innerHTML=`<div><b>바로 이용할 수 있습니다</b><p>학생회실에서 재학증명서를 확인하는 중입니다. 확인 결과 인문대학 재학생이 아니면 이용이 중지됩니다.</p></div>`; }
   else if(user.status==="rejected") b.innerHTML=`<div><b>가입이 반려되어 이용이 중지되었습니다</b><p>사유: ${esc(user.rejectReason||"-")} 재학증명서를 다시 제출하시면 확인 후 이용할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 다시 제출</button>`;
   else if(!user.certUploaded) b.innerHTML=`<div><b>재학증명서 제출이 필요합니다</b><p>최근 3개월 이내 발급된 재학증명서를 제출하시면 확인 후 이용할 수 있습니다.</p></div><button class="btn btn-pri" data-cert>재학증명서 제출</button>`;
   else b.innerHTML=`<div><b>확인 대기 중입니다</b><p>다시 제출하신 재학증명서를 학생회에서 확인한 뒤 이용할 수 있습니다.</p></div>`;
+}
+
+/* 노쇼 누적 안내: 1회 안내 → 기준 1회 전 경고 → 기준 이상이면(제재 적용 중) 이용 제한 */
+function penNotice(){
+  if(!user||!myPen||myPen.term!==termOf(Date.now())||!(myPen.count>0)) return "";
+  const c=myPen.count, P=policy, appeal=`잘못 기록되었다면 학생회 인스타그램 DM(@jbnu_humanities)으로 이의 신청해 주십시오. 노쇼 횟수는 학기마다 새로 셉니다.`;
+  const rule=`노쇼가 ${P.threshold}회가 되면 ${P.blockDays}일간 이용이 제한됩니다.`;
+  if(penBlocked()) return `<div><b>노쇼 ${c}회로 ${fmtDate(toMs(myPen.blockedUntil)).slice(5)}까지 이용이 제한됩니다</b><p>${termLabel(myPen.term)}에 자리를 1시간 넘게 비워 노쇼로 처리된 기록이 ${c}회 있습니다. ${appeal}</p></div>`;
+  if(!P.sanction) return `<div><b>이번 학기 노쇼 ${c}회가 기록되었습니다</b><p>${c>=P.threshold-1?`지금은 경고 기간이라 이용 제한은 없지만, 제재가 시작되면 ${rule}`:"자리를 오래 비울 때는 퇴실하고 돌아와서 다시 이용해 주십시오."} ${appeal}</p></div>`;
+  if(c>=P.threshold-1) return `<div><b>한 번 더 노쇼하면 ${P.blockDays}일간 이용이 제한됩니다</b><p>이번 학기 노쇼 ${c}회가 기록되었습니다. ${rule} ${appeal}</p></div>`;
+  return `<div><b>이번 학기 노쇼 ${c}회가 기록되었습니다</b><p>자리를 오래 비울 때는 퇴실하고 돌아와서 다시 이용해 주십시오. ${rule} ${appeal}</p></div>`;
 }
 
 /* ================= seat sheet ================= */
@@ -1171,12 +1395,12 @@ function renderSheet(){
   area.innerHTML=`<dl class="sinfo"><dt>이용 시간</dt><dd>지금 – ${hm(until)}</dd><dt>위치</dt><dd>${seatPos(n)}</dd></dl>`
     + (mine?`<p class="snote warn">현재 ${mine.seat}번 좌석을 이용 중입니다. 이 좌석으로 옮기면 ${mine.seat}번 좌석은 자동으로 반납됩니다.</p>`:"")
     + (!open?`<p class="snote warn">${ERR_KO.closed}</p>`:`<p class="snote">${backend.mode==="demo"?"":`운영 종료(${pad(CONFIG.closeHour)}:00) 시 모든 이용이 자동 종료됩니다. `}자리를 1시간 이상 비우면 이용이 강제 종료되고 짐은 스터디카페 앞으로 옮깁니다.</p>`);
-  const label = !user ? "로그인 후 이용" : !approved() ? lockLabel("이용") : !open ? "운영 시간이 아닙니다" : mine ? "이 좌석으로 옮기기" : "이용 시작";
+  const label = !user ? "로그인 후 이용" : !approved() ? lockLabel("이용") : penBlocked() ? `${fmtDate(toMs(myPen.blockedUntil)).slice(5)}까지 이용 제한` : !open ? "운영 시간이 아닙니다" : mine ? "이 좌석으로 옮기기" : "이용 시작";
   $("#sum").innerHTML=`<b>${n}번 좌석</b>${!user?"이용하려면 로그인이 필요합니다":!approved()?"메일 인증 후 이용할 수 있습니다":`${hm(until)}까지 이용`}`;
-  foot.innerHTML=`<button class="btn btn-pri" id="takeBtn" ${user&&(!approved()||!open)?"disabled":""}>${label}</button>`;
+  foot.innerHTML=`<button class="btn btn-pri" id="takeBtn" ${user&&(!approved()||!open||penBlocked())?"disabled":""}>${label}</button>`;
 }
 function awayNote(s,mine){ return `<p class="snote warn">${hm(toMs(s.awayAt))}에 자리 비움이 확인되었습니다. ${hm(toMs(s.until))}(${dur(awayLeft(s))} 남음)까지 ${mine?"돌아와 '돌아왔습니다'를 누르지 않으면":"이용자가 돌아오지 않으면"} 이용이 자동 종료되고, 남은 짐은 스터디카페 앞으로 옮깁니다.</p>` }
-function awayBtns(s){ return isAway(s) ? `<button class="btn btn-sec" data-back="${s.seat}">돌아옴 확인</button>` : `<button class="btn btn-pri" data-away="${s.seat}">자리 비움 확인</button>` }
+function awayBtns(s){ return isAway(s) ? `<button class="btn btn-sec" data-back="${s.seat}">돌아옴 확인</button><button class="btn btn-pri" data-noshow="${s.seat}" data-uid="${esc(s.uid)}">노쇼 처리</button>` : `<button class="btn btn-pri" data-away="${s.seat}">자리 비움 확인</button>` }
 function seatPos(n){ const a=SEAT_AT[n]; return a ? PL.zones[a[3]] : "-" }
 function planSvg(){
   const r=PL.rooms.map(m=>(m.open==="right"?`<rect class="pl-room-fill" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}"/><path class="pl-room-wall" d="M${m.x+m.w} ${m.y+22}V${m.y}H${m.x}V${m.y+m.h}H${m.x+m.w}V${m.y+m.h-22}"/>`:`<rect class="pl-room" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="10"/>`)+`<text class="pl-label" x="${m.x+m.w/2}" y="${m.y+m.h/2}">${esc(m.name)}</text>`).join("");
@@ -1268,10 +1492,8 @@ function renderDesk(freshIds=new Set()){
   if(!isStaff()){ document.title=BASE_TITLE; return }
   $("#cntReview").textContent=adminCache.pending.length;
   const awayLive=Object.values(seats).filter(s=>live(s)&&isAway(s)).sort((a,b)=>toMs(a.until)-toMs(b.until)), awayDone=awayExpired();
-  $("#cntAway").textContent=awayLive.length+awayDone.length;
-  if(dtab==="away"){ const box=$("#deskList");
-    const row=(s,done)=>`<div class="arow"><div><b>${s.seat}번 좌석</b> <span class="pill-s ${done?"":"wait"}">${done?"짐 옮김 필요":"돌아오기 대기"}</span></div><div class="m">${hm(toMs(s.awayAt))} 자리 비움 확인<br>${done?`${hm(toMs(s.until))} 자동 종료됨`:`${hm(toMs(s.until))} 자동 종료 (${dur(awayLeft(s))} 남음)`}</div><div class="acts">${done?`<button class="btn btn-pri" data-bagdone="${s.seat}" data-uid="${esc(s.uid)}">짐 옮김 완료</button>`:`<button class="btn btn-sec" data-back="${s.seat}">돌아옴 확인</button>`}</div></div>`;
-    box.innerHTML = (awayDone.length||awayLive.length) ? awayDone.map(s=>row(s,true)).join("")+awayLive.map(s=>row(s,false)).join("")+`<p class="admin-note">좌석 현황에서 사용 중인 좌석을 누르고 '자리 비움 확인'을 누르면 ${CONFIG.awayLimitMin}분 뒤 자동 종료됩니다. 종료된 좌석의 짐을 스터디카페 앞으로 옮긴 뒤 '짐 옮김 완료'를 눌러 주십시오.</p>` : `<div class="empty">자리 비움으로 확인된 좌석이 없습니다. 좌석 현황에서 사용 중인 좌석을 눌러 '자리 비움 확인'을 할 수 있습니다.</div>`;
+  $("#cntAway").textContent=patrolTodo().length+awayLive.filter(x=>!inPatrol(x)).length+awayDone.filter(x=>!inPatrol(x)).length;
+  if(dtab==="away"){ renderPatrolTab($("#deskList"),awayLive,awayDone);
     const by=s=>deskItems.filter(c=>c.status===s); $("#cntNew").textContent=by("new").length; $("#cntChecking").textContent=by("checking").length; return }
   if(dtab==="review"){ const box=$("#deskList"), list=adminCache.pending;
     box.innerHTML = list.length ? list.map(reviewRow).join("")+`<p class="admin-note">메일 인증을 마친 학생은 확인 전에도 바로 이용할 수 있습니다. 증명서가 인문대학 재학생과 맞지 않으면 반려해 주십시오. 반려하면 좌석에서 바로 퇴실 처리되고 이용이 중지됩니다.</p>` : `<div class="empty">검토할 회원이 없습니다.</div>`;
@@ -1302,6 +1524,66 @@ function renderDesk(freshIds=new Set()){
   }).join("");
   box.querySelectorAll("[data-reply-for]").forEach(i=>{ if(typed[i.dataset.replyFor]) i.value=typed[i.dataset.replyFor]; if(i.dataset.replyFor===focusId) i.focus({preventScroll:true}) });
 }
+
+/* ================= 순찰·인계 (민원 교대) =================
+   매시 :45~:50 교대 때 나가는 담당자가 비어 있는 좌석을 골라 '순찰 기록'을 남기면
+   그 좌석들은 자리 비움으로 표시되고(60분 뒤 자동 종료), 다음 담당자 화면 맨 위에 인계 목록으로 뜹니다.
+   다음 담당자는 좌석을 확인해 '돌아옴' 또는 '짐 옮기고 노쇼 처리'를 누릅니다. */
+let patrols=[], unsubPatrols=null, patrolMode=false, patrolSel=new Set(), patrolNote="";
+const NAME_KEY="cy_desk_name", nameStore=safeStore("localStorage");
+const deskName = () => (nameStore.getItem(NAME_KEY)||"").trim();
+const RESULT = {noshow:["노쇼 처리 완료","no"],back:["돌아옴 확인","ok"],left:["퇴실 확인","ok"]};
+/* 인계 좌석 하나의 지금 상태 */
+function itemState(p,it){
+  const r=p.results?.[it.seat]; if(r) return {k:"done",r};
+  const s=seats[it.seat];
+  if(!s || s.uid!==it.uid) return {k:"left"};
+  if(live(s)) return isAway(s) ? {k:"away",s} : {k:"back",s};
+  return isAway(s) ? {k:"expired",s} : {k:"left"};
+}
+const actionable = st => st.k==="away"||st.k==="expired";
+const patrolTodo = () => patrols.flatMap(p=>(p.items||[]).filter(it=>actionable(itemState(p,it))));
+const inPatrol = s => patrols.some(p=>(p.items||[]).some(it=>it.seat===s.seat&&it.uid===s.uid));
+function shiftInfo(){ const d=new Date(), m=d.getMinutes(), h=d.getHours(); return {h, m, handover:m>=40&&m<55} }
+function renderPatrolTab(box,awayLive,awayDone){
+  const sh=shiftInfo(), name=deskName();
+  let html=`<div class="pt-bar"><label>지금 근무 중<input id="deskName" maxlength="20" placeholder="이름 (예: 김청연)" value="${esc(name)}"></label>
+    <span class="m">${sh.handover?`<b class="pt-now">교대 정리 시간이에요.</b> 비어 있는 좌석을 확인하고 순찰 기록을 남겨 주십시오.`:`${pad(sh.h)}시 타임 · 교대 정리 ${pad(sh.h)}:45~${pad(sh.h)}:50`}</span>
+    ${patrolMode?"":`<button class="btn btn-pri" id="ptStart">순찰 기록 남기기</button>`}</div>`;
+  if(patrolMode) html+=patrolForm();
+  /* 인계 목록 */
+  const list=[...patrols].sort((a,b)=>toMs(b.at)-toMs(a.at));
+  const open=list.filter(p=>(p.items||[]).some(it=>actionable(itemState(p,it)))), closed=list.filter(p=>!open.includes(p));
+  const card=p=>{
+    const rows=(p.items||[]).map(it=>{ const st=itemState(p,it); let label,cls,acts="";
+      if(st.k==="done"){ [label,cls]=RESULT[st.r]||[st.r,""]; }
+      else if(st.k==="away"){ label=`아직 자리 비움 · ${hm(toMs(st.s.until))} 자동 종료`; cls="wait"; acts=`<button class="btn btn-sec" data-pback="${it.seat}" data-pid="${esc(p.id)}">돌아옴</button><button class="btn btn-pri" data-noshow="${it.seat}" data-uid="${esc(it.uid)}" data-pid="${esc(p.id)}">짐 옮기고 노쇼 처리</button>`; }
+      else if(st.k==="expired"){ label=`${hm(toMs(st.s.until))} 자동 종료 · 짐 옮김 필요`; cls="no"; acts=`<button class="btn btn-pri" data-noshow="${it.seat}" data-uid="${esc(it.uid)}" data-pid="${esc(p.id)}">짐 옮기고 노쇼 처리</button>`; }
+      else if(st.k==="back"){ label="돌아옴(이용자가 직접 해제)"; cls="ok"; }
+      else { label="퇴실함 · 자리 빔"; cls=""; }
+      return `<div class="pt-row"><b>${it.seat}번</b><span class="pill-s ${cls}">${esc(label)}</span><div class="acts">${acts}</div></div>` }).join("");
+    return `<div class="pt-card${open.includes(p)?" open":""}"><div class="pt-head"><div><b>${hm(toMs(p.at))} 순찰</b> <span class="m">${esc(p.name||"이름 없음")} 기록${p.checkedName?` · ${esc(p.checkedName)} 확인`:""}</span></div><span class="m">${(p.items||[]).length}석</span></div>
+      ${p.note?`<p class="pt-note">${esc(p.note)}</p>`:""}${rows||`<p class="m" style="margin:6px 0 0">비어 있는 좌석 없음</p>`}</div>`;
+  };
+  html+=open.length?`<h4 class="pt-h">인계받은 좌석</h4>`+open.map(card).join(""):(patrolMode?"":`<div class="empty">확인할 인계 좌석이 없습니다. 교대 전에 '순찰 기록 남기기'로 비어 있는 좌석을 넘겨 주십시오.</div>`);
+  /* 순찰 밖에서 따로 표시한 자리 비움 */
+  const solo=[...awayDone.filter(x=>!inPatrol(x)).map(x=>[x,true]),...awayLive.filter(x=>!inPatrol(x)).map(x=>[x,false])];
+  if(solo.length) html+=`<h4 class="pt-h">따로 표시한 자리 비움</h4>`+solo.map(([x,done])=>`<div class="arow"><div><b>${x.seat}번 좌석</b> <span class="pill-s ${done?"no":"wait"}">${done?"짐 옮김 필요":"돌아오기 대기"}</span></div><div class="m">${hm(toMs(x.awayAt))} 자리 비움 확인<br>${done?`${hm(toMs(x.until))} 자동 종료됨`:`${hm(toMs(x.until))} 자동 종료 (${dur(awayLeft(x))} 남음)`}</div><div class="acts">${done?"":`<button class="btn btn-sec" data-back="${x.seat}">돌아옴 확인</button>`}<button class="btn btn-pri" data-noshow="${x.seat}" data-uid="${esc(x.uid)}">짐 옮기고 노쇼 처리</button></div></div>`).join("");
+  if(closed.length) html+=`<details class="pt-done"><summary>오늘 확인을 마친 인계 ${closed.length}건</summary>${closed.map(card).join("")}</details>`;
+  html+=`<p class="admin-note">교대 순서: ① 나가는 담당자가 :45~:50에 비어 있는 좌석을 골라 순찰 기록(메모 포함)을 남깁니다. 그 좌석은 바로 자리 비움으로 표시되고 ${CONFIG.awayLimitMin}분 뒤 자동 종료됩니다. ② 다음 담당자는 자기 타임이 끝나기 전에 그 좌석을 확인해, 계속 비어 있으면 짐을 스터디카페 앞으로 옮기고 '짐 옮기고 노쇼 처리'를 누릅니다. 노쇼 기록은 운영자 이용 통계에 남습니다.</p>`;
+  const openDetails=box.querySelector("details.pt-done")?.open;
+  box.innerHTML=html;
+  if(openDetails) box.querySelector("details.pt-done").open=true;
+}
+function patrolForm(){
+  const used=SEAT_NUMS.map(n=>seatOf(n)).filter(Boolean);
+  const chips=used.map(x=>{ const aw=isAway(x), on=patrolSel.has(x.seat);
+    return `<button type="button" class="pt-chip${on?" on":""}${aw?" aw":""}" data-psel="${x.seat}" aria-pressed="${on}" title="${aw?"이미 자리 비움으로 표시됨":"사용 중"}">${x.seat}${aw?"<small>비움</small>":""}</button>` }).join("");
+  return `<div class="pt-form"><h4>비어 있는 좌석을 골라 주십시오 <span class="m">(사용 중 ${used.length}석)</span></h4>
+    <div class="pt-chips">${chips||`<span class="m">사용 중인 좌석이 없습니다.</span>`}</div>
+    <label class="pt-l">다음 담당자에게 남길 메모 <span class="m">(선택, 300자)</span><textarea id="ptNote" maxlength="300" rows="2" placeholder="예) 25번 노트북만 있음, 40번 외투만 있음. 에어컨 고장 신고함.">${esc(patrolNote)}</textarea></label>
+    <div class="pt-acts"><button class="btn btn-ghost" id="ptCancel" type="button">취소</button><button class="btn btn-pri" id="ptSave" type="button">${patrolSel.size?`${patrolSel.size}석 자리 비움 기록하고 인계`:"비어 있는 좌석 없음으로 인계"}</button></div></div>`;
+}
 function syncNotifyBtn(){ const b=$("#notifyBtn"); b.classList.toggle("notify-on",notifyOn); b.textContent=notifyOn?"알림 켜짐":"알림 켜기" }
 
 /* ================= admin ================= */
@@ -1328,6 +1610,7 @@ function renderAdmin(){
   const box=$("#adminList");
   if(atab==="seats") return renderSeatRoster();
   if(atab==="staff") return renderStaff();
+  if(atab==="stats") return statsData ? renderStats() : loadStats();
   const list=adminCache[atab];
   if(!list.length){box.innerHTML=`<div class="empty">${{pending:"검토할 회원이 없습니다.",rejected:"반려된 회원이 없습니다.",approved:"승인된 회원이 없습니다."}[atab]}</div>`;return}
   box.innerHTML=list.map(u=>{
@@ -1352,6 +1635,104 @@ function renderStaff(){
     : `<div class="empty">지정된 민원 담당자가 없습니다. 운영자는 지정 없이도 민원 데스크를 볼 수 있습니다.</div>`)
     + `<div class="staff-add"><select id="staffPick"><option value="">승인된 회원 중에서 선택</option>${cand.map(u=>`<option value="${esc(u.uid)}">${esc(u.name)} · ${esc(u.studentId)} · ${esc(u.dept)}</option>`).join("")}</select><button class="btn btn-pri" id="staffAdd" style="padding:11px 18px;font-size:15px;border-radius:10px">민원 담당자로 지정</button></div>`
     + `<p class="admin-note">학생회실 PC에 공용 계정(예: 민원 데스크) 하나를 지정해 두면 매시간 교대하는 민원인이 따로 로그인하지 않아도 됩니다. 지정된 계정은 민원 목록만 볼 수 있고, 회원 정보와 신고자 이름은 볼 수 없습니다.</p>`;
+}
+
+/* ================= 이용 통계 (운영자) =================
+   cafeLogs(좌석 이용 1회 = 1건), complaints, patrols를 모아 계산합니다. 이름·학번은 쓰지 않습니다. */
+let statsRange=30, statsData=null, statsBusy=false;
+async function loadStats(){
+  if(statsBusy) return; statsBusy=true;
+  const box=$("#adminList"); if(atab==="stats") box.innerHTML=`<div class="empty">통계를 불러오는 중입니다…</div>`;
+  try{ const from=startOfToday()-(statsRange-1)*86400000; statsData={from,...await backend.loadStats(from)}; }
+  catch(e){ console.error(e); statsData=null; if(atab==="stats") box.innerHTML=`<div class="empty">통계를 불러오지 못했습니다. 운영자 권한과 firestore.rules 게시 여부를 확인해 주십시오.</div>`; statsBusy=false; return }
+  statsBusy=false; if(atab==="stats") renderStats();
+}
+const logEnd = l => Math.min(toMs(l.end)||toMs(l.until)||toMs(l.start), Date.now());
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+function calcStats(){
+  const {logs,complaints,patrols:ps,from}=statsData, MIN=60000;
+  const L=logs.filter(l=>toMs(l.start));
+  const n=L.length, users=new Set(L.map(l=>l.uid)).size;
+  const mins=L.map(l=>(logEnd(l)-toMs(l.start))/MIN).filter(m=>m>0);
+  const avgMin=mins.length?mins.reduce((a,b)=>a+b,0)/mins.length:0;
+  /* 시간대별 평균 점유율: 이용 기록이 있는 날마다, 각 시간대에 좌석이 차 있던 분 ÷ (좌석 수 × 60분) */
+  const hours=[]; for(let h=CONFIG.openHour;h<CONFIG.closeHour;h++) hours.push(h);
+  const days=new Map();
+  L.forEach(l=>{ const a=toMs(l.start), b=logEnd(l), d=new Date(a); d.setHours(0,0,0,0); const key=d.getTime();
+    if(!days.has(key)) days.set(key,hours.map(()=>0)); const arr=days.get(key);
+    hours.forEach((h,i)=>{ const s0=key+h*HOUR, s1=s0+HOUR, ov=Math.min(b,s1)-Math.max(a,s0); if(ov>0) arr[i]+=ov/MIN }); });
+  const occ=hours.map((h,i)=>{ let sum=0,cnt=0; days.forEach((arr,key)=>{ if(key+h*HOUR<Date.now()){ sum+=arr[i]/(SEAT_NUMS.length*60); cnt++ } }); return cnt?sum/cnt*100:0 });
+  const peakI=occ.indexOf(Math.max(...occ));
+  /* 요일별 하루 평균 이용 건수 */
+  const WD=["일","월","화","수","목","금","토"], wdCnt=Array(7).fill(0), wdDays=Array(7).fill(0);
+  L.forEach(l=>wdCnt[new Date(toMs(l.start)).getDay()]++); days.forEach((_,key)=>wdDays[new Date(key).getDay()]++);
+  const week=[1,2,3,4,5,6,0].map(i=>({label:WD[i],v:wdDays[i]?wdCnt[i]/wdDays[i]:0,sub:`${wdDays[i]}일 평균`}));
+  /* 구역별: 좌석 1석당 이용 건수(구역마다 좌석 수가 달라서 나눔) */
+  const zoneSeats=PL.zones.map((_,z)=>PL.seats.filter(a=>a[3]===z).length), zoneCnt=PL.zones.map(()=>0);
+  L.forEach(l=>{ const a=SEAT_AT[l.seat]; if(a) zoneCnt[a[3]]++ });
+  const zones=PL.zones.map((z,i)=>({label:z.replace(/\(.*\)/,""),v:zoneSeats[i]?zoneCnt[i]/zoneSeats[i]:0,sub:`${zoneSeats[i]}석 · ${zoneCnt[i]}건`}));
+  const deptMap={}; L.forEach(l=>{ const d=l.dept||"미상"; deptMap[d]=(deptMap[d]||0)+1 });
+  const depts=Object.entries(deptMap).sort((a,b)=>b[1]-a[1]).map(([d,v])=>({label:deptShort(d),v,sub:`${pct(v,n)}%`}));
+  /* 자리 비움·노쇼 */
+  const aways=L.filter(l=>(l.aways||0)>0).length, backs=L.filter(l=>(l.backs||0)>0).length, isNS=l=>l.endType==="noshow"&&!l.voided, noshow=L.filter(isNS).length;
+  const awayExpired=L.filter(l=>(l.aways||0)>(l.backs||0) && !l.end && toMs(l.until)<Date.now()).length;
+  const repeat={}; L.filter(isNS).forEach(l=>repeat[l.uid]=(repeat[l.uid]||0)+1);
+  /* 제재 전후 노쇼율(제재를 켠 시각 기준) */
+  const since=toMs(policy.sanctionSince), before=since?L.filter(l=>toMs(l.start)<since):[], after=since?L.filter(l=>toMs(l.start)>=since):[];
+  const cmp=since?{since,b:before.length?before.filter(isNS).length/before.length*100:null,a:after.length?after.filter(isNS).length/after.length*100:null,bn:before.length,an:after.length}:null;
+  const nsList=L.filter(l=>l.endType==="noshow").sort((a,b)=>toMs(b.start)-toMs(a.start)).slice(0,15);
+  /* 민원 */
+  const C=complaints, catMap={}; C.forEach(c=>catMap[c.category]=(catMap[c.category]||0)+1);
+  const cats=Object.entries(catMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({label:(CAT[k]||CAT.etc).label,v,sub:`${pct(v,C.length)}%`}));
+  const handled=C.filter(c=>c.status==="done"&&toMs(c.handledAt)&&toMs(c.createdAt)).map(c=>(toMs(c.handledAt)-toMs(c.createdAt))/MIN);
+  const avgHandle=handled.length?handled.reduce((a,b)=>a+b,0)/handled.length:null;
+  return {cmp,nsList,n,users,avgMin,hours,occ,peakI,days:days.size,week,zones,depts,aways,backs,noshow,awayExpired,repeat,C,cats,avgHandle,patrols:ps.length,from};
+}
+function hbars(items,fmt){ const max=Math.max(1,...items.map(i=>i.v));
+  return items.length?`<div class="hb">${items.map(i=>`<div class="hb-row" title="${esc(i.label)}: ${fmt(i.v)}${i.sub?` (${esc(i.sub)})`:""}"><span class="hb-l">${esc(i.label)}</span><span class="hb-t"><i style="width:${Math.max(i.v>0?1.5:0,i.v/max*100)}%"></i></span><span class="hb-v">${fmt(i.v)}<small>${esc(i.sub||"")}</small></span></div>`).join("")}</div>`:`<p class="m">아직 기록이 없습니다.</p>` }
+function renderStats(){
+  const box=$("#adminList"), S=calcStats(), demo=backend.mode==="demo";
+  const f1=v=>v.toFixed(1), tile=(k,v,sub)=>`<div class="st-tile"><span>${k}</span><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+  const ranges=[[7,"최근 7일"],[30,"최근 30일"],[120,"이번 학기"]].map(([d,l])=>`<button type="button" data-srange="${d}" aria-pressed="${statsRange===d}">${l}</button>`).join("");
+  const maxOcc=Math.max(1,...S.occ);
+  const cols=S.hours.map((h,i)=>`<div class="vc" title="${pad(h)}시대 평균 점유율 ${Math.round(S.occ[i])}%"><span class="vc-v">${Math.round(S.occ[i])}%</span><span class="vc-t"><i class="${i===S.peakI&&S.occ[i]>0?"pk":""}" style="height:${Math.max(S.occ[i]>0?2:0,S.occ[i]/Math.max(100,maxOcc)*100)}%"></i></span><span class="vc-l">${h}시</span></div>`).join("");
+  const rep=Object.entries(S.repeat).filter(([,c])=>c>=2).sort((a,b)=>b[1]-a[1]).slice(0,10), P=people();
+  const ins=[];
+  if(S.n){ ins.push(`가장 붐비는 시간은 <b>${S.hours[S.peakI]}시대</b>로 평균 좌석의 ${Math.round(S.occ[S.peakI])}%가 찼습니다.`);
+    const wk=[...S.week].sort((a,b)=>b.v-a.v)[0]; if(wk.v) ins.push(`요일별로는 <b>${wk.label}요일</b> 이용이 가장 많습니다(하루 평균 ${f1(wk.v)}건).`);
+    if(S.aways) ins.push(`자리 비움으로 확인된 이용 ${S.aways}건 중 <b>${pct(S.backs,S.aways)}%</b>는 돌아왔고, ${S.noshow}건이 노쇼 처리되었습니다.`);
+    const z=[...S.zones].sort((a,b)=>b.v-a.v); if(z[0].v) ins.push(`좌석 1석당 이용은 <b>${esc(z[0].label)}</b>이 가장 많고 <b>${esc(z[z.length-1].label)}</b>이 가장 적습니다.`); }
+  box.innerHTML=`<div class="stats-wrap">
+    <div class="st-top"><div class="seg" role="group" aria-label="기간">${ranges}</div><span class="m">${fmtDate(S.from).slice(0,10)}부터 · 이용 기록이 있는 ${S.days}일 기준</span>
+      <div class="st-dl"><button class="btn btn-ghost" id="csvLogs" type="button">이용 기록 CSV</button><button class="btn btn-ghost" id="csvComplaints" type="button">민원 CSV</button></div></div>
+    ${demo?`<p class="demo-flag" style="margin:0 0 14px">미리보기용 가상 데이터입니다. 실제 운영을 시작하면 이 화면에 실제 기록이 쌓입니다.</p>`:""}
+    <div class="st-card st-pol"><div><h4>노쇼 제재</h4><p class="m" style="margin:0">${policy.sanction?`제재 적용 중${toMs(policy.sanctionSince)?` (${fmtDate(toMs(policy.sanctionSince)).slice(0,10)}부터)`:""}: 학기마다 노쇼 ${policy.threshold}회가 되면 ${policy.blockDays}일간 이용 제한. 1회는 안내, ${policy.threshold-1}회는 경고가 학생 화면에 뜹니다.`:`경고만(첫 학기): 노쇼 횟수와 경고만 학생 화면에 보여 주고 이용은 막지 않습니다. 제재를 켜면 그 시각부터 ${policy.threshold}회 이상인 학생은 다음 노쇼 때 ${policy.blockDays}일간 제한됩니다.`}</p></div>
+      <div class="seg" role="group" aria-label="노쇼 제재"><button type="button" data-policy="0" aria-pressed="${!policy.sanction}">경고만</button><button type="button" data-policy="1" aria-pressed="${!!policy.sanction}">제재 적용</button></div></div>
+    <div class="st-tiles">${tile("이용 건수",S.n.toLocaleString(),`이용자 ${S.users}명`)}${tile("평균 이용 시간",S.n?dur(S.avgMin*60000):"-","")}${tile("최대 점유율",S.n?Math.round(S.occ[S.peakI])+"%":"-",S.n?`${S.hours[S.peakI]}시대 평균`:"")}${tile("노쇼율",S.n?f1(S.noshow/S.n*100)+"%":"-",`노쇼 ${S.noshow}건 / 이용 ${S.n}건`)}${S.cmp?tile("제재 전 → 후 노쇼율",`${S.cmp.b==null?"-":f1(S.cmp.b)+"%"} → ${S.cmp.a==null?"-":f1(S.cmp.a)+"%"}`,`이용 ${S.cmp.bn}건 / ${S.cmp.an}건`):""}${tile("자리 비움 복귀율",S.aways?pct(S.backs,S.aways)+"%":"-",`확인 ${S.aways}건 · 순찰 ${S.patrols}회`)}${tile("민원",S.C.length+"건",S.avgHandle!=null?`평균 ${dur(S.avgHandle*60000)} 만에 처리`:"")}</div>
+    ${ins.length?`<div class="st-card"><h4>요약</h4><ul class="st-ins">${ins.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
+    <div class="st-card"><h4>시간대별 평균 좌석 점유율 <span class="m">(${SEAT_NUMS.length}석 중 차 있던 비율)</span></h4><div class="vcols">${cols}</div></div>
+    <div class="st-grid">
+      <div class="st-card"><h4>요일별 하루 평균 이용</h4>${hbars(S.week.filter(w=>w.sub!=="0일 평균"),v=>f1(v)+"건")}</div>
+      <div class="st-card"><h4>구역별 좌석 1석당 이용</h4>${hbars(S.zones,v=>f1(v)+"건")}</div>
+      <div class="st-card"><h4>민원 유형</h4>${hbars(S.cats,v=>v+"건")}</div>
+      <div class="st-card"><h4>학과별 이용</h4>${hbars(S.depts,v=>v+"건")}</div>
+    </div>
+    <div class="st-card"><h4>노쇼 2회 이상 <span class="m">(많은 순 10명, 운영자만 볼 수 있음)</span></h4>${rep.length?rep.map(([uid,c])=>{const u=P[uid];return `<div class="pt-row"><b>${c}회</b><span>${u?`${esc(u.name)} · ${esc(u.dept)} · ${esc(u.studentId)}`:"회원 정보 없음"}</span></div>`}).join(""):`<p class="m">없습니다.</p>`}</div>
+    <div class="st-card"><h4>최근 노쇼 기록 <span class="m">(이의 신청이 맞으면 취소하면 횟수가 1 줄고, 기준 미만이 되면 이용 제한도 풀립니다)</span></h4>${S.nsList.length?S.nsList.map(l=>{const u=P[l.uid];return `<div class="pt-row"><b>${l.seat}번</b><span>${fmtDate(toMs(l.start)).slice(5)} · ${u?`${esc(u.name)} · ${esc(u.dept)}`:"회원 정보 없음"}</span><div class="acts">${l.voided?`<span class="pill-s">취소됨</span>`:`<button class="btn btn-ghost" data-void="${esc(l.id)}">노쇼 취소</button>`}</div></div>`}).join(""):`<p class="m">없습니다.</p>`}</div>
+    <p class="admin-note">점유율은 이용 기록의 시작~종료 시각으로 계산하며, 종료 기록이 없으면(시간이 다 되어 자동 종료) 종료 예정 시각을 씁니다. CSV에는 이름·학번 대신 이용자 번호(U001…)만 들어갑니다. 이 기능을 넣기 전의 이용은 기록되지 않았습니다.</p>
+  </div>`;
+}
+function downloadCsv(kind){
+  if(!statsData) return;
+  const ids=new Map(), anon=uid=>{ if(!ids.has(uid)) ids.set(uid,"U"+String(ids.size+1).padStart(3,"0")); return ids.get(uid) };
+  const q=v=>{ const s=String(v??""); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s };
+  const T={leave:"퇴실",move:"자리 이동",force:"강제 퇴실",noshow:"노쇼"};
+  let rows;
+  if(kind==="logs") rows=[["이용자","좌석","구역","학과","시작","종료","이용 분","종료 방식","자리 비움 확인","돌아옴"],
+    ...[...statsData.logs].sort((a,b)=>toMs(a.start)-toMs(b.start)).map(l=>{const a=toMs(l.start),b=logEnd(l);return [anon(l.uid),l.seat,seatPos(l.seat),l.dept,fmtDate(a),fmtDate(b),Math.round((b-a)/60000),l.end?T[l.endType]||l.endType:(toMs(l.until)<Date.now()?"시간 만료":"이용 중"),l.aways||0,l.backs||0]})];
+  else rows=[["접수","유형","좌석","상태","처리","처리까지 분"],...[...statsData.complaints].sort((a,b)=>toMs(a.createdAt)-toMs(b.createdAt)).map(c=>{const a=toMs(c.createdAt),b=toMs(c.handledAt);return [fmtDate(a),(CAT[c.category]||CAT.etc).label,c.seat||"",(C_STATUS[c.status]||C_STATUS.new)[0],b?fmtDate(b):"",b&&c.status==="done"?Math.round((b-a)/60000):""]})];
+  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`스터디카페_${kind==="logs"?"이용기록":"민원"}_${fmtDate(Date.now()).slice(0,10).replace(/\./g,"")}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 let reviewing=null, reviewUrl=null;
 async function openReview(uid){
@@ -1457,7 +1838,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="vClose") return closeReview();
   if(t.id==="vApprove") return decide(true);
   if(t.id==="vReject") return decide(false);
-  if(t.id==="adminRefresh") return loadAdmin();
+  if(t.id==="adminRefresh"){ if(atab==="stats"){ statsData=null; return loadStats() } return loadAdmin(); }
   if(t.dataset.atab){atab=t.dataset.atab;document.querySelectorAll("#adminTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderAdmin()}
   if(t.dataset.dtab){dtab=t.dataset.dtab;document.querySelectorAll("#deskTabs button").forEach(b=>b.setAttribute("aria-selected",b===t));return renderDesk()}
   if(t.dataset.review) return openReview(t.dataset.review);
@@ -1466,6 +1847,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="takeBtn"){
     if(!user) return openAuth("login");
     if(!approved()) return toast(errMsg({code:"not-approved"}));
+    if(penBlocked()) return toast(errMsg({code:"blocked"}));
     if(!inHours()) return toast(errMsg({code:"closed"}));
     const n=openSeat, moving=mySeat();
     t.disabled=true; t.textContent="처리 중…";
@@ -1476,6 +1858,20 @@ document.addEventListener("click",async e=>{
   if(t.dataset.leave) return act(t,async()=>{await backend.leave(+t.dataset.leave);closeSheet()},"퇴실 처리되었습니다. 이용해 주셔서 감사합니다.");
   if(t.dataset.away) return act(t,()=>backend.markAway(+t.dataset.away),`${t.dataset.away}번 좌석을 자리 비움으로 표시했습니다. ${CONFIG.awayLimitMin}분 안에 돌아오지 않으면 자동 종료됩니다.`);
   if(t.dataset.back) return act(t,()=>backend.clearAway(+t.dataset.back),"자리 비움 표시를 해제했습니다.");
+  if(t.id==="ptStart"){ if(!deskName()) { $("#deskName")?.focus(); return toast("근무자 이름을 먼저 적어 주십시오.") } patrolMode=true; patrolSel.clear(); patrolNote=""; return renderDesk() }
+  if(t.id==="ptCancel"){ patrolMode=false; return renderDesk() }
+  if(t.dataset.psel){ const n=+t.dataset.psel; patrolSel.has(n)?patrolSel.delete(n):patrolSel.add(n); patrolNote=$("#ptNote")?.value||""; return renderDesk() }
+  if(t.id==="ptSave"){ patrolNote=$("#ptNote")?.value.trim().slice(0,300)||""; const nums=[...patrolSel];
+    return act(t,async()=>{ const n=await backend.createPatrol({nums,name:deskName().slice(0,20),note:patrolNote}); patrolMode=false; patrolSel.clear(); patrolNote=""; renderDesk(); toast(n?`${n}석을 자리 비움으로 기록하고 다음 담당자에게 넘겼습니다.`:"순찰 기록을 남겼습니다.") }) }
+  if(t.dataset.noshow){ const n=+t.dataset.noshow, pid=t.dataset.pid;
+    return act(t,async()=>{ await backend.noShow(n,t.dataset.uid); if(pid) await backend.setPatrolResult(pid,n,"noshow",(deskName()||"이름 없음").slice(0,20)); closeSheet() },`${n}번 좌석을 노쇼 처리했습니다. 짐은 스터디카페 앞으로 옮겨 주십시오.`) }
+  if(t.dataset.pback){ const n=+t.dataset.pback;
+    return act(t,async()=>{ await backend.clearAway(n); await backend.setPatrolResult(t.dataset.pid,n,"back",(deskName()||"이름 없음").slice(0,20)) },`${n}번 좌석 자리 비움을 해제했습니다.`) }
+  if(t.dataset.policy){ const on=t.dataset.policy==="1"; if(on===!!policy.sanction) return; return act(t,async()=>{ await backend.setPolicy(on,policy); renderStats() },on?`노쇼 제재를 켰습니다. 지금부터 ${policy.threshold}회째 노쇼부터 ${policy.blockDays}일간 이용이 제한됩니다.`:"경고만 보여 주는 방식으로 바꿨습니다.") }
+  if(t.dataset.void){ const l=statsData?.logs.find(x=>x.id===t.dataset.void); if(!l) return; return act(t,async()=>{ await backend.voidNoShow(l,policy); l.voided=true; renderStats() },"노쇼 기록을 취소했습니다.") }
+  if(t.dataset.srange){ statsRange=+t.dataset.srange; return loadStats() }
+  if(t.id==="csvLogs") return downloadCsv("logs");
+  if(t.id==="csvComplaints") return downloadCsv("complaints");
   if(t.dataset.bagdone) return act(t,()=>backend.forceLeave(+t.dataset.bagdone,t.dataset.uid),`${t.dataset.bagdone}번 좌석 정리를 완료했습니다.`);
   if(t.dataset.force) return act(t,async()=>{await backend.forceLeave(+t.dataset.force,t.dataset.uid);closeSheet()},`${t.dataset.force}번 좌석을 강제 퇴실 처리했습니다.`);
   if(t.dataset.cstatus){ const id=t.dataset.cid, reply=document.querySelector(`[data-reply-for="${CSS.escape(id)}"]`)?.value.trim().slice(0,100)||""; return act(t,()=>backend.updateComplaint(id,{status:t.dataset.cstatus,reply}),t.dataset.cstatus==="done"?"처리 완료로 표시했습니다.":"확인 중으로 표시했습니다.") }
@@ -1486,6 +1882,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="staffAdd"){ const uid=$("#staffPick").value; if(!uid) return toast("담당자로 지정할 회원을 선택해 주십시오."); const u=adminCache.approved.find(x=>x.uid===uid); return act(t,async()=>{await backend.addStaff(uid,u?.name||"");await loadAdmin()},`${u?.name||""}님을 민원 담당자로 지정했습니다.`) }
   if(t.dataset.unstaff) return act(t,async()=>{await backend.removeStaff(t.dataset.unstaff);await loadAdmin()},"민원 담당자 지정을 해제했습니다.");
 });
+document.addEventListener("input",e=>{ if(e.target.id==="deskName") nameStore.setItem(NAME_KEY,e.target.value.slice(0,20)); if(e.target.id==="ptNote") patrolNote=e.target.value });
 $("#scrim").addEventListener("click",closeSheet);
 $("#authScrim").addEventListener("click",closeAuth);
 $("#viewScrim").addEventListener("click",closeReview);
@@ -1500,19 +1897,21 @@ $("#metaHours").textContent=`${pad(CONFIG.openHour)}-${CONFIG.closeHour}시`;
 document.documentElement.style.setProperty("--chip",(PL.chip/PL.w*100)+"%"); $("#map").style.aspectRatio=`${PL.w}/${PL.h}`;
 $("#ruleLimit").textContent=`1회 최대 ${CONFIG.sessionHours}시간 이용할 수 있으며, 종료 ${CONFIG.extendWindowMin}분 전부터 연장할 수 있습니다.`;
 function resubscribe(){
-  unsubMine?.(); unsubDesk?.(); unsubMine=unsubDesk=null; myComplaints=[]; deskItems=[]; deskSeen=null;
-  if(user) unsubMine=backend.watchMyComplaints(list=>{myComplaints=list;renderMine()});
-  if(isStaff()){ unsubDesk=backend.watchDesk(onDesk); loadReview(); }
+  unsubMine?.(); unsubDesk?.(); unsubPatrols?.(); unsubMine=unsubDesk=unsubPatrols=null; myComplaints=[]; deskItems=[]; deskSeen=null; patrols=[]; patrolMode=false; patrolSel.clear();
+  unsubPen?.(); unsubPen=null; myPen=null;
+  if(user){ unsubMine=backend.watchMyComplaints(list=>{myComplaints=list;renderMine()}); unsubPen=backend.watchMyPenalty(p=>{myPen=p;renderBanner();renderSheet()}); }
+  if(isStaff()){ unsubDesk=backend.watchDesk(onDesk); unsubPatrols=backend.watchPatrols(list=>{patrols=list;renderDesk()}); loadReview(); }
 }
 (async()=>{
   try{ backend = firebaseConfig.apiKey ? await firebaseBackend() : demoBackend(); }
   catch(e){ console.error(e); backend = demoBackend(); toast("Firebase 연결에 실패하여 미리보기 모드로 실행합니다."); }
   if(backend.mode==="demo") $(".stats").insertAdjacentHTML("afterend",`<p class="demo-flag">현재 미리보기 모드로, 실제 이용이 저장되지 않습니다. 체험하기:<button class="demo-try" data-demo="s1" type="button">학생</button><button class="demo-try" data-demo="desk" type="button">민원 데스크</button><button class="demo-try" data-demo="admin" type="button">운영자</button></p>`);
   let lastKey="";
-  backend.onAuth(u=>{ user=u; const key=u?`${u.uid}|${u.isAdmin}|${u.isStaff}`:""; if(key!==lastKey){ lastKey=key; resubscribe() } renderAll() });
-  backend.watchSeats(list=>{ seats=Object.fromEntries(list.map(s=>[s.seat??+s.id,s])); renderMap(); renderSheet(); renderMine(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() });
+  backend.onAuth(u=>{ user=u; const key=u?`${u.uid}|${u.isAdmin}|${u.isStaff}`:""; if(key!==lastKey){ lastKey=key; resubscribe(); if(u) watchPol(); else { unsubPol?.(); unsubPol=null } } renderAll() });
+  let unsubPol=null; const watchPol=()=>{ unsubPol?.(); unsubPol=backend.watchPolicy(p=>{ policy={...POLICY_DEFAULT,...(p||{})}; renderBanner(); if(user?.isAdmin&&atab==="stats"&&statsData) renderStats() }) };
+  backend.watchSeats(list=>{ seats=Object.fromEntries(list.map(s=>[s.seat??+s.id,s])); renderMap(); renderSheet(); renderMine(); if(isStaff()&&dtab==="away"&&!patrolMode) renderDesk(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() });
   renderAll();
-  setInterval(()=>{ renderMap(); renderSheet(); renderMine(); if(isStaff()&&dtab==="away") renderDesk(); if(isStaff()) loadReview(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() },30_000);
+  setInterval(()=>{ renderMap(); renderSheet(); renderMine(); if(isStaff()&&dtab==="away"&&!patrolMode) renderDesk(); if(isStaff()) loadReview(); if(user?.isAdmin&&atab==="seats") renderSeatRoster() },30_000);
 })();
 
 </script>

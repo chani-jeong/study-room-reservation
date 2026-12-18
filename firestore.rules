@@ -14,6 +14,11 @@ service cloud.firestore {
     function isApproved() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
       && (me().status == 'approved' || (me().status == 'provisional' && verified())); }
     function reviewable(st) { return st in ['provisional','pending']; }
+    // 가입 가능한 학과 (index.html의 DEPARTMENTS와 같게 유지)
+    function depts() { return ['국어국문학과','영어영문학과','독일학과','프랑스·아프리카학과','스페인·중남미학과','일본학과',
+      '중어중문학과','사학과','철학과','고고문화인류학과','문헌정보학과','국제학부']; }
+    // 증명서로 받을 수 있는 파일 형식 (SVG·HTML 등 스크립트가 들어갈 수 있는 형식은 막습니다)
+    function certTypes() { return ['application/pdf','image/jpeg','image/png','image/webp','image/gif']; }
 
     // ===================== 공용: 회원·증명서·운영자 =====================
 
@@ -25,8 +30,12 @@ service cloud.firestore {
         && request.resource.data.status == 'provisional'
         && request.resource.data.certUploaded == false
         && request.resource.data.studentId is string && request.resource.data.studentId.matches('^[0-9]{8,10}$')
-        && request.resource.data.name is string && request.resource.data.name.size() <= 20
-        && request.resource.data.dept is string;
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 20
+        && request.resource.data.dept in depts()
+        // 가입한 메일과 같은 주소만, 시각은 서버 시각만
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.agreedPrivacyAt == request.time
+        && request.resource.data.createdAt == request.time;
       allow update: if
         // 본인: 증명서 제출 표시만 (상태는 그대로)
         (signedIn() && request.auth.uid == uid
@@ -43,15 +52,18 @@ service cloud.firestore {
           && request.resource.data.status in ['approved','rejected']
           && request.resource.data.reviewedBy == request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','certUploaded','rejectReason','reviewedAt','reviewedBy']));
-      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      // 본인 삭제는 막습니다(반려된 회원이 지우고 다시 만들어 '임시 이용'으로 돌아가는 것을 방지).
+      allow delete: if isAdmin();
     }
 
     match /certificates/{uid} {
       function owner() { return signedIn() && request.auth.uid == uid; }
-      function ownerEditable() { return owner() && exists(/databases/$(database)/documents/users/$(uid)) && me().status != 'approved'; }
+      function ownerEditable() { return owner() && verified() && exists(/databases/$(database)/documents/users/$(uid)) && me().status != 'approved'; }
       allow read: if isAdmin() || isStaff() || owner();
       allow create, update: if ownerEditable()
         && request.resource.data.keys().hasOnly(['name','type','size','chunks','uploadedAt'])
+        && request.resource.data.type in certTypes()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
         && request.resource.data.size is int && request.resource.data.size <= 5 * 1024 * 1024
         && request.resource.data.chunks is int && request.resource.data.chunks <= 12;
       allow delete: if isAdmin() || isStaff() || ownerEditable();
@@ -71,14 +83,30 @@ service cloud.firestore {
     }
 
     // ===================== 스터디룸: 시간제 예약 =====================
+    // 방 이름 (index.html의 CONFIG.rooms와 같은 순서로 맞춰 주세요)
+    function rooms() { return ['스터디실']; }
+    function inWindow(ds) {
+      let p = ds.split('-');
+      let d = timestamp.date(int(p[0]), int(p[1]), int(p[2]));
+      return d > request.time - duration.value(2, 'd') && d < request.time + duration.value(31, 'd');
+    }
     match /reservations/{id} {
       allow read: if true;
       allow create: if isApproved()
         && request.resource.data.keys().hasOnly(['uid','date','room','hour','createdAt'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.hour is int && request.resource.data.hour >= 0 && request.resource.data.hour < 24
+        && request.resource.data.keys().hasAll(['uid','date','room','hour','createdAt'])
+        && request.resource.data.createdAt == request.time
+        // 운영 시간 09~18시 (index.html의 openHour·closeHour와 맞춰 주세요)
+        && request.resource.data.hour is int && request.resource.data.hour >= 9 && request.resource.data.hour < 18
         && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-        && id.matches('^' + request.resource.data.date + '_[0-9]+_[0-9]{2}$');
+        && id.matches('^' + request.resource.data.date + '_[0-9]+_[0-9]{2}$')
+        // 문서 ID(날짜_방번호_시각)와 내용이 같아야 합니다(겹치기 예약 방지)
+        && int(id.split('_')[2]) == request.resource.data.hour
+        && int(id.split('_')[1]) < rooms().size()
+        && rooms()[int(id.split('_')[1])] == request.resource.data.room
+        // 어제~31일 뒤까지만 (시간대 차이 여유 포함)
+        && inWindow(request.resource.data.date);
       allow update: if false;
       allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
     }
@@ -86,20 +114,33 @@ service cloud.firestore {
     // ===================== 스터디카페: 좌석 =====================
     // 1회 최대 이용 시간: 4시간 + 기기 시계 오차 여유 5분. index.html의 CONFIG.sessionHours와 맞춰 주세요.
     function hold() { return duration.value(245, 'm'); }
-    function seatMax() { return 200; }
+    function seatMax() { return 79; }   // 좌석 수 (배치도 좌석이 늘면 함께 바꿔 주세요)
     // 자리 비움 확인 후 자동 종료까지: 60분 + 기기 시계 오차 여유 5분. index.html의 CONFIG.awayLimitMin과 맞춰 주세요.
     function awayMax() { return duration.value(65, 'm'); }
     function seatDoc(s) { return /databases/$(database)/documents/seats/$(string(s)); }
+    function logDoc(id) { return /databases/$(database)/documents/cafeLogs/$(id); }
+    function penDoc(uid) { return /databases/$(database)/documents/penalties/$(uid); }
+    function notBlocked() {
+      return !exists(penDoc(request.auth.uid))
+        || !('blockedUntil' in get(penDoc(request.auth.uid)).data)
+        || get(penDoc(request.auth.uid)).data.blockedUntil < request.time;
+    }
 
     // 좌석 문서는 누구나 '사용 중' 여부만 볼 수 있습니다(이름·학과·학번 없음).
     // 문서 ID가 좌석 번호라서 한 좌석을 두 명이 동시에 차지할 수 없습니다.
     function validSeat(n) {
       let d = request.resource.data;
-      return d.keys().hasOnly(['uid','seat','since','until'])
+      return d.keys().hasOnly(['uid','seat','since','until','log'])
         && d.uid == request.auth.uid
+        // 이용 기록(cafeLogs)을 함께 만들면 그 기록 ID를 가리킵니다(통계용, 선택)
+        && (!('log' in d) || (d.log is string
+            && getAfter(logDoc(d.log)).data.uid == request.auth.uid
+            && getAfter(logDoc(d.log)).data.start == request.time))
         && d.seat is int && d.seat >= 1 && d.seat <= seatMax() && string(d.seat) == n
         && d.since == request.time
         && d.until is timestamp && d.until > request.time && d.until <= request.time + hold()
+        // 노쇼 누적으로 이용 제한 중이면 좌석을 잡을 수 없습니다.
+        && notBlocked()
         && getAfter(/databases/$(database)/documents/seatHolders/$(request.auth.uid)).data.seat == d.seat;
     }
     match /seats/{n} {
@@ -160,6 +201,100 @@ service cloud.firestore {
           && getAfter(seatDoc(resource.data.seat)).data.until == request.resource.data.until);
       // 좌석을 그대로 둔 채 이 문서만 지워 두 번째 좌석을 잡는 것을 막습니다.
       allow delete: if isStaff() || (own() && (resource.data.until < request.time || releasedOld()));
+    }
+
+    // ===================== 스터디카페: 이용 기록(통계) =====================
+    // 좌석 이용 1회마다 기록 1건. 운영자만 읽습니다(이용 통계·CSV 내려받기).
+    // endType: leave(퇴실) · move(자리 이동) · force(강제 퇴실) · noshow(노쇼 처리). 기록이 없으면 이용 시간이 끝나 자동 종료된 것입니다.
+    match /cafeLogs/{id} {
+      allow read: if isAdmin();
+      allow create: if isApproved()
+        && request.resource.data.keys().hasOnly(['uid','seat','dept','start','until'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.seat is int && request.resource.data.seat >= 1 && request.resource.data.seat <= seatMax()
+        && request.resource.data.dept == me().dept
+        && request.resource.data.start == request.time
+        && request.resource.data.until is timestamp && request.resource.data.until <= request.time + hold()
+        // 좌석을 실제로 잡는 같은 요청에서만 만들 수 있습니다.
+        && getAfter(seatDoc(request.resource.data.seat)).data.log == id;
+      allow update: if
+        // 운영자: 이의 신청을 받아 노쇼 취소
+        (isAdmin() && resource.data.endType == 'noshow'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['voided','voidedBy'])
+          && request.resource.data.voided == true && request.resource.data.voidedBy == request.auth.uid)
+        || !('end' in resource.data) && (
+        // 본인: 연장
+        (isApproved() && resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['until'])
+          && request.resource.data.until is timestamp && request.resource.data.until <= request.time + hold())
+        // 본인: 퇴실·자리 이동
+        || (signedIn() && resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['end','endType'])
+          && request.resource.data.end == request.time
+          && request.resource.data.endType in ['leave','move'])
+        // 운영자·민원 담당자: 자리 비움 확인·돌아옴·강제 퇴실·노쇼 처리
+        || (isStaff()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['until','aways','backs','end','endType','by'])
+          && (!('aways' in request.resource.data) || (request.resource.data.aways is int && request.resource.data.aways <= 50))
+          && (!('backs' in request.resource.data) || (request.resource.data.backs is int && request.resource.data.backs <= 50))
+          && (!('end' in request.resource.data) || (request.resource.data.end is timestamp
+              && request.resource.data.end <= request.time
+              && request.resource.data.endType in ['force','noshow']
+              && request.resource.data.by == request.auth.uid))));
+      allow delete: if isAdmin();
+    }
+
+    // ===================== 스터디카페: 노쇼 누적·제재 =====================
+    // penalties/{uid}: 이번 학기(term) 노쇼 횟수와 이용 제한 종료 시각. 본인·담당자만 읽습니다.
+    // 담당자는 노쇼 처리 때 1씩만 올릴 수 있고(학기가 바뀌면 1부터), 줄이거나 제한을 푸는 것은 운영자만 합니다.
+    match /penalties/{uid} {
+      function okShape() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['count','term','blockedUntil','last'])
+          && d.count is int && d.count >= 0 && d.count <= 100
+          && d.term is string && d.term.size() <= 10
+          && (!('blockedUntil' in d) || (d.blockedUntil is timestamp && d.blockedUntil <= request.time + duration.value(15, 'd')));
+      }
+      allow read: if isStaff() || (signedIn() && request.auth.uid == uid);
+      allow create: if isStaff() && okShape() && request.resource.data.count == 1 && request.resource.data.last == request.time;
+      allow update: if isStaff() && okShape() && (
+        isAdmin()
+        || (request.resource.data.last == request.time && (
+             (request.resource.data.term == resource.data.term && request.resource.data.count == resource.data.count + 1)
+             || (request.resource.data.term != resource.data.term && request.resource.data.count == 1))
+           // 이미 걸린 제한을 담당자가 앞당겨 풀 수는 없습니다.
+           && (!('blockedUntil' in resource.data) || resource.data.blockedUntil < request.time
+               || ('blockedUntil' in request.resource.data && request.resource.data.blockedUntil >= resource.data.blockedUntil))));
+      allow delete: if isAdmin();
+    }
+    // cafePolicy/main: 제재 방식(경고만 / 제재 적용). 로그인한 누구나 읽고 운영자만 바꿉니다.
+    match /cafePolicy/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['sanction','threshold','blockDays','sanctionSince','updatedAt'])
+        && request.resource.data.sanction is bool
+        && request.resource.data.threshold is int && request.resource.data.threshold >= 1 && request.resource.data.threshold <= 20
+        && request.resource.data.blockDays is int && request.resource.data.blockDays >= 1 && request.resource.data.blockDays <= 14;
+    }
+
+    // ===================== 스터디카페: 순찰·인계 =====================
+    // 민원 교대(매시 :45~:50) 때 비어 있는 좌석을 기록해 다음 담당자에게 넘깁니다.
+    match /patrols/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(['by','name','at','items','note','results'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.at == request.time
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.items is list && request.resource.data.items.size() <= 80
+        && request.resource.data.results is map && request.resource.data.results.size() == 0;
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['results','checkedName','checkedAt'])
+        && request.resource.data.results is map && request.resource.data.results.size() <= 80
+        && (!('checkedName' in request.resource.data) || (request.resource.data.checkedName is string && request.resource.data.checkedName.size() <= 20))
+        && (!('checkedAt' in request.resource.data) || request.resource.data.checkedAt == request.time);
+      allow delete: if isAdmin();
     }
 
     // ===================== 스터디카페: 민원 =====================
