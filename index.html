@@ -448,7 +448,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     </div>
     <label class="field"><span>학과</span><select name="dept" required id="deptSelect"><option value="">학과를 선택해 주십시오</option></select></label>
     <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
-      <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+      <label class="file" id="suCertBox"><input id="suCert" type="file" name="cert" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
       <p class="hint">가입 후 메일 인증을 마치면 바로 예약할 수 있습니다. 학생회실 민원 담당자가 증명서의 이름·학번·학과와 발급일을 사후 확인하며, 인문대학 재학생이 아니면 이용이 중지됩니다.</p>
     </div>
     <div class="privacy-box">
@@ -469,7 +469,7 @@ footer{padding-block:48px 64px;color:var(--t3);font-size:13px;text-align:center;
     <h3>재학증명서 제출</h3>
     <p class="sub">최근 3개월 이내 발급된 재학증명서를 첨부해 주십시오.</p>
     <div class="field"><span>재학증명서<em>최근 3개월 이내 발급</em></span>
-      <label class="file" id="ceCertBox"><input id="ceCert" type="file" name="cert" accept="image/*,application/pdf" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
+      <label class="file" id="ceCertBox"><input id="ceCert" type="file" name="cert" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" required><span class="fb">파일 선택</span><span class="fn">PDF 또는 이미지 (5MB 이하)</span></label>
     </div>
     <div class="err" data-err></div>
     <button class="btn btn-pri w100" type="submit">제출하기</button>
@@ -558,6 +558,7 @@ const WK_KO = ["일","월","화","수","목","금","토"];
 const SLOTS = Array.from({length:CONFIG.closeHour-CONFIG.openHour},(_,i)=>CONFIG.openHour+i);
 const slotLabel = h => `${pad(h)}:00`;
 const slotKey = (date,room,h) => `${date}_${CONFIG.rooms.indexOf(room)}_${pad(h)}`;
+const CERT_TYPES=["application/pdf","image/jpeg","image/png","image/webp","image/gif"];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate = ms => { if(!ms) return "-"; const d=new Date(ms); return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}` };
 const toMs = v => v?.toMillis ? v.toMillis() : (typeof v==="number" ? v : null);
@@ -589,7 +590,7 @@ const ERR_KO = {
 const errMsg = e => ERR_KO[e?.code] || ERR_KO[e?.message] || e?.message || "오류가 발생했습니다. 다시 시도해 주십시오.";
 function checkCert(file,maxMB=CONFIG.maxCertMB){
   if(!file) throw {code:"cert-type"};
-  if(!(file.type.startsWith("image/")||file.type==="application/pdf")) throw {code:"cert-type"};
+  if(!CERT_TYPES.includes(file.type)) throw {code:"cert-type"};
   if(file.size>maxMB*1024*1024) throw {code:"cert-size", message:`재학증명서는 ${maxMB}MB 이하로 첨부해 주십시오.`};
 }
 
@@ -634,7 +635,7 @@ async function firebaseBackend(){
       checkCert(file);
       const cred = await A.createUserWithEmailAndPassword(auth,email,password);
       auth.languageCode="ko"; A.sendEmailVerification(cred.user).catch(e=>console.error(e));
-      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email,status:"provisional",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
+      await F.setDoc(F.doc(db,"users",cred.user.uid),{studentId,name,dept,email:cred.user.email,status:"provisional",certUploaded:false,agreedPrivacyAt:F.serverTimestamp(),createdAt:F.serverTimestamp()});
       try{ await uploadCert(cred.user.uid,file) }catch(e){ console.error(e); toast("재학증명서 업로드에 실패했습니다. 다시 제출해 주십시오.") }
       const me = await loadMe(cred.user); authCb(me); return me;
     },
@@ -669,7 +670,7 @@ async function firebaseBackend(){
       const m = meta.data(); let b64="";
       for(let i=0;i<m.chunks;i++){ const c=await F.getDoc(F.doc(db,"certificates",uid,"chunks",String(i))); b64+=c.data().data; }
       const bin = atob(b64), arr = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-      return {name:m.name,type:m.type,url:URL.createObjectURL(new Blob([arr],{type:m.type}))};
+      return {name:m.name,type:m.type,url:URL.createObjectURL(new Blob([arr],{type:CERT_TYPES.includes(m.type)?m.type:"application/octet-stream"}))};
     },
     async approve(uid){
       await F.updateDoc(F.doc(db,"users",uid),{status:"approved",certUploaded:false,rejectReason:F.deleteField(),reviewedAt:F.serverTimestamp(),reviewedBy:auth.currentUser.uid});
